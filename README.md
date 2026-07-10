@@ -99,6 +99,23 @@ skald import --file backup.json
 Os dados ficam em `$XDG_DATA_HOME/skald/skald.db` (SQLite); templates de export
 customizados em `$XDG_CONFIG_HOME/skald/templates/`.
 
+### Autocompletar (shell)
+
+O `skald` gera scripts de autocompletar para bash, zsh, fish e powershell — e
+os pacotes de release já os incluem (o Homebrew instala automaticamente). Para
+carregar manualmente:
+
+```sh
+# bash (sessão atual)
+source <(skald completion bash)
+
+# zsh
+skald completion zsh > "${fpath[1]}/_skald"
+
+# fish
+skald completion fish > ~/.config/fish/completions/skald.fish
+```
+
 ## Stack
 
 Go 1.25 · SQLite (`modernc.org/sqlite`, sem CGO) · charm (`bubbletea`,

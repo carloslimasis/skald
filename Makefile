@@ -79,8 +79,17 @@ snapshot:
 install:
 	CGO_ENABLED=0 $(GO) install -trimpath -ldflags '$(LDFLAGS)' $(CMD)
 
+## completions: Generate shell completion scripts into ./completions.
+.PHONY: completions
+completions:
+	@mkdir -p completions
+	@for sh in bash zsh fish; do \
+		$(GO) run $(CMD) completion $$sh > completions/$(BINARY).$$sh; \
+		echo "  wrote completions/$(BINARY).$$sh"; \
+	done
+
 ## clean: Remove build and coverage artifacts.
 .PHONY: clean
 clean:
-	rm -rf bin/ dist/ coverage.out coverage.*
+	rm -rf bin/ dist/ completions/ coverage.out coverage.*
 	$(GO) clean

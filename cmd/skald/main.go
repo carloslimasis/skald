@@ -37,10 +37,15 @@ func run() error {
 		return fmt.Errorf("resolvendo caminhos: %w", err)
 	}
 
-	repo, err := store.Open(cfg.DatabasePath)
-	if err != nil {
-		return fmt.Errorf("abrindo o banco de dados: %w", err)
-	}
+	// Open the database lazily so commands that never touch storage (completion,
+	// version, help) don't create or lock it.
+	repo := newLazyRepo(func() (model.Repository, error) {
+		r, err := store.Open(cfg.DatabasePath)
+		if err != nil {
+			return nil, fmt.Errorf("abrindo o banco de dados: %w", err)
+		}
+		return r, nil
+	})
 	defer repo.Close()
 
 	// exporter bridges the export engine into the TUI's preview view.

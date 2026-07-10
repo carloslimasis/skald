@@ -7,6 +7,10 @@ project_name: skald
 before:
   hooks:
     - go mod tidy
+    - mkdir -p completions
+    - sh -c "go run ./cmd/skald completion bash > completions/skald.bash"
+    - sh -c "go run ./cmd/skald completion zsh > completions/skald.zsh"
+    - sh -c "go run ./cmd/skald completion fish > completions/skald.fish"
 
 builds:
   - id: skald
@@ -44,6 +48,8 @@ archives:
     files:
       - README.md
       - LICENSE
+      - src: completions/*
+        dst: completions
 
 checksum:
   name_template: "checksums.txt"
@@ -139,6 +145,9 @@ brews:
     directory: Formula
     install: |
       bin.install "skald"
+      bash_completion.install "completions/skald.bash" => "skald"
+      zsh_completion.install "completions/skald.zsh" => "_skald"
+      fish_completion.install "completions/skald.fish"
     test: |
       system "#{bin}/skald", "--version"
 

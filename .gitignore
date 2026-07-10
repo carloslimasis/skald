@@ -5,6 +5,9 @@
 *.exe
 *.out
 
+# Generated shell completions
+/completions/
+
 # Test / coverage
 *.test
 coverage.*
