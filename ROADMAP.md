@@ -110,15 +110,15 @@ de dados estar pronta.
 
 ## 4. Tasks — divididas em tracks paralelizáveis
 
-### Fase 0 — Fundação *(bloqueia tudo; fazer primeiro, sequencial)*
+### Fase 0 — Fundação ✅ *(concluída)*
 
-| # | Task | Entrega |
-|---|------|---------|
-| **F0.1** | Scaffolding do repo | `go mod init`, layout de diretórios, `.gitignore`, `.editorconfig`, `LICENSE` (MIT?), esqueleto de `README.md` |
-| **F0.2** | Modelo de domínio + interface `Repository` | `internal/model` com `Entry`, `Category`, `Tag`, `Link` e `Repository` (contrato que as demais tracks consomem) |
-| **F0.3** | Config + paths + version | `internal/config` (XDG), `internal/version` (ldflags) |
+| # | Task | Entrega | Status |
+|---|------|---------|--------|
+| **F0.1** | Scaffolding do repo | `go mod init` (go 1.24.7), layout de diretórios, `.gitignore`, `.editorconfig`, `LICENSE` (MIT), `README.md` | ✅ |
+| **F0.2** | Modelo de domínio + interface `Repository` | `internal/model`: `Entry`, `Category`, `Tag`, `Link`, `Filter`, `Stats`, `Repository` + testes | ✅ |
+| **F0.3** | Config + paths + version | `internal/config` (XDG + fallbacks), `internal/version` (ldflags), `cmd/skald` placeholder | ✅ |
 
-> ✅ Ao concluir a Fase 0, as **Tracks A–E abrem em paralelo**.
+> ✅ Fase 0 concluída — **Tracks A–E estão liberadas para rodar em paralelo.**
 
 ### Fase 1 — Tracks paralelas
 
