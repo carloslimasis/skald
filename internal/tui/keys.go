@@ -5,16 +5,18 @@ import "github.com/charmbracelet/bubbles/key"
 // keyMap is the app-level keybinding set. The bubbles/list component owns its
 // own navigation and filtering keys; these are the actions layered on top.
 type keyMap struct {
-	Open      key.Binding
-	Add       key.Binding
-	Edit      key.Binding
-	Delete    key.Binding
-	Dashboard key.Binding
-	Export    key.Binding
-	Back      key.Binding
-	Refresh   key.Binding
-	Help      key.Binding
-	Quit      key.Binding
+	Open        key.Binding
+	Add         key.Binding
+	Edit        key.Binding
+	Delete      key.Binding
+	Dashboard   key.Binding
+	Export      key.Binding
+	FilterCat   key.Binding
+	FilterClear key.Binding
+	Back        key.Binding
+	Refresh     key.Binding
+	Help        key.Binding
+	Quit        key.Binding
 
 	// Confirmation prompt.
 	Confirm key.Binding
@@ -47,6 +49,14 @@ func defaultKeyMap() keyMap {
 			key.WithKeys("x"),
 			key.WithHelp("x", "exportar"),
 		),
+		FilterCat: key.NewBinding(
+			key.WithKeys("1", "2", "3", "4"),
+			key.WithHelp("1-4", "filtrar categoria"),
+		),
+		FilterClear: key.NewBinding(
+			key.WithKeys("0"),
+			key.WithHelp("0", "limpar filtro"),
+		),
 		Back: key.NewBinding(
 			key.WithKeys("esc"),
 			key.WithHelp("esc", "voltar"),
@@ -76,14 +86,14 @@ func defaultKeyMap() keyMap {
 
 // listShortHelp is the compact help shown on the list view.
 func (k keyMap) listShortHelp() []key.Binding {
-	return []key.Binding{k.Open, k.Add, k.Edit, k.Delete, k.Dashboard, k.Export, k.Help, k.Quit}
+	return []key.Binding{k.Open, k.Add, k.Edit, k.Delete, k.FilterCat, k.Dashboard, k.Export, k.Help, k.Quit}
 }
 
 // listFullHelp is the expanded help shown on the list view.
 func (k keyMap) listFullHelp() [][]key.Binding {
 	return [][]key.Binding{
 		{k.Open, k.Add, k.Edit, k.Delete},
-		{k.Dashboard, k.Export, k.Refresh},
+		{k.FilterCat, k.FilterClear, k.Dashboard, k.Export, k.Refresh},
 		{k.Help, k.Quit},
 	}
 }

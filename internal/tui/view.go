@@ -22,7 +22,7 @@ func (a *App) View() string {
 	frame := lipgloss.JoinVertical(
 		lipgloss.Left,
 		a.topBar(),
-		"",
+		a.filterBar(),
 		body,
 		a.statusLine(),
 		a.helpView(),
@@ -41,7 +41,7 @@ func (a *App) topBar() string {
 	if gap < 1 {
 		return left
 	}
-	right := t.Faint.Render(listCountLabel(len(a.entries)))
+	right := t.Faint.Render(a.countLabel())
 	if lipgloss.Width(right)+1 > gap {
 		right = ""
 	}
@@ -79,9 +79,12 @@ func (a *App) bodyView() string {
 	var content string
 	switch a.view {
 	case viewList:
-		if len(a.entries) == 0 {
+		switch {
+		case len(a.entries) == 0:
 			content = a.emptyState(w, h)
-		} else {
+		case len(a.visibleEntries()) == 0:
+			content = a.noMatchState(w, h)
+		default:
 			content = a.list.View()
 		}
 	case viewDetail:

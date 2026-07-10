@@ -49,6 +49,9 @@ type App struct {
 	loading bool
 	entries []model.Entry
 
+	// catFilter is the active category filter (empty/all-false = show all).
+	catFilter map[model.Category]bool
+
 	list      list.Model
 	detail    detailModel
 	dashboard dashboardModel
@@ -201,7 +204,7 @@ func (a *App) onEntriesLoaded(msg entriesLoadedMsg) (tea.Model, tea.Cmd) {
 		return a, flashStatus("Falha ao carregar conquistas: "+msg.err.Error(), true)
 	}
 	a.entries = msg.entries
-	return a, a.list.SetItems(toItems(msg.entries, a.theme))
+	return a, a.refreshList()
 }
 
 func (a *App) onEntrySaved(msg entrySavedMsg) (tea.Model, tea.Cmd) {
@@ -297,6 +300,16 @@ func (a *App) handleListKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		a.view = viewExport
 		a.export.setResult("", nil) // reset to "generating…"
 		return a, a.buildExport()
+
+	case key.Matches(msg, a.keys.Refresh):
+		a.loading = true
+		return a, tea.Batch(a.spinner.Tick, a.loadEntries())
+
+	case key.Matches(msg, a.keys.FilterCat):
+		return a, a.toggleCategory(int(msg.String()[0] - '0'))
+
+	case key.Matches(msg, a.keys.FilterClear):
+		return a, a.clearCategoryFilter()
 	}
 
 	return a.forward(msg)
