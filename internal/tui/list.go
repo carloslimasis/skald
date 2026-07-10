@@ -2,6 +2,7 @@ package tui
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
 
 	"github.com/charmbracelet/bubbles/list"
@@ -82,6 +83,26 @@ func newList(theme *styles.Theme) list.Model {
 	// Localize the built-in filter/help strings surfaced by bubbles.
 	l.FilterInput.Placeholder = "título, projeto ou tag"
 	return l
+}
+
+// filteredCountRe matches bubbles' "<n> filtered" status fragment.
+var filteredCountRe = regexp.MustCompile(`(\d+) filtered`)
+
+// localizeListView rewrites bubbles' built-in English filter/empty strings into
+// grammatical pt-BR. bubbles v1 hardcodes these with no setter, so we patch the
+// already-rendered output.
+func localizeListView(s string) string {
+	s = strings.ReplaceAll(s, "Nothing matched", "Nada encontrado")
+	s = strings.ReplaceAll(s, "No conquistas.", "Nenhuma conquista encontrada.")
+	s = strings.ReplaceAll(s, "No conquistas", "Nenhuma conquista")
+	s = filteredCountRe.ReplaceAllStringFunc(s, func(m string) string {
+		n := strings.TrimSuffix(m, " filtered")
+		if n == "1" {
+			return "1 oculta"
+		}
+		return n + " ocultas"
+	})
+	return s
 }
 
 // toItems wraps entries as list items bound to the theme.

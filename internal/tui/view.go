@@ -88,7 +88,7 @@ func (a *App) bodyView() string {
 		case len(a.visibleEntries()) == 0:
 			content = a.noMatchState(w, h)
 		default:
-			content = a.list.View()
+			content = localizeListView(a.list.View())
 		}
 	case viewDetail:
 		content = a.detail.view()
