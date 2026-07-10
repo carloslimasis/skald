@@ -38,16 +38,17 @@ func (a *App) View() string {
 func (a *App) topBar() string {
 	t := a.theme
 	brand := t.Header.Render("✦ skald")
-	crumb := t.Subtitle.Render(a.viewName())
+	crumb := lipgloss.NewStyle().Foreground(t.Palette.Secondary).Bold(true).Render(a.viewName())
 
-	left := brand + "  " + crumb
+	left := brand + t.Faint.Render("  ›  ") + crumb
 	gap := a.width - lipgloss.Width(left)
 	if gap < 1 {
 		return left
 	}
 	right := t.Faint.Render(a.countLabel())
 	if a.view == viewList && len(a.entries) > 0 {
-		right = t.Subtitle.Render(a.sortLabel()) + t.Faint.Render("  ·  ") + right
+		sortStyle := lipgloss.NewStyle().Foreground(t.Palette.Secondary)
+		right = sortStyle.Render(a.sortLabel()) + t.Faint.Render("  ·  ") + right
 	}
 	if lipgloss.Width(right)+1 > gap {
 		right = ""

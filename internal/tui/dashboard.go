@@ -67,7 +67,7 @@ func (d dashboardModel) metricsRow() string {
 	card := func(label, value string, accent lipgloss.Color) string {
 		return lipgloss.NewStyle().
 			Border(lipgloss.RoundedBorder()).
-			BorderForeground(t.Palette.Border).
+			BorderForeground(accent).
 			Padding(0, 2).
 			Render(
 				lipgloss.NewStyle().Foreground(accent).Bold(true).Render(value) + "\n" +

@@ -73,16 +73,18 @@ func (a *App) filterBar() string {
 	t := a.theme
 	cats := model.AllCategories()
 
-	// A fixed-width on/off dot precedes each label so the bar keeps a constant
-	// width whether or not a category is active (no jarring reflow on toggle).
+	// Active categories render as a filled pill in their signature colour;
+	// inactive ones as a same-width "ghost" so the bar never reflows on toggle.
+	// Short labels (first word) keep the whole bar within an 80-column terminal.
+	ghost := lipgloss.NewStyle().Padding(0, 1).Foreground(t.Palette.Subtle)
 	full := make([]string, 0, len(cats))
 	for i, c := range cats {
 		badge := t.Key.Render(fmt.Sprintf("%d", i+1))
+		short := shortCategory(c)
 		if a.catFilter[c] {
-			chip := lipgloss.NewStyle().Foreground(t.CategoryColor(c)).Bold(true).Render("● " + c.Label())
-			full = append(full, badge+" "+chip)
+			full = append(full, badge+" "+t.Badge.Background(t.CategoryColor(c)).Render(short))
 		} else {
-			full = append(full, badge+" "+t.Faint.Render("○ "+c.Label()))
+			full = append(full, badge+" "+ghost.Render(short))
 		}
 	}
 	row := strings.Join(full, t.Faint.Render("  "))
@@ -103,6 +105,16 @@ func (a *App) filterBar() string {
 		b.WriteString(" ")
 	}
 	return b.String()
+}
+
+// shortCategory returns a compact label for the filter bar: the part before
+// the " & " in the full category label (e.g. "Entregas & Projetos" → "Entregas").
+func shortCategory(c model.Category) string {
+	label := c.Label()
+	if i := strings.Index(label, " & "); i >= 0 {
+		return label[:i]
+	}
+	return label
 }
 
 // noMatchState is shown when the category filter hides every entry.
