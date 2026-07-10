@@ -79,7 +79,11 @@ func (a *App) bodyView() string {
 	var content string
 	switch a.view {
 	case viewList:
-		content = a.list.View()
+		if len(a.entries) == 0 {
+			content = a.emptyState(w, h)
+		} else {
+			content = a.list.View()
+		}
 	case viewDetail:
 		content = a.detail.view()
 	case viewForm:
@@ -99,6 +103,24 @@ func (a *App) bodyView() string {
 // centered places text in the middle of a w×h area.
 func (a *App) centered(s string, w, h int) string {
 	return lipgloss.Place(w, h, lipgloss.Center, lipgloss.Center, s)
+}
+
+// emptyState renders a welcoming placeholder when there are no entries yet.
+func (a *App) emptyState(w, h int) string {
+	t := a.theme
+	block := lipgloss.JoinVertical(
+		lipgloss.Center,
+		t.Accent.Render("✦"),
+		"",
+		t.Header.Render("Nenhuma conquista ainda"),
+		"",
+		t.Faint.Render("Comece a registrar o que você entregou, aprendeu ou o impacto que gerou."),
+		"",
+		t.Key.Render("a")+t.Faint.Render(" adicionar a primeira")+
+			t.Faint.Render("   ·   ")+
+			t.Key.Render("q")+t.Faint.Render(" sair"),
+	)
+	return lipgloss.Place(w, h, lipgloss.Center, lipgloss.Center, block)
 }
 
 // statusLine renders the transient status message (or a blank line).
@@ -122,6 +144,9 @@ func (a *App) helpView() string {
 	case viewList:
 		if a.list.SettingFilter() {
 			return a.theme.Help.Render("enter aplicar filtro · esc cancelar")
+		}
+		if len(a.entries) == 0 {
+			return a.theme.Help.Render("a adicionar · ? ajuda · q sair")
 		}
 		return a.help.View(listHelp{a.keys})
 	default:

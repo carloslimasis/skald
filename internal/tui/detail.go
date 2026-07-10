@@ -69,7 +69,7 @@ func (d detailModel) header() string {
 		return t.Key.Render(label+": ") + t.Value.Render(val)
 	}
 
-	if line := meta("Data", d.entry.OccurredAt.Format("02 Jan 2006")); line != "" {
+	if line := meta("Data", fmtDate(d.entry.OccurredAt)); line != "" {
 		rows = append(rows, line)
 	}
 	if line := meta("Projeto", d.entry.Project); line != "" {

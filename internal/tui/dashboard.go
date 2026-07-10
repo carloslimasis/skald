@@ -78,8 +78,8 @@ func (d dashboardModel) metricsRow() string {
 	span := "—"
 	if d.stats.FirstEntry != nil && d.stats.LastEntry != nil {
 		span = fmt.Sprintf("%s → %s",
-			d.stats.FirstEntry.Format("Jan 06"),
-			d.stats.LastEntry.Format("Jan 06"))
+			fmtMonthYear(*d.stats.FirstEntry),
+			fmtMonthYear(*d.stats.LastEntry))
 	}
 
 	cards := []string{

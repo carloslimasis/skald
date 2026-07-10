@@ -26,7 +26,7 @@ func (i entryItem) Title() string {
 
 func (i entryItem) Description() string {
 	// Segments: date · category · tags.
-	date := i.entry.OccurredAt.Format("02 Jan 2006")
+	date := fmtDate(i.entry.OccurredAt)
 	seg := []string{
 		i.theme.Faint.Render(date),
 		lipgloss.NewStyle().
@@ -70,11 +70,17 @@ func newList(theme *styles.Theme) list.Model {
 	l.SetShowHelp(false) // app renders its own help bar
 	l.SetShowStatusBar(true)
 	l.SetFilteringEnabled(true)
+	l.SetStatusBarItemName("conquista", "conquistas")
+	l.SetShowPagination(true)
 	l.Styles.Title = theme.Header
 	l.Styles.StatusBar = theme.Faint
 	l.Styles.NoItems = theme.Faint.Padding(1, 2)
+	l.FilterInput.Prompt = "Filtrar: "
 	l.FilterInput.PromptStyle = theme.Key
 	l.FilterInput.Cursor.Style = theme.Accent
+
+	// Localize the built-in filter/help strings surfaced by bubbles.
+	l.FilterInput.Placeholder = "título, projeto ou tag"
 	return l
 }
 
