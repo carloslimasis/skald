@@ -37,23 +37,27 @@ func (a *App) View() string {
 // topBar renders the brand + breadcrumb strip.
 func (a *App) topBar() string {
 	t := a.theme
+	// Every segment carries the surface background so the whole strip renders as
+	// a solid header band without background bleed between styled runs.
+	bar := lipgloss.NewStyle().Background(t.Palette.Surface)
 	brand := t.Header.Render("✦ skald")
-	crumb := lipgloss.NewStyle().Foreground(t.Palette.Secondary).Bold(true).Render(a.viewName())
+	crumb := bar.Foreground(t.Palette.Secondary).Bold(true).Render(a.viewName())
 
-	left := brand + t.Faint.Render("  ›  ") + crumb
+	left := brand + bar.Foreground(t.Palette.Subtle).Render("  ›  ") + crumb
 	gap := a.width - lipgloss.Width(left)
 	if gap < 1 {
 		return left
 	}
-	right := t.Faint.Render(a.countLabel())
+	right := bar.Foreground(t.Palette.Muted).Render(a.countLabel())
 	if a.view == viewList && len(a.entries) > 0 {
-		sortStyle := lipgloss.NewStyle().Foreground(t.Palette.Secondary)
-		right = sortStyle.Render(a.sortLabel()) + t.Faint.Render("  ·  ") + right
+		right = bar.Foreground(t.Palette.Secondary).Render(a.sortLabel()) +
+			bar.Foreground(t.Palette.Subtle).Render("  ·  ") +
+			bar.Foreground(t.Palette.Muted).Render(a.countLabel())
 	}
 	if lipgloss.Width(right)+1 > gap {
 		right = ""
 	}
-	spacer := strings.Repeat(" ", a.width-lipgloss.Width(left)-lipgloss.Width(right))
+	spacer := bar.Render(strings.Repeat(" ", a.width-lipgloss.Width(left)-lipgloss.Width(right)))
 	return left + spacer + right
 }
 

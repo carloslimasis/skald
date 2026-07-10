@@ -149,9 +149,11 @@ func (t *Theme) CategoryBadge(c model.Category) string {
 	return t.Badge.Background(t.CategoryColor(c)).Render(c.Label())
 }
 
-// TagChip renders a single tag as a subtle chip.
+// TagChip renders a single tag as a subtle filled chip.
 func (t *Theme) TagChip(name string) string {
 	return lipgloss.NewStyle().
 		Foreground(t.Palette.Secondary).
+		Background(t.Palette.Surface).
+		Padding(0, 1).
 		Render("#" + name)
 }

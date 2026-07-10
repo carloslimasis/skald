@@ -13,19 +13,53 @@
         .bg {
             stroke-width: "0.5px";
         }
+        .bold {
+            font-weight: bold;
+        }
+        <!-- Background custom colors -->
+        .bc0 { stroke: #a78bfa; fill: #a78bfa; }
+        .bc1 { stroke: #1f2030; fill: #1f2030; }
+        .bc2 { stroke: #fbbf24; fill: #fbbf24; }
+        .bc3 { stroke: #34d399; fill: #34d399; }
+        .bc4 { stroke: #f371b6; fill: #f371b6; }
+        .bc5 { stroke: #60a5fa; fill: #60a5fa; }
+        <!-- Foreground custom colors -->
+        .fc0 { fill: #12131a; }
+        .fc1 { fill: #6b7180; }
+        .fc2 { fill: #22d3ee; }
+        .fc3 { fill: #9ca3af; }
+        .fc4 { fill: #a78bfa; }
+        .fc5 { fill: #fbbf24; }
+        .fc6 { fill: #34d399; }
+        .fc7 { fill: #f371b6; }
+        .fc8 { fill: #60a5fa; }
+        .fc9 { fill: #3c3c3c; }
     </style>
     <rect width="100%" height="100%" x="0" y="0" style="fill: #000000"/>
-<text x="12px" y="21px"><tspan> ✦ skald   ›  Conquistas                                             Data ↓  ·  4 conquistas</tspan></text>
-<text x="12px" y="39px"><tspan>1  Entregas   2  Impacto   3  Aprendizado   4  Colaboração                                  </tspan></text>
-<text x="12px" y="57px"><tspan>   Minhas conquistas                                                                        </tspan></text>
-<text x="12px" y="93px"><tspan>4 conquistas                                                                                </tspan></text>
-<text x="12px" y="111px"><tspan>│ ● Certificação CKAD                                                                       </tspan></text>
-<text x="12px" y="129px"><tspan>│ 02 jun 2026 · Aprendizado &amp; Skills · #k8s                                                 </tspan></text>
-<text x="12px" y="165px"><tspan>  ● Reduzi custo de infra em 22%                                                            </tspan></text>
-<text x="12px" y="183px"><tspan>  20 mai 2026 · Impacto &amp; Métricas · #custo                                                 </tspan></text>
-<text x="12px" y="219px"><tspan>  ● Mentoria de dois juniores                                                               </tspan></text>
-<text x="12px" y="237px"><tspan>  12 abr 2026 · Colaboração &amp; Liderança                                                     </tspan></text>
-<text x="12px" y="273px"><tspan>  ● Migrei o pipeline de CI para Go 1.25                                                    </tspan></text>
-<text x="12px" y="291px"><tspan>  01 mar 2026 · Entregas &amp; Projetos · #infra #go                                            </tspan></text>
-<text x="12px" y="399px"><tspan>enter abrir • a adicionar • e editar • d excluir • 1-4 filtrar categoria • o ordenar …      </tspan></text>
+<g class="bg">
+<rect x="12px" y="12px" width="72px" height="18px" class="bc0"/>
+<rect x="84px" y="12px" width="664px" height="18px" class="bc1"/>
+<rect x="28px" y="48px" width="152px" height="18px" class="bc0"/>
+<rect x="140px" y="120px" width="176px" height="18px" class="bc2"/>
+<rect x="340px" y="120px" width="48px" height="18px" class="bc1"/>
+<rect x="140px" y="174px" width="160px" height="18px" class="bc3"/>
+<rect x="324px" y="174px" width="64px" height="18px" class="bc1"/>
+<rect x="140px" y="228px" width="200px" height="18px" class="bc4"/>
+<rect x="140px" y="282px" width="168px" height="18px" class="bc5"/>
+<rect x="332px" y="282px" width="64px" height="18px" class="bc1"/>
+<rect x="404px" y="282px" width="40px" height="18px" class="bc1"/>
+</g>
+<text x="12px" y="21px"><tspan> </tspan><tspan class="bold fc0">✦ skald   </tspan><tspan class="fc1">›  </tspan><tspan class="bold fc2">Conquistas                                             </tspan><tspan class="fc2">Data ↓  </tspan><tspan class="fc1">·  </tspan><tspan class="fc3">4 conquistas</tspan></text>
+<text x="12px" y="39px"><tspan class="bold fc2">1  </tspan><tspan class="fc1">Entregas   </tspan><tspan class="bold fc2">2  </tspan><tspan class="fc1">Impacto   </tspan><tspan class="bold fc2">3  </tspan><tspan class="fc1">Aprendizado   </tspan><tspan class="bold fc2">4  </tspan><tspan class="fc1">Colaboração                                  </tspan></text>
+<text x="12px" y="57px"><tspan>   </tspan><tspan class="bold fc0">Minhas conquistas                                                                        </tspan></text>
+<text x="12px" y="93px"><tspan class="fc1">4 conquistas                                                                                </tspan></text>
+<text x="12px" y="111px"><tspan class="fc4">│ </tspan><tspan class="bold fc5">● </tspan><tspan>Certificação CKAD                                                                       </tspan></text>
+<text x="12px" y="129px"><tspan class="fc4">│ </tspan><tspan class="fc1">02 jun 2026 ·  </tspan><tspan class="bold fc0">Aprendizado &amp; Skills  </tspan><tspan class="fc1">·  </tspan><tspan class="fc2">#k8s                                              </tspan></text>
+<text x="12px" y="165px"><tspan>  </tspan><tspan class="fc6">● </tspan><tspan>Reduzi custo de infra em 22%                                                            </tspan></text>
+<text x="12px" y="183px"><tspan>  </tspan><tspan class="fc1">20 mai 2026 ·  </tspan><tspan class="bold fc0">Impacto &amp; Métricas  </tspan><tspan class="fc1">·  </tspan><tspan class="fc2">#custo                                              </tspan></text>
+<text x="12px" y="219px"><tspan>  </tspan><tspan class="fc7">● </tspan><tspan>Mentoria de dois juniores                                                               </tspan></text>
+<text x="12px" y="237px"><tspan>  </tspan><tspan class="fc1">12 abr 2026 ·  </tspan><tspan class="bold fc0">Colaboração &amp; Liderança                                                    </tspan></text>
+<text x="12px" y="273px"><tspan>  </tspan><tspan class="fc8">● </tspan><tspan>Migrei o pipeline de CI para Go 1.25                                                    </tspan></text>
+<text x="12px" y="291px"><tspan>  </tspan><tspan class="fc1">01 mar 2026 ·  </tspan><tspan class="bold fc0">Entregas &amp; Projetos  </tspan><tspan class="fc1">·  </tspan><tspan class="fc2">#infra   #go                                       </tspan></text>
+<text x="12px" y="399px"><tspan class="bold fc2">enter </tspan><tspan class="fc1">abrir </tspan><tspan class="fc9">• </tspan><tspan class="bold fc2">a </tspan><tspan class="fc1">adicionar </tspan><tspan class="fc9">• </tspan><tspan class="bold fc2">e </tspan><tspan class="fc1">editar </tspan><tspan class="fc9">• </tspan><tspan class="bold fc2">d </tspan><tspan class="fc1">excluir </tspan><tspan class="fc9">• </tspan><tspan class="bold fc2">1-4 </tspan><tspan class="fc1">filtrar categoria </tspan><tspan class="fc9">• </tspan><tspan class="bold fc2">o </tspan><tspan class="fc1">ordenar </tspan><tspan class="fc9">…      </tspan></text>
 </svg>

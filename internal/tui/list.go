@@ -26,13 +26,11 @@ func (i entryItem) Title() string {
 }
 
 func (i entryItem) Description() string {
-	// Segments: date · category · tags.
+	// Segments: date · category pill · tags.
 	date := fmtDate(i.entry.OccurredAt)
 	seg := []string{
 		i.theme.Faint.Render(date),
-		lipgloss.NewStyle().
-			Foreground(i.theme.CategoryColor(i.entry.Category)).
-			Render(i.entry.Category.Label()),
+		i.theme.CategoryBadge(i.entry.Category),
 	}
 	if names := i.entry.TagNames(); len(names) > 0 {
 		chips := make([]string, 0, len(names))
