@@ -14,6 +14,10 @@ func (a *App) View() string {
 		return "Carregando…"
 	}
 
+	// Keep every sub-view sized for the current view and help height (the full
+	// help bar grows/shrinks), so the frame never exceeds the terminal.
+	a.applySizes()
+
 	body := a.bodyView()
 	if a.confirming {
 		body = a.overlayConfirm(body)

@@ -4,12 +4,15 @@
 package tui
 
 import (
+	"time"
+
 	"github.com/charmbracelet/bubbles/help"
 	"github.com/charmbracelet/bubbles/key"
 	"github.com/charmbracelet/bubbles/list"
 	"github.com/charmbracelet/bubbles/spinner"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/huh"
+	"github.com/charmbracelet/lipgloss"
 
 	"github.com/carloslimasis/skald/internal/model"
 	"github.com/carloslimasis/skald/internal/tui/styles"
@@ -68,6 +71,7 @@ type App struct {
 	// transient status line.
 	status      string
 	statusIsErr bool
+	statusGen   int
 }
 
 // New constructs the App wired to a repository and an optional exporter.
@@ -112,10 +116,16 @@ func Run(repo model.Repository, exporter MarkdownExporter) error {
 	return err
 }
 
+// chromeHeight is the number of lines consumed by the fixed chrome: the top
+// bar, the filter/spacer row, the status line, and the help bar. The help bar
+// grows when the full help (?) is toggled, so it is measured dynamically.
+func (a *App) chromeHeight() int {
+	return 3 + lipgloss.Height(a.helpView())
+}
+
 // contentHeight is the height available to a view's body, after chrome.
 func (a *App) contentHeight() int {
-	// top bar (1) + blank (1) + status (1) + help (1) = 4 lines of chrome.
-	h := a.height - 4
+	h := a.height - a.chromeHeight()
 	if h < 1 {
 		return 1
 	}
@@ -171,13 +181,19 @@ func (a *App) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return a, nil
 
 	case statusMsg:
+		a.statusGen++
 		a.status = msg.text
 		a.statusIsErr = msg.isErr
-		return a, nil
+		gen := a.statusGen
+		return a, tea.Tick(statusDuration, func(time.Time) tea.Msg {
+			return clearStatusMsg{gen: gen}
+		})
 
 	case clearStatusMsg:
-		a.status = ""
-		a.statusIsErr = false
+		if msg.gen == a.statusGen {
+			a.status = ""
+			a.statusIsErr = false
+		}
 		return a, nil
 
 	case tea.KeyMsg:

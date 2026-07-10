@@ -50,8 +50,9 @@ type statusMsg struct {
 	isErr bool
 }
 
-// clearStatusMsg wipes the status bar after a delay.
-type clearStatusMsg struct{}
+// clearStatusMsg wipes the status bar after a delay, but only if it still owns
+// the current generation (a newer flash supersedes an older one's timer).
+type clearStatusMsg struct{ gen int }
 
 // --- Commands ---------------------------------------------------------------
 
@@ -116,10 +117,11 @@ func (a *App) buildExport() tea.Cmd {
 	}
 }
 
-// flashStatus shows a status message and schedules it to clear.
+// statusDuration is how long a flashed status message stays visible.
+const statusDuration = 4 * time.Second
+
+// flashStatus shows a transient status message. The auto-clear timer is armed
+// by the statusMsg handler so it can be tagged with the message's generation.
 func flashStatus(text string, isErr bool) tea.Cmd {
-	return tea.Batch(
-		func() tea.Msg { return statusMsg{text: text, isErr: isErr} },
-		tea.Tick(4*time.Second, func(time.Time) tea.Msg { return clearStatusMsg{} }),
-	)
+	return func() tea.Msg { return statusMsg{text: text, isErr: isErr} }
 }
