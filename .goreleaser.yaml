@@ -122,6 +122,10 @@ brews:
   - name: skald
     ids:
       - skald
+    # Homebrew publishing is gated until the `carloslimasis/homebrew-tap` repo
+    # and the HOMEBREW_TAP_GITHUB_TOKEN secret exist. The formula is still built
+    # as a release artifact; flip skip_upload to "false" to start pushing it.
+    skip_upload: "true"
     repository:
       owner: carloslimasis
       name: homebrew-tap
