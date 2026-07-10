@@ -1,0 +1,3 @@
+# Keep the Docker build context minimal — goreleaser injects the prebuilt binary.
+*
+!skald
