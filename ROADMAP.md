@@ -14,7 +14,7 @@ implementarmos depois.
 
 | Tema | Decisão |
 |------|---------|
-| Linguagem | **Go 1.24** (última — 1.24.7 disponível) |
+| Linguagem | **Go 1.25** (o directive subiu de 1.24 → 1.25 na integração: `modernc.org/sqlite` exige `go >= 1.25`) |
 | Módulo | `github.com/carloslimasis/skald` |
 | Armazenamento | **SQLite embutido** via `modernc.org/sqlite` (pure Go, **sem CGO** → cross-compile trivial no goreleaser) |
 | Busca | **FTS5** (full-text search nativo do SQLite) |
@@ -120,9 +120,9 @@ de dados estar pronta.
 
 > ✅ Fase 0 concluída — **Tracks A–E estão liberadas para rodar em paralelo.**
 
-### Fase 1 — Tracks paralelas
+### Fase 1 — Tracks paralelas ✅ *(todas concluídas — executadas em paralelo via worktrees)*
 
-#### 🅰 Track A — Camada de dados *(depende de F0.2)*
+#### 🅰 Track A — Camada de dados ✅ *(depende de F0.2)*
 | # | Task |
 |---|------|
 | A1 | Conexão `modernc.org/sqlite` + runner de migrations (embed) + schema inicial (`entries`, `tags`, `entry_tags`, `links`) |
@@ -130,7 +130,7 @@ de dados estar pronta.
 | A3 | Repositório concreto: CRUD, gestão de tags, busca (FTS), filtros (data/categoria/tag), agregações de stats |
 | A4 | Testes do store (com DB temporário) |
 
-#### 🅱 Track B — Comandos CLI *(depende de F0.2; usa a interface `Repository`)*
+#### 🅱 Track B — Comandos CLI ✅ *(depende de F0.2; usa a interface `Repository`)*
 | # | Task |
 |---|------|
 | B1 | Setup cobra + fang, root command, flags globais, wiring de config |
@@ -141,7 +141,7 @@ de dados estar pronta.
 | B6 | `import` (JSON/CSV) + `backup`/`restore` |
 | B7 | Testes de CLI (golden) |
 
-#### 🅲 Track C — TUI *(depende de F0.2; usa a interface `Repository`)*
+#### 🅲 Track C — TUI ✅ *(depende de F0.2; usa a interface `Repository`)*
 | # | Task |
 |---|------|
 | C1 | Tema lipgloss (`internal/tui/styles`) light/dark |
@@ -153,7 +153,7 @@ de dados estar pronta.
 | C7 | View de preview/export |
 | C8 | Testes de TUI (`teatest`) |
 
-#### 🅳 Track D — Engine de export *(depende só de F0.2)*
+#### 🅳 Track D — Engine de export ✅ *(depende só de F0.2)*
 | # | Task |
 |---|------|
 | D1 | Templates Go embutidos + mecanismo de override (dir do usuário / `--template`) |
@@ -161,7 +161,7 @@ de dados estar pronta.
 | D3 | Integração glamour para preview |
 | D4 | Testes (golden files) |
 
-#### 🅴 Track E — DevEx & Release *(independente; só precisa do go.mod da F0.1)*
+#### 🅴 Track E — DevEx & Release ✅ *(independente; só precisa do go.mod da F0.1)*
 | # | Task |
 |---|------|
 | E1 | `Makefile` (`build`, `run`, `test`, `lint`, `fmt`, `tidy`, `cover`, `snapshot`) |
@@ -173,7 +173,7 @@ de dados estar pronta.
 | E7 | `README` completo, `CONTRIBUTING`, badges, `LICENSE` |
 | E8 | *(opcional)* SessionStart hook p/ Claude Code na web (roda testes/lint nas sessões) |
 
-### Fase 2 — Integração & polish *(depois das tracks)*
+### Fase 2 — Integração & polish ✅ *(concluída)*
 | # | Task |
 |---|------|
 | G1 | Ligar CLI + TUI ao repositório real; `skald` sem args abre a TUI |
