@@ -34,9 +34,10 @@ func (a *App) visibleEntries() []model.Entry {
 	return out
 }
 
-// refreshList repopulates the bubbles list from the currently visible entries.
+// refreshList repopulates the bubbles list from the currently visible entries,
+// ordered by the active sort mode.
 func (a *App) refreshList() tea.Cmd {
-	return a.list.SetItems(toItems(a.visibleEntries(), a.theme))
+	return a.list.SetItems(toItems(a.orderedEntries(), a.theme))
 }
 
 // toggleCategory flips a category in the filter by its 1-based index (as shown

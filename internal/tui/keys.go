@@ -13,6 +13,7 @@ type keyMap struct {
 	Export      key.Binding
 	FilterCat   key.Binding
 	FilterClear key.Binding
+	Sort        key.Binding
 	Back        key.Binding
 	Refresh     key.Binding
 	Help        key.Binding
@@ -57,6 +58,10 @@ func defaultKeyMap() keyMap {
 			key.WithKeys("0"),
 			key.WithHelp("0", "limpar filtro"),
 		),
+		Sort: key.NewBinding(
+			key.WithKeys("o"),
+			key.WithHelp("o", "ordenar"),
+		),
 		Back: key.NewBinding(
 			key.WithKeys("esc"),
 			key.WithHelp("esc", "voltar"),
@@ -86,14 +91,14 @@ func defaultKeyMap() keyMap {
 
 // listShortHelp is the compact help shown on the list view.
 func (k keyMap) listShortHelp() []key.Binding {
-	return []key.Binding{k.Open, k.Add, k.Edit, k.Delete, k.FilterCat, k.Dashboard, k.Export, k.Help, k.Quit}
+	return []key.Binding{k.Open, k.Add, k.Edit, k.Delete, k.FilterCat, k.Sort, k.Dashboard, k.Export, k.Help, k.Quit}
 }
 
 // listFullHelp is the expanded help shown on the list view.
 func (k keyMap) listFullHelp() [][]key.Binding {
 	return [][]key.Binding{
 		{k.Open, k.Add, k.Edit, k.Delete},
-		{k.FilterCat, k.FilterClear, k.Dashboard, k.Export, k.Refresh},
+		{k.FilterCat, k.FilterClear, k.Sort, k.Dashboard, k.Export, k.Refresh},
 		{k.Help, k.Quit},
 	}
 }

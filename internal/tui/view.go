@@ -42,6 +42,9 @@ func (a *App) topBar() string {
 		return left
 	}
 	right := t.Faint.Render(a.countLabel())
+	if a.view == viewList && len(a.entries) > 0 {
+		right = t.Subtitle.Render(a.sortLabel()) + t.Faint.Render("  ·  ") + right
+	}
 	if lipgloss.Width(right)+1 > gap {
 		right = ""
 	}

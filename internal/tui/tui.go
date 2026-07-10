@@ -52,6 +52,9 @@ type App struct {
 	// catFilter is the active category filter (empty/all-false = show all).
 	catFilter map[model.Category]bool
 
+	// sortMode indexes the active list ordering (see order.go).
+	sortMode int
+
 	list      list.Model
 	detail    detailModel
 	dashboard dashboardModel
@@ -310,6 +313,9 @@ func (a *App) handleListKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 
 	case key.Matches(msg, a.keys.FilterClear):
 		return a, a.clearCategoryFilter()
+
+	case key.Matches(msg, a.keys.Sort):
+		return a, a.cycleSort()
 	}
 
 	return a.forward(msg)
