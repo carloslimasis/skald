@@ -1,0 +1,142 @@
+# goreleaser v2 configuration for skald.
+# Docs: https://goreleaser.com
+version: 2
+
+project_name: skald
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: skald
+    main: ./cmd/skald
+    binary: skald
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+      - -X github.com/carloslimasis/skald/internal/version.Version={{ .Version }}
+      - -X github.com/carloslimasis/skald/internal/version.Commit={{ .ShortCommit }}
+      - -X github.com/carloslimasis/skald/internal/version.Date={{ .Date }}
+
+archives:
+  - id: skald
+    ids:
+      - skald
+    name_template: >-
+      {{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}
+    formats:
+      - tar.gz
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    files:
+      - README.md
+      - LICENSE
+
+checksum:
+  name_template: "checksums.txt"
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-next"
+
+changelog:
+  sort: asc
+  use: github
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+      - "merge conflict"
+      - Merge pull request
+      - Merge branch
+  groups:
+    - title: Features
+      regexp: '^.*?feat(\(.+\))??!?:.+$'
+      order: 0
+    - title: Bug fixes
+      regexp: '^.*?fix(\(.+\))??!?:.+$'
+      order: 1
+    - title: Performance improvements
+      regexp: '^.*?perf(\(.+\))??!?:.+$'
+      order: 2
+    - title: Refactors
+      regexp: '^.*?refactor(\(.+\))??!?:.+$'
+      order: 3
+    - title: Others
+      order: 999
+
+dockers:
+  - id: skald-amd64
+    goos: linux
+    goarch: amd64
+    dockerfile: Dockerfile
+    use: buildx
+    image_templates:
+      - "ghcr.io/carloslimasis/skald:{{ .Version }}-amd64"
+      - "ghcr.io/carloslimasis/skald:latest-amd64"
+    build_flag_templates:
+      - "--platform=linux/amd64"
+      - "--label=org.opencontainers.image.title={{ .ProjectName }}"
+      - "--label=org.opencontainers.image.version={{ .Version }}"
+      - "--label=org.opencontainers.image.revision={{ .FullCommit }}"
+      - "--label=org.opencontainers.image.source=https://github.com/carloslimasis/skald"
+  - id: skald-arm64
+    goos: linux
+    goarch: arm64
+    dockerfile: Dockerfile
+    use: buildx
+    image_templates:
+      - "ghcr.io/carloslimasis/skald:{{ .Version }}-arm64"
+      - "ghcr.io/carloslimasis/skald:latest-arm64"
+    build_flag_templates:
+      - "--platform=linux/arm64"
+      - "--label=org.opencontainers.image.title={{ .ProjectName }}"
+      - "--label=org.opencontainers.image.version={{ .Version }}"
+      - "--label=org.opencontainers.image.revision={{ .FullCommit }}"
+      - "--label=org.opencontainers.image.source=https://github.com/carloslimasis/skald"
+
+docker_manifests:
+  - name_template: "ghcr.io/carloslimasis/skald:{{ .Version }}"
+    image_templates:
+      - "ghcr.io/carloslimasis/skald:{{ .Version }}-amd64"
+      - "ghcr.io/carloslimasis/skald:{{ .Version }}-arm64"
+  - name_template: "ghcr.io/carloslimasis/skald:latest"
+    image_templates:
+      - "ghcr.io/carloslimasis/skald:latest-amd64"
+      - "ghcr.io/carloslimasis/skald:latest-arm64"
+
+brews:
+  - name: skald
+    ids:
+      - skald
+    repository:
+      owner: carloslimasis
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    homepage: "https://github.com/carloslimasis/skald"
+    description: "Um brag document de linha de comando com TUI elegante."
+    license: "MIT"
+    commit_author:
+      name: goreleaserbot
+      email: goreleaser@carloslimasis.dev
+    directory: Formula
+    install: |
+      bin.install "skald"
+    test: |
+      system "#{bin}/skald", "--version"
+
+release:
+  prerelease: auto
