@@ -1,0 +1,31 @@
+<svg width="760px" height="420px" viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve">
+    <style>
+        * {
+            font-family: SFMono-Regular, Menlo, Consolas, monospace, monospace;
+            font-size: 14px;
+        }
+        tspan, text {
+            font-variant-ligatures: none;
+            dominant-baseline: central;
+            white-space: pre;
+            fill: #bbbbbb;
+        }
+        .bg {
+            stroke-width: "0.5px";
+        }
+    </style>
+    <rect width="100%" height="100%" x="0" y="0" style="fill: #000000"/>
+<text x="12px" y="21px"><tspan> ✦ skald   Conquistas                                                Data ↓  ·  4 conquistas</tspan></text>
+<text x="12px" y="39px"><tspan>Cat 1○ 2○ 3○ 4○                                                                             </tspan></text>
+<text x="12px" y="57px"><tspan>   Minhas conquistas                                                                        </tspan></text>
+<text x="12px" y="93px"><tspan>4 conquistas                                                                                </tspan></text>
+<text x="12px" y="111px"><tspan>│ ● Certificação CKAD                                                                       </tspan></text>
+<text x="12px" y="129px"><tspan>│ 02 jun 2026 · Aprendizado &amp; Skills · #k8s                                                 </tspan></text>
+<text x="12px" y="165px"><tspan>  ● Reduzi custo de infra em 22%                                                            </tspan></text>
+<text x="12px" y="183px"><tspan>  20 mai 2026 · Impacto &amp; Métricas · #custo                                                 </tspan></text>
+<text x="12px" y="219px"><tspan>  ● Mentoria de dois juniores                                                               </tspan></text>
+<text x="12px" y="237px"><tspan>  12 abr 2026 · Colaboração &amp; Liderança                                                     </tspan></text>
+<text x="12px" y="273px"><tspan>  ● Migrei o pipeline de CI para Go 1.25                                                    </tspan></text>
+<text x="12px" y="291px"><tspan>  01 mar 2026 · Entregas &amp; Projetos · #infra #go                                            </tspan></text>
+<text x="12px" y="399px"><tspan>enter abrir • a adicionar • e editar • d excluir • 1-4 filtrar categoria • o ordenar …      </tspan></text>
+</svg>

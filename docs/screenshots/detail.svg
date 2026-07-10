@@ -1,0 +1,39 @@
+<svg width="760px" height="420px" viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve">
+    <style>
+        * {
+            font-family: SFMono-Regular, Menlo, Consolas, monospace, monospace;
+            font-size: 14px;
+        }
+        tspan, text {
+            font-variant-ligatures: none;
+            dominant-baseline: central;
+            white-space: pre;
+            fill: #bbbbbb;
+        }
+        .bg {
+            stroke-width: "0.5px";
+        }
+        .bold {
+            font-weight: bold;
+        }
+        <!-- Background custom colors -->
+        .bc0 { stroke: #5f5fff; fill: #5f5fff; }
+        <!-- Foreground custom colors -->
+        .fc0 { fill: #ffff87; }
+        .fc1 { fill: #dddddd; }
+    </style>
+    <rect width="100%" height="100%" x="0" y="0" style="fill: #000000"/>
+<g class="bg">
+<rect x="28px" y="192px" width="80px" height="18px" class="bc0"/>
+</g>
+<text x="12px" y="21px"><tspan> ✦ skald   Detalhe                                                              4 conquistas</tspan></text>
+<text x="12px" y="57px"><tspan>Migrei o pipeline de CI para Go 1.25   Entregas &amp; Projetos                                  </tspan></text>
+<text x="12px" y="93px"><tspan>Data: 01 mar 2026                                                                           </tspan></text>
+<text x="12px" y="111px"><tspan>Projeto: Plataforma                                                                         </tspan></text>
+<text x="12px" y="129px"><tspan>Impacto: 40% mais rápido                                                                    </tspan></text>
+<text x="12px" y="147px"><tspan>Tags: #infra #go                                                                            </tspan></text>
+<text x="12px" y="165px"><tspan>────────────────────────────────────────────────────────────────────────────────────────────</tspan></text>
+<text x="12px" y="201px"><tspan>   </tspan><tspan class="bold fc0">Contexto                                                                                 </tspan></text>
+<text x="12px" y="237px"><tspan>  </tspan><tspan class="fc1">Build mais enxuto e reprodutível, sem CGO.                                                </tspan></text>
+<text x="12px" y="399px"><tspan>esc voltar • q sair                                                                         </tspan></text>
+</svg>

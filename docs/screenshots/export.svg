@@ -1,0 +1,41 @@
+<svg width="760px" height="420px" viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve">
+    <style>
+        * {
+            font-family: SFMono-Regular, Menlo, Consolas, monospace, monospace;
+            font-size: 14px;
+        }
+        tspan, text {
+            font-variant-ligatures: none;
+            dominant-baseline: central;
+            white-space: pre;
+            fill: #bbbbbb;
+        }
+        .bg {
+            stroke-width: "0.5px";
+        }
+        .bold {
+            font-weight: bold;
+        }
+        <!-- Background custom colors -->
+        .bc0 { stroke: #5f5fff; fill: #5f5fff; }
+        .bc1 { stroke: #2c2c2c; fill: #2c2c2c; }
+        <!-- Foreground custom colors -->
+        .fc0 { fill: #ffff87; }
+        .fc1 { fill: #dddddd; }
+        .fc2 { fill: #00afff; }
+        .fc3 { fill: #ff5f5f; }
+    </style>
+    <rect width="100%" height="100%" x="0" y="0" style="fill: #000000"/>
+<g class="bg">
+<rect x="28px" y="66px" width="200px" height="18px" class="bc0"/>
+<rect x="108px" y="210px" width="56px" height="18px" class="bc1"/>
+</g>
+<text x="12px" y="21px"><tspan> ✦ skald   Exportar                                                             4 conquistas</tspan></text>
+<text x="12px" y="75px"><tspan>   </tspan><tspan class="bold fc0">Documento de Conquistas                                                                  </tspan></text>
+<text x="12px" y="111px"><tspan>  </tspan><tspan class="bold fc2">## 2º Trimestre de 2026                                                                   </tspan></text>
+<text x="12px" y="147px"><tspan>  </tspan><tspan class="bold fc2">### Impacto &amp; Métricas                                                                    </tspan></text>
+<text x="12px" y="183px"><tspan>  </tspan><tspan class="fc1">• </tspan><tspan class="bold fc1">Reduzi custo de infra em 22% </tspan><tspan class="fc1">(2026-05-20)                                               </tspan></text>
+<text x="12px" y="201px"><tspan>    </tspan><tspan class="fc1">• </tspan><tspan class="bold fc1">Impacto: </tspan><tspan class="fc1">-22% AWS                                                                     </tspan></text>
+<text x="12px" y="219px"><tspan>    </tspan><tspan class="fc1">• Tags:  </tspan><tspan class="fc3">custo                                                                          </tspan></text>
+<text x="12px" y="399px"><tspan>esc voltar • q sair                                                                         </tspan></text>
+</svg>

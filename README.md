@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="#status"><img alt="status" src="https://img.shields.io/badge/status-early%20development-yellow"></a>
+  <a href="#status"><img alt="status" src="https://img.shields.io/badge/status-beta-blue"></a>
   <img alt="go" src="https://img.shields.io/badge/go-1.25-00ADD8?logo=go&logoColor=white">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-green">
 </p>
@@ -20,38 +20,91 @@ entregou, o impacto que gerou, o que aprendeu e como colaborou. O `skald` guarda
 tudo localmente e transforma isso em um belo Markdown na hora da sua avaliação de
 desempenho, atualização de portfólio ou de currículo.
 
-## Status
+## Capturas de tela
 
-🚧 **Em desenvolvimento inicial.** Consulte o [ROADMAP.md](./ROADMAP.md) para o
-plano completo, as decisões de arquitetura e as tasks.
+<p align="center">
+  <img src="docs/screenshots/list.svg" alt="Lista de conquistas com filtro por categoria e ordenação" width="760"><br>
+  <sub>Lista — filtro por categoria (1–4), ordenação (o), busca (/) e contagem ao vivo</sub>
+</p>
 
-## Funcionalidades planejadas
+<p align="center">
+  <img src="docs/screenshots/detail.svg" alt="Detalhe de uma conquista renderizado com glamour" width="380">
+  <img src="docs/screenshots/dashboard.svg" alt="Painel de estatísticas" width="380">
+</p>
+<p align="center">
+  <sub>Detalhe (Markdown via glamour) · Painel de estatísticas com sequências e barras por categoria</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/export.svg" alt="Pré-visualização do export em Markdown" width="380"><br>
+  <sub>Pré-visualização do export em Markdown, agrupado por período e categoria</sub>
+</p>
+
+## Funcionalidades
 
 - 📝 **CRUD de conquistas** com modelo rico (categoria, tags, impacto, links, projeto)
-- 🖥️ **TUI elegante** (charm/bubbletea) para navegar, filtrar e editar
+- 🖥️ **TUI elegante** (charm/bubbletea) para navegar, filtrar, ordenar e editar
 - ⌨️ **CLI equilibrada** para adição rápida no fluxo de trabalho
-- 🔎 **Busca full-text** (SQLite FTS5) e filtros por data/categoria/tag
-- 📊 **Dashboard** de estatísticas
+- 🔎 **Busca full-text** (SQLite FTS5) e filtros por data/categoria/tag/projeto
+- 🗂️ **Filtro por categoria** e **ordenação** (data ↕ / título) na lista
+- 📊 **Dashboard** de estatísticas (totais, sequências, distribuição)
 - 📤 **Export Markdown** com templates customizáveis, agrupado por período e categoria
 - 👀 **Preview** renderizado no terminal (glamour)
 - 💾 **Import & backup** do seu histórico
 
 ## Instalação
 
-> Ainda não há releases. Assim que o pipeline estiver pronto:
-
 ```sh
-# go install
+# go install (requer Go 1.25+)
 go install github.com/carloslimasis/skald/cmd/skald@latest
 
-# Homebrew (em breve)
+# Homebrew (em breve, após o primeiro release)
 # brew install carloslimasis/tap/skald
 ```
 
+Binários multiplataforma e imagem Docker (GHCR) são publicados a cada tag via
+GoReleaser.
+
+## Uso
+
+### TUI
+
+Rode `skald` sem argumentos para abrir a interface interativa:
+
+```sh
+skald
+```
+
+Atalhos da lista: `enter` abrir · `a` adicionar · `e` editar · `d` excluir ·
+`/` buscar · `1`–`4` filtrar categoria · `0` limpar filtro · `o` ordenar ·
+`s` painel · `x` exportar · `?` ajuda · `q` sair.
+
+### CLI
+
+```sh
+# registrar uma conquista
+skald add -t "Migrei o pipeline pra Go 1.25" -c delivery \
+  --impact "build 40% mais rápido" -p Plataforma --tag go --tag ci \
+  --link "PR=https://github.com/carloslimasis/skald/pull/1"
+
+skald list                     # tabela das conquistas
+skald search pipeline          # busca full-text (FTS5)
+skald stats                    # totais e sequências
+skald export --from 2026-01-01 --to 2026-06-30 -o brag.md   # export Markdown
+skald export --preview         # pré-visualiza no terminal (glamour)
+skald backup -o backup.json    # dump em JSON
+skald import --file backup.json
+```
+
+Os dados ficam em `$XDG_DATA_HOME/skald/skald.db` (SQLite); templates de export
+customizados em `$XDG_CONFIG_HOME/skald/templates/`.
+
 ## Stack
 
-Go 1.24 · SQLite (`modernc.org/sqlite`, sem CGO) · charm (`bubbletea`,
-`lipgloss`, `bubbles`, `huh`, `glamour`) · `cobra` + `fang` · goreleaser.
+Go 1.25 · SQLite (`modernc.org/sqlite`, sem CGO) · charm (`bubbletea`,
+`lipgloss`, `bubbles`, `huh`, `glamour`) · `cobra` + `fang` · GoReleaser.
+
+Consulte o [ROADMAP.md](./ROADMAP.md) para a arquitetura e o planejamento.
 
 ## Licença
 

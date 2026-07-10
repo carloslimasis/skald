@@ -1,0 +1,33 @@
+<svg width="760px" height="420px" viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve">
+    <style>
+        * {
+            font-family: SFMono-Regular, Menlo, Consolas, monospace, monospace;
+            font-size: 14px;
+        }
+        tspan, text {
+            font-variant-ligatures: none;
+            dominant-baseline: central;
+            white-space: pre;
+            fill: #bbbbbb;
+        }
+        .bg {
+            stroke-width: "0.5px";
+        }
+    </style>
+    <rect width="100%" height="100%" x="0" y="0" style="fill: #000000"/>
+<text x="12px" y="21px"><tspan> ✦ skald   Painel                                                               4 conquistas</tspan></text>
+<text x="12px" y="57px"><tspan>Painel                                                                                      </tspan></text>
+<text x="12px" y="93px"><tspan>╭──────────────╮  ╭──────────────────────────╮  ╭───────────────────╮  ╭───────────╮        </tspan></text>
+<text x="12px" y="111px"><tspan>│  4           │  │  0                       │  │  0                │  │  —        │        </tspan></text>
+<text x="12px" y="129px"><tspan>│  conquistas  │  │  sequência atual (sem.)  │  │  maior sequência  │  │  período  │        </tspan></text>
+<text x="12px" y="147px"><tspan>╰──────────────╯  ╰──────────────────────────╯  ╰───────────────────╯  ╰───────────╯        </tspan></text>
+<text x="12px" y="183px"><tspan>Por categoria                                                                               </tspan></text>
+<text x="12px" y="201px"><tspan>Entregas &amp; Projetos      ████████████████████████████████████████  1                        </tspan></text>
+<text x="12px" y="219px"><tspan>Impacto &amp; Métricas       ████████████████████████████████████████  1                        </tspan></text>
+<text x="12px" y="237px"><tspan>Aprendizado &amp; Skills     ████████████████████████████████████████  1                        </tspan></text>
+<text x="12px" y="255px"><tspan>Colaboração &amp; Liderança  ████████████████████████████████████████  1                        </tspan></text>
+<text x="12px" y="291px"><tspan>Principais projetos                                                                         </tspan></text>
+<text x="12px" y="309px"><tspan>  • (sem projeto)  (2)                                                                      </tspan></text>
+<text x="12px" y="327px"><tspan>  • Plataforma  (2)                                                                         </tspan></text>
+<text x="12px" y="399px"><tspan>esc voltar • q sair                                                                         </tspan></text>
+</svg>
