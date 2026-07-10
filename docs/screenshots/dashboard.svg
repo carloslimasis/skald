@@ -18,19 +18,21 @@
         }
         <!-- Background custom colors -->
         .bc0 { stroke: #a78bfa; fill: #a78bfa; }
-        .bc1 { stroke: #1f2030; fill: #1f2030; }
+        .bc1 { stroke: #1e1b2e; fill: #1e1b2e; }
         <!-- Foreground custom colors -->
         .fc0 { fill: #12131a; }
-        .fc1 { fill: #6b7180; }
-        .fc2 { fill: #22d3ee; }
-        .fc3 { fill: #9ca3af; }
+        .fc1 { fill: #6e6790; }
+        .fc2 { fill: #b29cf9; }
+        .fc3 { fill: #9e95c0; }
         .fc4 { fill: #a78bfa; }
-        .fc5 { fill: #34d399; }
-        .fc6 { fill: #fbbf24; }
-        .fc7 { fill: #60a5fa; }
-        .fc8 { fill: #e5e7eb; }
-        .fc9 { fill: #f371b6; }
-        .fc10 { fill: #3c3c3c; }
+        .fc5 { fill: #c3b5fd; }
+        .fc6 { fill: #8e79e8; }
+        .fc7 { fill: #d3c3fc; }
+        .fc8 { fill: #e7e3f3; }
+        .fc9 { fill: #b69bf6; }
+        .fc10 { fill: #9a78f0; }
+        .fc11 { fill: #7e56e8; }
+        .fc12 { fill: #3c3c3c; }
     </style>
     <rect width="100%" height="100%" x="0" y="0" style="fill: #000000"/>
 <g class="bg">
@@ -45,11 +47,11 @@
 <text x="12px" y="147px"><tspan class="fc4">╰──────────────╯  </tspan><tspan class="fc5">╰──────────────────────────╯  </tspan><tspan class="fc6">╰───────────────────╯  </tspan><tspan class="fc2">╰───────────╯        </tspan></text>
 <text x="12px" y="183px"><tspan class="bold fc2">Por categoria                                                                               </tspan></text>
 <text x="12px" y="201px"><tspan class="fc7">Entregas &amp; Projetos      ████████████████████████████████████████  </tspan><tspan class="fc8">1                        </tspan></text>
-<text x="12px" y="219px"><tspan class="fc5">Impacto &amp; Métricas       ████████████████████████████████████████  </tspan><tspan class="fc8">1                        </tspan></text>
-<text x="12px" y="237px"><tspan class="fc6">Aprendizado &amp; Skills     ████████████████████████████████████████  </tspan><tspan class="fc8">1                        </tspan></text>
-<text x="12px" y="255px"><tspan class="fc9">Colaboração &amp; Liderança  ████████████████████████████████████████  </tspan><tspan class="fc8">1                        </tspan></text>
+<text x="12px" y="219px"><tspan class="fc9">Impacto &amp; Métricas       ████████████████████████████████████████  </tspan><tspan class="fc8">1                        </tspan></text>
+<text x="12px" y="237px"><tspan class="fc10">Aprendizado &amp; Skills     ████████████████████████████████████████  </tspan><tspan class="fc8">1                        </tspan></text>
+<text x="12px" y="255px"><tspan class="fc11">Colaboração &amp; Liderança  ████████████████████████████████████████  </tspan><tspan class="fc8">1                        </tspan></text>
 <text x="12px" y="291px"><tspan class="bold fc2">Principais projetos                                                                         </tspan></text>
 <text x="12px" y="309px"><tspan>  </tspan><tspan class="bold fc4">• </tspan><tspan class="fc8">(sem projeto)  </tspan><tspan class="fc1">(2)                                                                      </tspan></text>
 <text x="12px" y="327px"><tspan>  </tspan><tspan class="bold fc4">• </tspan><tspan class="fc8">Plataforma  </tspan><tspan class="fc1">(2)                                                                         </tspan></text>
-<text x="12px" y="399px"><tspan class="bold fc2">esc </tspan><tspan class="fc1">voltar </tspan><tspan class="fc10">• </tspan><tspan class="bold fc2">q </tspan><tspan class="fc1">sair                                                                         </tspan></text>
+<text x="12px" y="399px"><tspan class="bold fc2">esc </tspan><tspan class="fc1">voltar </tspan><tspan class="fc12">• </tspan><tspan class="bold fc2">q </tspan><tspan class="fc1">sair                                                                         </tspan></text>
 </svg>

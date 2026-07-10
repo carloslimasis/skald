@@ -14,7 +14,7 @@ import (
 // otherwise wash the element out.
 type Palette struct {
 	Primary   lipgloss.Color // brand accent (violet)
-	Secondary lipgloss.Color // secondary accent (cyan)
+	Secondary lipgloss.Color // lighter tone of the same hue
 	Text      lipgloss.Color
 	Muted     lipgloss.Color
 	Subtle    lipgloss.Color
@@ -48,19 +48,21 @@ type Theme struct {
 	Badge   lipgloss.Style
 }
 
-// DefaultTheme returns skald's built-in "midnight violet" theme.
+// DefaultTheme returns skald's built-in "monochrome violet" theme: a single
+// hue expressed as a tonal ramp, with different tones assigned to different
+// components for a calm, cohesive look.
 func DefaultTheme() *Theme {
 	p := Palette{
-		Primary:   lipgloss.Color("#A78BFA"),
-		Secondary: lipgloss.Color("#22D3EE"),
-		Text:      lipgloss.Color("#E5E7EB"),
-		Muted:     lipgloss.Color("#9CA3AF"),
-		Subtle:    lipgloss.Color("#6B7280"),
-		Surface:   lipgloss.Color("#1F2130"),
-		Border:    lipgloss.Color("#3B3F54"),
-		Success:   lipgloss.Color("#34D399"),
-		Danger:    lipgloss.Color("#F87171"),
-		Warning:   lipgloss.Color("#FBBF24"),
+		Primary:   lipgloss.Color("#A78BFA"), // brand / accent (violet 300)
+		Secondary: lipgloss.Color("#B29CF9"), // lighter accent — breadcrumb, sort, tags
+		Text:      lipgloss.Color("#E7E3F4"), // primary text (violet-tinted near-white)
+		Muted:     lipgloss.Color("#9E95C0"), // secondary text
+		Subtle:    lipgloss.Color("#6E6790"), // faint text, dividers
+		Surface:   lipgloss.Color("#1E1B2E"), // panels, header band
+		Border:    lipgloss.Color("#39324F"), // borders
+		Success:   lipgloss.Color("#C4B5FD"), // lighter violet tone
+		Danger:    lipgloss.Color("#D6BBFB"), // brightest violet (attention)
+		Warning:   lipgloss.Color("#8E79E8"), // deeper violet tone
 	}
 	return newTheme(p)
 }
@@ -128,17 +130,19 @@ func newTheme(p Palette) *Theme {
 	return t
 }
 
-// CategoryColor maps a category to its signature accent colour.
+// CategoryColor maps a category to a distinct tone of the theme's single hue,
+// forming a light→deep violet ramp so categories stay distinguishable while the
+// palette remains monochromatic.
 func (t *Theme) CategoryColor(c model.Category) lipgloss.Color {
 	switch c {
 	case model.CategoryDelivery:
-		return lipgloss.Color("#60A5FA") // blue
+		return lipgloss.Color("#D3C4FC") // lightest violet
 	case model.CategoryImpact:
-		return lipgloss.Color("#34D399") // green
+		return lipgloss.Color("#B69BF6")
 	case model.CategoryLearning:
-		return lipgloss.Color("#FBBF24") // amber
+		return lipgloss.Color("#9A78F0")
 	case model.CategoryCollaboration:
-		return lipgloss.Color("#F472B6") // pink
+		return lipgloss.Color("#7E56E8") // deepest violet
 	default:
 		return t.Palette.Muted
 	}

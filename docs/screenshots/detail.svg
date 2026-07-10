@@ -18,19 +18,20 @@
         }
         <!-- Background custom colors -->
         .bc0 { stroke: #a78bfa; fill: #a78bfa; }
-        .bc1 { stroke: #1f2030; fill: #1f2030; }
-        .bc2 { stroke: #60a5fa; fill: #60a5fa; }
-        .bc3 { stroke: #5f5fff; fill: #5f5fff; }
+        .bc1 { stroke: #1e1b2e; fill: #1e1b2e; }
+        .bc2 { stroke: #d3c3fc; fill: #d3c3fc; }
+        .bc3 { stroke: #6d28d9; fill: #6d28d9; }
         <!-- Foreground custom colors -->
         .fc0 { fill: #12131a; }
-        .fc1 { fill: #6b7180; }
-        .fc2 { fill: #22d3ee; }
-        .fc3 { fill: #9ca3af; }
+        .fc1 { fill: #6e6790; }
+        .fc2 { fill: #b29cf9; }
+        .fc3 { fill: #9e95c0; }
         .fc4 { fill: #a78bfa; }
-        .fc5 { fill: #e5e7eb; }
-        .fc6 { fill: #ffff87; }
+        .fc5 { fill: #e7e3f3; }
+        .fc6 { fill: #ede9fe; }
         .fc7 { fill: #dddddd; }
-        .fc8 { fill: #3c3c3c; }
+        .fc8 { fill: #c3b5fd; }
+        .fc9 { fill: #3c3c3c; }
     </style>
     <rect width="100%" height="100%" x="0" y="0" style="fill: #000000"/>
 <g class="bg">
@@ -49,6 +50,6 @@
 <text x="12px" y="147px"><tspan class="bold fc2">Tags:  </tspan><tspan class="fc2">#infra   #go                                                                         </tspan></text>
 <text x="12px" y="165px"><tspan class="fc1">────────────────────────────────────────────────────────────────────────────────────────────</tspan></text>
 <text x="12px" y="201px"><tspan>   </tspan><tspan class="bold fc6">Contexto                                                                                 </tspan></text>
-<text x="12px" y="237px"><tspan>  </tspan><tspan class="fc7">Build mais enxuto e reprodutível, sem CGO.                                                </tspan></text>
-<text x="12px" y="399px"><tspan class="bold fc2">esc </tspan><tspan class="fc1">voltar </tspan><tspan class="fc8">• </tspan><tspan class="bold fc2">q </tspan><tspan class="fc1">sair                                                                         </tspan></text>
+<text x="12px" y="237px"><tspan>  </tspan><tspan class="fc7">Build mais enxuto e reprodutível, </tspan><tspan class="bold fc8">sem CGO</tspan><tspan class="fc7">.                                                </tspan></text>
+<text x="12px" y="399px"><tspan class="bold fc2">esc </tspan><tspan class="fc1">voltar </tspan><tspan class="fc9">• </tspan><tspan class="bold fc2">q </tspan><tspan class="fc1">sair                                                                         </tspan></text>
 </svg>

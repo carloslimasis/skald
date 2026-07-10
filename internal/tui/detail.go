@@ -7,6 +7,8 @@ import (
 	"github.com/charmbracelet/bubbles/viewport"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/glamour"
+	"github.com/charmbracelet/glamour/ansi"
+	glamourstyles "github.com/charmbracelet/glamour/styles"
 	"github.com/charmbracelet/lipgloss"
 
 	"github.com/carloslimasis/skald/internal/model"
@@ -126,14 +128,14 @@ func (d detailModel) update(msg tea.Msg) (detailModel, tea.Cmd) {
 	return d, cmd
 }
 
-// renderMarkdown renders Markdown to ANSI using glamour's dark style, wrapped
-// to the available width. Failures degrade to the raw source.
+// renderMarkdown renders Markdown to ANSI using skald's monochrome glamour
+// style, wrapped to the available width. Failures degrade to the raw source.
 func renderMarkdown(src string, width int) string {
 	if width <= 0 {
 		width = 80
 	}
 	r, err := glamour.NewTermRenderer(
-		glamour.WithStandardStyle("dark"),
+		glamour.WithStyles(monoGlamourStyle),
 		glamour.WithWordWrap(width),
 	)
 	if err != nil {
@@ -145,3 +147,35 @@ func renderMarkdown(src string, width int) string {
 	}
 	return out
 }
+
+func strPtr(s string) *string { return &s }
+func boolPtr(b bool) *bool    { return &b }
+
+// monoGlamourStyle is a monochrome (violet) glamour style derived from the dark
+// preset: headings and inline emphasis become tones of the theme hue, and code
+// syntax highlighting is disabled so rendered Markdown stays on-palette.
+var monoGlamourStyle = func() ansi.StyleConfig {
+	c := glamourstyles.DarkStyleConfig
+
+	c.H1.Color = strPtr("#EDE9FE")
+	c.H1.BackgroundColor = strPtr("#6D28D9")
+	c.H1.Bold = boolPtr(true)
+	c.H2.Color = strPtr("#C4B5FD")
+	c.H3.Color = strPtr("#B29CF9")
+	c.H4.Color = strPtr("#9E95C0")
+	c.H5.Color = strPtr("#9E95C0")
+	c.H6.Color = strPtr("#6E6790")
+
+	c.Strong.Color = strPtr("#C4B5FD")
+	c.Emph.Color = strPtr("#9E95C0")
+	c.Link.Color = strPtr("#B29CF9")
+	c.LinkText.Color = strPtr("#B29CF9")
+	c.BlockQuote.Color = strPtr("#9E95C0")
+
+	c.Code.Color = strPtr("#C4B5FD")
+	c.Code.BackgroundColor = strPtr("#1E1B2E")
+	// Disable coloured syntax highlighting so code blocks stay monochrome.
+	c.CodeBlock.Chroma = nil
+
+	return c
+}()
