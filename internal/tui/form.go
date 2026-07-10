@@ -5,10 +5,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/carloslimasis/skald/internal/model"
-	"github.com/carloslimasis/skald/internal/tui/styles"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/huh"
+
+	"github.com/carloslimasis/skald/internal/model"
+	"github.com/carloslimasis/skald/internal/tui/styles"
 )
 
 const dateLayout = "2006-01-02"

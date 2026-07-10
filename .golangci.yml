@@ -13,16 +13,16 @@ linters:
     - ineffassign
     - staticcheck
     - unused
-    - misspell
     - revive
     - unconvert
+  # NOTE: `misspell` is intentionally left disabled: skald's user-facing copy
+  # and many comments are in Portuguese (pt-BR), which an English spell checker
+  # flags as false positives.
   settings:
     revive:
       rules:
         - name: exported
           disabled: false
-    misspell:
-      locale: US
   exclusions:
     generated: lax
     presets:

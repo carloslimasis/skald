@@ -5,9 +5,10 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/charmbracelet/lipgloss"
+
 	"github.com/carloslimasis/skald/internal/model"
 	"github.com/carloslimasis/skald/internal/tui/styles"
-	"github.com/charmbracelet/lipgloss"
 )
 
 // dashboardModel renders aggregate stats: totals, per-category bars, top

@@ -21,8 +21,9 @@ import (
 	"text/template"
 	"time"
 
-	"github.com/carloslimasis/skald/internal/model"
 	"github.com/charmbracelet/glamour"
+
+	"github.com/carloslimasis/skald/internal/model"
 )
 
 //go:embed templates/default.md.tmpl

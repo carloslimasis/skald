@@ -4,8 +4,9 @@ import (
 	"context"
 	"time"
 
-	"github.com/carloslimasis/skald/internal/model"
 	tea "github.com/charmbracelet/bubbletea"
+
+	"github.com/carloslimasis/skald/internal/model"
 )
 
 // cmdTimeout bounds every repository call issued from the UI so a misbehaving

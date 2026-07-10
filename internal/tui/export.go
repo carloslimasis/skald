@@ -3,9 +3,10 @@ package tui
 import (
 	"errors"
 
-	"github.com/carloslimasis/skald/internal/tui/styles"
 	"github.com/charmbracelet/bubbles/viewport"
 	tea "github.com/charmbracelet/bubbletea"
+
+	"github.com/carloslimasis/skald/internal/tui/styles"
 )
 
 // errExportUnavailable is surfaced when no exporter was injected.

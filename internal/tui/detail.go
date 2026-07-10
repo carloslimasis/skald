@@ -4,12 +4,13 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/carloslimasis/skald/internal/model"
-	"github.com/carloslimasis/skald/internal/tui/styles"
 	"github.com/charmbracelet/bubbles/viewport"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/glamour"
 	"github.com/charmbracelet/lipgloss"
+
+	"github.com/carloslimasis/skald/internal/model"
+	"github.com/carloslimasis/skald/internal/tui/styles"
 )
 
 // detailModel renders a single entry: a metadata header plus the Markdown

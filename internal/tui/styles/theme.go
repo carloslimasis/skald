@@ -4,8 +4,9 @@
 package styles
 
 import (
-	"github.com/carloslimasis/skald/internal/model"
 	"github.com/charmbracelet/lipgloss"
+
+	"github.com/carloslimasis/skald/internal/model"
 )
 
 // Palette holds the raw colours the theme is built from. Values are tuned for

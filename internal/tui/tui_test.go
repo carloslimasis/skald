@@ -8,9 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/carloslimasis/skald/internal/model"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/x/exp/teatest"
+
+	"github.com/carloslimasis/skald/internal/model"
 )
 
 // fakeRepo is a minimal in-memory model.Repository for tests.

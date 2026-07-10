@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="#status"><img alt="status" src="https://img.shields.io/badge/status-early%20development-yellow"></a>
-  <img alt="go" src="https://img.shields.io/badge/go-1.24-00ADD8?logo=go&logoColor=white">
+  <img alt="go" src="https://img.shields.io/badge/go-1.25-00ADD8?logo=go&logoColor=white">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-green">
 </p>
 

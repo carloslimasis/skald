@@ -19,8 +19,8 @@ type Config struct {
 	TemplateDir string
 }
 
-// DataDir returns $XDG_DATA_HOME/skald (fallback: ~/.local/share/skald).
-func DataDir() (string, error) {
+// dataDir returns $XDG_DATA_HOME/skald (fallback: ~/.local/share/skald).
+func dataDir() (string, error) {
 	if dir := os.Getenv("XDG_DATA_HOME"); dir != "" {
 		return filepath.Join(dir, appName), nil
 	}
@@ -31,10 +31,10 @@ func DataDir() (string, error) {
 	return filepath.Join(home, ".local", "share", appName), nil
 }
 
-// ConfigDir returns $XDG_CONFIG_HOME/skald (fallback: ~/.config/skald).
+// configDir returns $XDG_CONFIG_HOME/skald (fallback: ~/.config/skald).
 //
 // os.UserConfigDir already honors XDG_CONFIG_HOME on Unix, so we build on it.
-func ConfigDir() (string, error) {
+func configDir() (string, error) {
 	base, err := os.UserConfigDir()
 	if err != nil {
 		return "", err
@@ -44,22 +44,22 @@ func ConfigDir() (string, error) {
 
 // Load resolves all paths and ensures the required directories exist.
 func Load() (*Config, error) {
-	dataDir, err := DataDir()
+	data, err := dataDir()
 	if err != nil {
 		return nil, err
 	}
-	configDir, err := ConfigDir()
+	cfgDir, err := configDir()
 	if err != nil {
 		return nil, err
 	}
 
 	cfg := &Config{
-		DatabasePath: filepath.Join(dataDir, appName+".db"),
-		ConfigDir:    configDir,
-		TemplateDir:  filepath.Join(configDir, "templates"),
+		DatabasePath: filepath.Join(data, appName+".db"),
+		ConfigDir:    cfgDir,
+		TemplateDir:  filepath.Join(cfgDir, "templates"),
 	}
 
-	for _, dir := range []string{dataDir, configDir, cfg.TemplateDir} {
+	for _, dir := range []string{data, cfgDir, cfg.TemplateDir} {
 		if err := os.MkdirAll(dir, 0o755); err != nil {
 			return nil, err
 		}

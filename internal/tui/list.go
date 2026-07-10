@@ -4,10 +4,11 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/carloslimasis/skald/internal/model"
-	"github.com/carloslimasis/skald/internal/tui/styles"
 	"github.com/charmbracelet/bubbles/list"
 	"github.com/charmbracelet/lipgloss"
+
+	"github.com/carloslimasis/skald/internal/model"
+	"github.com/carloslimasis/skald/internal/tui/styles"
 )
 
 // entryItem adapts a model.Entry to the bubbles/list Item interface.
