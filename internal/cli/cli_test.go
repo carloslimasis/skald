@@ -320,12 +320,18 @@ func TestBackupThenImportRoundTrip(t *testing.T) {
 	if err != nil {
 		t.Fatalf("read backup: %v", err)
 	}
-	var dump []jsonEntry
+	var dump jsonBackup
 	if err := json.Unmarshal(data, &dump); err != nil {
 		t.Fatalf("invalid backup JSON: %v", err)
 	}
-	if len(dump) != 3 {
-		t.Fatalf("backup has %d entries, want 3", len(dump))
+	if dump.Version != 2 {
+		t.Fatalf("backup version = %d, want 2", dump.Version)
+	}
+	if len(dump.Entries) != 3 {
+		t.Fatalf("backup has %d entries, want 3", len(dump.Entries))
+	}
+	if len(dump.Categories) != 4 {
+		t.Fatalf("backup has %d categories, want 4", len(dump.Categories))
 	}
 
 	dst := newFakeRepo()

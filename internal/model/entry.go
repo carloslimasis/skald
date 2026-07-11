@@ -21,58 +21,38 @@ const (
 	CategoryCollaboration Category = "collaboration" // Colaboração & Liderança
 )
 
-// AllCategories returns the built-in categories in display order.
+// AllCategories returns the active categories (built-in or user-managed) in
+// display order.
 func AllCategories() []Category {
-	return []Category{
-		CategoryDelivery,
-		CategoryImpact,
-		CategoryLearning,
-		CategoryCollaboration,
+	infos := Categories()
+	out := make([]Category, len(infos))
+	for i, ci := range infos {
+		out[i] = ci.Slug
 	}
+	return out
 }
 
-// Valid reports whether c is a known category.
+// Valid reports whether c is part of the active category set.
 func (c Category) Valid() bool {
-	switch c {
-	case CategoryDelivery, CategoryImpact, CategoryLearning, CategoryCollaboration:
-		return true
-	default:
-		return false
-	}
+	_, ok := lookup(c)
+	return ok
 }
 
-// Label returns a human-readable name for the category.
+// Label returns the human-readable name for the category, falling back to the
+// raw slug for categories no longer in the active set.
 func (c Category) Label() string {
-	switch c {
-	case CategoryDelivery:
-		return "Entregas & Projetos"
-	case CategoryImpact:
-		return "Impacto & Métricas"
-	case CategoryLearning:
-		return "Aprendizado & Skills"
-	case CategoryCollaboration:
-		return "Colaboração & Liderança"
-	default:
-		return string(c)
+	if ci, ok := lookup(c); ok {
+		return ci.Label
 	}
+	return string(c)
 }
 
-// categoryAliases maps pt-BR names (as typed by users) to canonical categories.
-var categoryAliases = map[string]Category{
-	"entrega":     CategoryDelivery,
-	"entregas":    CategoryDelivery,
-	"impacto":     CategoryImpact,
-	"aprendizado": CategoryLearning,
-	"colaboração": CategoryCollaboration,
-	"colaboracao": CategoryCollaboration,
-}
-
-// ParseCategory resolves a (case-insensitive) string into a Category. Both the
-// canonical slugs (delivery, impact, ...) and pt-BR aliases (entrega,
-// impacto, ...) are accepted.
+// ParseCategory resolves a (case-insensitive) string into a Category. Both
+// canonical slugs (delivery, impact, ...) and each category's aliases (the
+// built-in ones are pt-BR: entrega, impacto, ...) are accepted.
 func ParseCategory(s string) (Category, error) {
 	norm := strings.ToLower(strings.TrimSpace(s))
-	if c, ok := categoryAliases[norm]; ok {
+	if c, ok := resolveAlias(norm); ok {
 		return c, nil
 	}
 	c := Category(norm)
@@ -115,7 +95,15 @@ var (
 	ErrEmptyTitle      = errors.New("entry: title is required")
 	ErrInvalidCategory = errors.New("entry: invalid category")
 	ErrNotFound        = errors.New("entry: not found")
+
+	ErrCategoryExists   = errors.New("category: already exists")
+	ErrCategoryNotFound = errors.New("category: not found")
+	ErrCategoryInUse    = errors.New("category: in use by entries")
+	ErrCategoryLimit    = errors.New("category: limit reached")
 )
+
+// MaxCategories bounds the category set: the TUI filter hotkeys are 1–9.
+const MaxCategories = 9
 
 // Validate checks the required invariants of an entry before persistence.
 func (e *Entry) Validate() error {

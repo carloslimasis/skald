@@ -216,7 +216,7 @@ F0.1 ───────────► Track E (release)  ─┘  (independen
 - **Sync/multi-máquina** (git-backed export, ou export do DB) — fase futura.
 - ~~**Shell completions**~~ ✅ feito (empacotadas no release, `make completions`).
 
-### Categorias gerenciáveis pelo usuário (avaliado em 2026-07-11 — viável)
+### Categorias gerenciáveis pelo usuário ✅ (avaliado e implementado em 2026-07-11)
 
 Hoje as 4 categorias são consts em `internal/model`. A arquitetura já está
 meio pronta para torná-las dinâmicas: o schema guarda `category` como TEXT

@@ -50,6 +50,13 @@ func run() error {
 	})
 	defer repo.Close()
 
+	// Categories are user-managed: the model registry loads the persisted set
+	// on first category lookup, which opens the database only for commands
+	// that actually deal with categories.
+	model.SetCategoryLoader(func() ([]model.CategoryInfo, error) {
+		return repo.Categories(context.Background())
+	})
+
 	// exporter bridges the export engine into the TUI's preview view.
 	var exporter tui.MarkdownExporter = func(entries []model.Entry) (string, error) {
 		return export.RenderMarkdown(entries, export.DefaultOptions())

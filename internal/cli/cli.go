@@ -43,7 +43,12 @@ func NewRootCmd(repo model.Repository) *cobra.Command {
 		newStatsCmd(repo),
 		newImportCmd(repo),
 		newBackupCmd(repo),
+		newCategoryCmd(repo),
 	)
+
+	// Translate domain errors on the built-in tree. Idempotent: commands added
+	// later are covered by the WrapErrors call at assembly time (Execute/main).
+	WrapErrors(root)
 
 	return root
 }
@@ -127,7 +132,7 @@ func registerEntryFlags(cmd *cobra.Command) {
 	f.StringP("title", "t", "", "título da conquista (obrigatório)")
 	f.StringP("desc", "d", "", "descrição em Markdown")
 	f.String("date", "", "data no formato AAAA-MM-DD (padrão: hoje)")
-	f.StringP("category", "c", "", "categoria: delivery, impact, learning, collaboration (ou: entrega, impacto, aprendizado, colaboração)")
+	f.StringP("category", "c", "", "categoria (slug ou alias — veja 'skald category list')")
 	f.String("impact", "", "resultado mensurável / impacto")
 	f.StringP("project", "p", "", "projeto associado")
 	f.StringArray("tag", nil, "tag (pode repetir)")

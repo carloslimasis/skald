@@ -1,6 +1,36 @@
 package tui
 
-import "github.com/charmbracelet/bubbles/key"
+import (
+	"fmt"
+
+	"github.com/charmbracelet/bubbles/key"
+
+	"github.com/carloslimasis/skald/internal/model"
+)
+
+// categoryFilterBinding builds the 1..n hotkey binding for however many
+// categories are active (capped at 9 by model.MaxCategories).
+func categoryFilterBinding() key.Binding {
+	n := len(model.AllCategories())
+	if n > model.MaxCategories {
+		n = model.MaxCategories
+	}
+	if n < 1 {
+		n = 1
+	}
+	keys := make([]string, n)
+	for i := range keys {
+		keys[i] = fmt.Sprintf("%d", i+1)
+	}
+	help := "1"
+	if n > 1 {
+		help = fmt.Sprintf("1-%d", n)
+	}
+	return key.NewBinding(
+		key.WithKeys(keys...),
+		key.WithHelp(help, "filtrar categoria"),
+	)
+}
 
 // keyMap is the app-level keybinding set. The bubbles/list component owns its
 // own navigation and filtering keys; these are the actions layered on top.
@@ -51,10 +81,7 @@ func defaultKeyMap() keyMap {
 			key.WithKeys("x"),
 			key.WithHelp("x", "exportar"),
 		),
-		FilterCat: key.NewBinding(
-			key.WithKeys("1", "2", "3", "4"),
-			key.WithHelp("1-4", "filtrar categoria"),
-		),
+		FilterCat: categoryFilterBinding(),
 		FilterClear: key.NewBinding(
 			key.WithKeys("0"),
 			key.WithHelp("0", "limpar filtro"),

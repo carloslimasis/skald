@@ -25,6 +25,16 @@ func (c *countingRepo) Count(context.Context, model.Filter) (int, error) { retur
 func (c *countingRepo) Stats(context.Context) (model.Stats, error)       { return model.Stats{}, nil }
 func (c *countingRepo) Tags(context.Context) ([]model.Tag, error)        { return nil, nil }
 func (c *countingRepo) Close() error                                     { return nil }
+func (c *countingRepo) Categories(context.Context) ([]model.CategoryInfo, error) {
+	return model.DefaultCategories(), nil
+}
+func (c *countingRepo) CreateCategory(context.Context, model.CategoryInfo) error { return nil }
+func (c *countingRepo) UpdateCategory(context.Context, model.Category, model.CategoryInfo) error {
+	return nil
+}
+func (c *countingRepo) DeleteCategory(context.Context, model.Category, model.Category) error {
+	return nil
+}
 
 func TestLazyRepoOpensOnlyOnUse(t *testing.T) {
 	opened := 0

@@ -43,6 +43,7 @@ desempenho, atualização de portfólio ou de currículo.
 ## Funcionalidades
 
 - 📝 **CRUD de conquistas** com modelo rico (categoria, tags, impacto, links, projeto)
+- 🏷️ **Categorias gerenciáveis** (`skald category`): crie, renomeie e remova, com aliases próprios
 - 🖥️ **TUI elegante** (charm/bubbletea) para navegar, filtrar, ordenar e editar
 - ⌨️ **CLI equilibrada** para adição rápida no fluxo de trabalho
 - 🔎 **Busca full-text** (SQLite FTS5) e filtros por data/categoria/tag/projeto
@@ -92,6 +93,12 @@ skald add -t "Migrei o pipeline pra Go 1.25" -c delivery \
 
 skald list                     # tabela das conquistas
 skald search pipeline          # busca full-text (FTS5)
+
+# categorias são suas: crie, renomeie e remova (até 9)
+skald category list
+skald category add open-source --label "Open Source" --alias oss
+skald category rename delivery entregas --label "Entregas"
+skald category rm learning --reassign open-source
 skald stats                    # totais e sequências
 skald export --from 2026-01-01 --to 2026-06-30 -o brag.md   # export Markdown
 skald export --preview         # pré-visualiza no terminal (glamour)

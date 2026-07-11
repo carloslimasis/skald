@@ -15,8 +15,9 @@ import (
 // fakeRepo is an in-memory model.Repository used to exercise the command tree
 // without touching the real SQLite store.
 type fakeRepo struct {
-	entries map[int64]*model.Entry
-	nextID  int64
+	categories []model.CategoryInfo
+	entries    map[int64]*model.Entry
+	nextID     int64
 
 	// createErr, when set, is returned by Create (to test error propagation).
 	createErr error
@@ -139,6 +140,85 @@ func (r *fakeRepo) Tags(_ context.Context) ([]model.Tag, error) {
 }
 
 func (r *fakeRepo) Close() error { return nil }
+
+// In-memory category management for the fake repository.
+func (r *fakeRepo) Categories(context.Context) ([]model.CategoryInfo, error) {
+	if r.categories == nil {
+		r.categories = model.DefaultCategories()
+	}
+	return append([]model.CategoryInfo(nil), r.categories...), nil
+}
+
+func (r *fakeRepo) CreateCategory(_ context.Context, info model.CategoryInfo) error {
+	if r.categories == nil {
+		r.categories = model.DefaultCategories()
+	}
+	if len(r.categories) >= model.MaxCategories {
+		return model.ErrCategoryLimit
+	}
+	for _, ci := range r.categories {
+		if ci.Slug == info.Slug {
+			return model.ErrCategoryExists
+		}
+	}
+	if info.Position <= 0 {
+		info.Position = len(r.categories)
+	}
+	r.categories = append(r.categories, info)
+	return nil
+}
+
+func (r *fakeRepo) UpdateCategory(_ context.Context, slug model.Category, updated model.CategoryInfo) error {
+	if r.categories == nil {
+		r.categories = model.DefaultCategories()
+	}
+	for i, ci := range r.categories {
+		if ci.Slug != slug {
+			continue
+		}
+		r.categories[i] = updated
+		if updated.Slug != slug {
+			for _, e := range r.entries {
+				if e.Category == slug {
+					e.Category = updated.Slug
+				}
+			}
+		}
+		return nil
+	}
+	return model.ErrCategoryNotFound
+}
+
+func (r *fakeRepo) DeleteCategory(_ context.Context, slug, reassign model.Category) error {
+	if r.categories == nil {
+		r.categories = model.DefaultCategories()
+	}
+	idx := -1
+	for i, ci := range r.categories {
+		if ci.Slug == slug {
+			idx = i
+		}
+	}
+	if idx < 0 {
+		return model.ErrCategoryNotFound
+	}
+	inUse := 0
+	for _, e := range r.entries {
+		if e.Category == slug {
+			inUse++
+		}
+	}
+	if inUse > 0 && reassign == "" {
+		return model.ErrCategoryInUse
+	}
+	for _, e := range r.entries {
+		if e.Category == slug {
+			e.Category = reassign
+		}
+	}
+	r.categories = append(r.categories[:idx], r.categories[idx+1:]...)
+	return nil
+}
 
 func matches(e model.Entry, f model.Filter) bool {
 	if f.Query != "" {

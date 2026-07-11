@@ -20,10 +20,17 @@ func newBackupCmd(repo model.Repository) *cobra.Command {
 			if err != nil {
 				return err
 			}
+			cats, err := repo.Categories(cmd.Context())
+			if err != nil {
+				return err
+			}
 
-			out := make([]jsonEntry, 0, len(entries))
+			out := jsonBackup{Version: 2, Entries: make([]jsonEntry, 0, len(entries))}
+			for _, ci := range cats {
+				out.Categories = append(out.Categories, toJSONCategory(ci))
+			}
 			for _, e := range entries {
-				out = append(out, toJSONEntry(e))
+				out.Entries = append(out.Entries, toJSONEntry(e))
 			}
 
 			data, err := json.MarshalIndent(out, "", "  ")
@@ -46,6 +53,6 @@ func newBackupCmd(repo model.Repository) *cobra.Command {
 		},
 	}
 
-	cmd.Flags().String("output", "", "arquivo de destino (padrão: stdout)")
+	cmd.Flags().StringP("output", "o", "", "arquivo de destino (padrão: stdout)")
 	return cmd
 }

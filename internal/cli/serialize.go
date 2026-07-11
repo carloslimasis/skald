@@ -12,6 +12,40 @@ type jsonLink struct {
 	URL   string `json:"url"`
 }
 
+// jsonCategory is the serialized form of a model.CategoryInfo.
+type jsonCategory struct {
+	Slug     string   `json:"slug"`
+	Label    string   `json:"label"`
+	Position int      `json:"position"`
+	Aliases  []string `json:"aliases,omitempty"`
+}
+
+// jsonBackup is the full backup document (format version 2). Older backups
+// were a bare array of entries; import accepts both shapes.
+type jsonBackup struct {
+	Version    int            `json:"version"`
+	Categories []jsonCategory `json:"categories,omitempty"`
+	Entries    []jsonEntry    `json:"entries"`
+}
+
+func toJSONCategory(ci model.CategoryInfo) jsonCategory {
+	return jsonCategory{
+		Slug:     string(ci.Slug),
+		Label:    ci.Label,
+		Position: ci.Position,
+		Aliases:  ci.Aliases,
+	}
+}
+
+func (jc jsonCategory) toCategoryInfo() model.CategoryInfo {
+	return model.CategoryInfo{
+		Slug:     model.Category(jc.Slug),
+		Label:    jc.Label,
+		Position: jc.Position,
+		Aliases:  jc.Aliases,
+	}
+}
+
 // jsonEntry is the stable on-disk / interchange representation of an entry,
 // shared by the backup (export) and import commands.
 type jsonEntry struct {

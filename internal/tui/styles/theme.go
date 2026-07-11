@@ -130,22 +130,50 @@ func newTheme(p Palette) *Theme {
 	return t
 }
 
-// CategoryColor maps a category to a distinct tone of the theme's single hue,
-// forming a light→deep violet ramp so categories stay distinguishable while the
-// palette remains monochromatic.
+// categoryRamp is a light→deep violet tonal ramp with one slot per possible
+// category (model.MaxCategories), keeping the palette monochromatic while
+// categories stay distinguishable.
+var categoryRamp = [model.MaxCategories]lipgloss.Color{
+	"#E4DBFE", // lightest violet
+	"#D3C4FC",
+	"#C3AEF9",
+	"#B69BF6",
+	"#A88AF3",
+	"#9A78F0",
+	"#8C67EC",
+	"#7E56E8", // deepest violet
+	"#6D46D6",
+}
+
+// CategoryColor maps a category to a tone of the theme's single hue, derived
+// from its position in the active (user-managed) category set. Categories no
+// longer in the set fall back to the muted tone.
 func (t *Theme) CategoryColor(c model.Category) lipgloss.Color {
-	switch c {
-	case model.CategoryDelivery:
-		return lipgloss.Color("#D3C4FC") // lightest violet
-	case model.CategoryImpact:
-		return lipgloss.Color("#B69BF6")
-	case model.CategoryLearning:
-		return lipgloss.Color("#9A78F0")
-	case model.CategoryCollaboration:
-		return lipgloss.Color("#7E56E8") // deepest violet
-	default:
-		return t.Palette.Muted
+	for i, cat := range model.AllCategories() {
+		if cat == c {
+			// Spread the default 4 categories across the ramp; extra ones fill
+			// the intermediate tones by position.
+			return categoryRamp[rampIndex(i, len(model.AllCategories()))]
+		}
 	}
+	return t.Palette.Muted
+}
+
+// rampIndex distributes n categories across the ramp so a small set uses
+// well-separated tones and a full set uses every slot.
+func rampIndex(pos, n int) int {
+	if n <= 1 {
+		return 0
+	}
+	if n > model.MaxCategories {
+		n = model.MaxCategories
+	}
+	last := len(categoryRamp) - 1
+	idx := pos * last / (n - 1)
+	if idx > last {
+		idx = last
+	}
+	return idx
 }
 
 // CategoryBadge renders a coloured pill for a category label.

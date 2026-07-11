@@ -92,6 +92,38 @@ func (l *lazyRepo) Tags(ctx context.Context) ([]model.Tag, error) {
 	return r.Tags(ctx)
 }
 
+func (l *lazyRepo) Categories(ctx context.Context) ([]model.CategoryInfo, error) {
+	r, err := l.ensure()
+	if err != nil {
+		return nil, err
+	}
+	return r.Categories(ctx)
+}
+
+func (l *lazyRepo) CreateCategory(ctx context.Context, info model.CategoryInfo) error {
+	r, err := l.ensure()
+	if err != nil {
+		return err
+	}
+	return r.CreateCategory(ctx, info)
+}
+
+func (l *lazyRepo) UpdateCategory(ctx context.Context, slug model.Category, updated model.CategoryInfo) error {
+	r, err := l.ensure()
+	if err != nil {
+		return err
+	}
+	return r.UpdateCategory(ctx, slug, updated)
+}
+
+func (l *lazyRepo) DeleteCategory(ctx context.Context, slug, reassign model.Category) error {
+	r, err := l.ensure()
+	if err != nil {
+		return err
+	}
+	return r.DeleteCategory(ctx, slug, reassign)
+}
+
 // Close closes the underlying repository only if it was ever opened.
 func (l *lazyRepo) Close() error {
 	if l.repo != nil {

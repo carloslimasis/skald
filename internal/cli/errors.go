@@ -20,18 +20,38 @@ func categorySlugs() string {
 	return strings.Join(out, ", ")
 }
 
+// translatedError carries a pt-BR message while still unwrapping to the
+// domain sentinel, so errors.Is keeps working for callers and tests.
+type translatedError struct {
+	cause error
+	msg   string
+}
+
+func (e *translatedError) Error() string { return e.msg }
+func (e *translatedError) Unwrap() error { return e.cause }
+
 // TranslateError maps domain errors to user-facing pt-BR messages. Unknown
-// errors pass through unchanged.
+// errors pass through unchanged; translated errors keep unwrapping to the
+// original sentinel.
 func TranslateError(err error) error {
+	translate := func(msg string) error { return &translatedError{cause: err, msg: msg} }
 	switch {
 	case err == nil:
 		return nil
 	case errors.Is(err, model.ErrEmptyTitle):
-		return errors.New("o título é obrigatório: informe --title/-t")
+		return translate("o título é obrigatório: informe --title/-t")
 	case errors.Is(err, model.ErrInvalidCategory):
-		return fmt.Errorf("categoria inválida: use %s (ou: entrega, impacto, aprendizado, colaboração)", categorySlugs())
+		return translate(fmt.Sprintf("categoria inválida: use %s (confira com 'skald category list')", categorySlugs()))
 	case errors.Is(err, model.ErrNotFound):
-		return errors.New("conquista não encontrada: confira o id com 'skald list'")
+		return translate("conquista não encontrada: confira o id com 'skald list'")
+	case errors.Is(err, model.ErrCategoryExists):
+		return translate("já existe uma categoria com esse slug ou alias")
+	case errors.Is(err, model.ErrCategoryNotFound):
+		return translate("categoria não encontrada: confira com 'skald category list'")
+	case errors.Is(err, model.ErrCategoryInUse):
+		return translate("a categoria tem conquistas: use --reassign <categoria> para movê-las antes de remover")
+	case errors.Is(err, model.ErrCategoryLimit):
+		return translate(fmt.Sprintf("limite de %d categorias atingido (as teclas 1-9 da TUI)", model.MaxCategories))
 	default:
 		return err
 	}

@@ -113,6 +113,15 @@ func (r *fakeRepo) Stats(_ context.Context) (model.Stats, error) {
 func (r *fakeRepo) Tags(_ context.Context) ([]model.Tag, error) { return nil, nil }
 func (r *fakeRepo) Close() error                                { return nil }
 
+func (r *fakeRepo) Categories(context.Context) ([]model.CategoryInfo, error) {
+	return model.DefaultCategories(), nil
+}
+func (r *fakeRepo) CreateCategory(context.Context, model.CategoryInfo) error { return nil }
+func (r *fakeRepo) UpdateCategory(context.Context, model.Category, model.CategoryInfo) error {
+	return nil
+}
+func (r *fakeRepo) DeleteCategory(context.Context, model.Category, model.Category) error { return nil }
+
 var _ model.Repository = (*fakeRepo)(nil)
 
 func sampleEntries() []model.Entry {

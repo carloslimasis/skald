@@ -3,6 +3,7 @@ package cli
 import (
 	"encoding/csv"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -32,12 +33,13 @@ func newImportCmd(repo model.Repository) *cobra.Command {
 			}
 			defer r.Close()
 
-			var entries []model.Entry
+			var raw []jsonEntry
+			var categories []model.CategoryInfo
 			switch strings.ToLower(format) {
 			case "json":
-				entries, err = parseJSON(r)
+				categories, raw, err = parseJSON(r)
 			case "csv":
-				entries, err = parseCSV(r)
+				raw, err = parseCSV(r)
 			default:
 				return fmt.Errorf("formato inválido %q: use json ou csv", format)
 			}
@@ -45,9 +47,31 @@ func newImportCmd(repo model.Repository) *cobra.Command {
 				return err
 			}
 
+			// Restore custom categories BEFORE converting entries: category
+			// validation happens at conversion time, so the restored set must
+			// already be in place. Existing categories are simply kept.
+			createdCats := 0
+			for _, ci := range categories {
+				switch err := repo.CreateCategory(cmd.Context(), ci); {
+				case err == nil:
+					createdCats++
+				case errors.Is(err, model.ErrCategoryExists):
+					// already present — nothing to do
+				default:
+					return err
+				}
+			}
+			if createdCats > 0 {
+				model.ReloadCategories()
+				fmt.Fprintf(cmd.OutOrStdout(), "%d categoria(s) restaurada(s).\n", createdCats)
+			}
+
 			imported := 0
-			for i := range entries {
-				e := entries[i]
+			for i, je := range raw {
+				e, err := je.toEntry()
+				if err != nil {
+					return fmt.Errorf("entrada %d: %w", i+1, err)
+				}
 				e.ID = 0 // let the store assign a fresh ID
 				if err := e.Validate(); err != nil {
 					return fmt.Errorf("entrada %d inválida: %w", i+1, err)
@@ -68,26 +92,40 @@ func newImportCmd(repo model.Repository) *cobra.Command {
 	return cmd
 }
 
-func parseJSON(r io.Reader) ([]model.Entry, error) {
+// parseJSON accepts both backup shapes: the current jsonBackup document
+// (object with categories + entries) and the legacy bare array of entries.
+// Entries are returned raw (unconverted) so the caller can restore categories
+// before category validation happens.
+func parseJSON(r io.Reader) ([]model.CategoryInfo, []jsonEntry, error) {
+	data, err := io.ReadAll(r)
+	if err != nil {
+		return nil, nil, err
+	}
+
 	var raw []jsonEntry
-	if err := json.NewDecoder(r).Decode(&raw); err != nil {
-		return nil, err
-	}
-	entries := make([]model.Entry, 0, len(raw))
-	for i, je := range raw {
-		e, err := je.toEntry()
-		if err != nil {
-			return nil, fmt.Errorf("entrada %d: %w", i+1, err)
+	var cats []model.CategoryInfo
+	trimmed := strings.TrimSpace(string(data))
+	if strings.HasPrefix(trimmed, "{") {
+		var doc jsonBackup
+		if err := json.Unmarshal(data, &doc); err != nil {
+			return nil, nil, err
 		}
-		entries = append(entries, e)
+		raw = doc.Entries
+		for _, jc := range doc.Categories {
+			cats = append(cats, jc.toCategoryInfo())
+		}
+	} else {
+		if err := json.Unmarshal(data, &raw); err != nil {
+			return nil, nil, err
+		}
 	}
-	return entries, nil
+	return cats, raw, nil
 }
 
 // parseCSV reads a header row and maps columns by name. Recognized headers:
 // title, description, occurred_at (or date), category, impact, project,
 // tags (';'-separated), links (';'-separated, each "Label=url").
-func parseCSV(r io.Reader) ([]model.Entry, error) {
+func parseCSV(r io.Reader) ([]jsonEntry, error) {
 	cr := csv.NewReader(r)
 	cr.TrimLeadingSpace = true
 	cr.FieldsPerRecord = -1
@@ -115,7 +153,7 @@ func parseCSV(r io.Reader) ([]model.Entry, error) {
 		return ""
 	}
 
-	entries := make([]model.Entry, 0, len(records)-1)
+	entries := make([]jsonEntry, 0, len(records)-1)
 	for i, row := range records[1:] {
 		je := jsonEntry{
 			Title:       get(row, "title", "título", "titulo"),
@@ -138,11 +176,7 @@ func parseCSV(r io.Reader) ([]model.Entry, error) {
 			}
 		}
 
-		e, err := je.toEntry()
-		if err != nil {
-			return nil, fmt.Errorf("linha %d: %w", i+2, err)
-		}
-		entries = append(entries, e)
+		entries = append(entries, je)
 	}
 	return entries, nil
 }

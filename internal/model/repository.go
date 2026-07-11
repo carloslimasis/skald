@@ -82,6 +82,24 @@ type Repository interface {
 	// Tags returns all known tags.
 	Tags(ctx context.Context) ([]Tag, error)
 
+	// Categories returns the persisted category set in display order.
+	Categories(ctx context.Context) ([]CategoryInfo, error)
+
+	// CreateCategory adds a new category. Returns ErrCategoryExists when the
+	// slug (or one of the aliases) is already taken, and ErrCategoryLimit when
+	// the set is full (MaxCategories).
+	CreateCategory(ctx context.Context, info CategoryInfo) error
+
+	// UpdateCategory replaces the category identified by slug with updated.
+	// A slug change cascades to every entry in the same transaction. Returns
+	// ErrCategoryNotFound when slug is unknown.
+	UpdateCategory(ctx context.Context, slug Category, updated CategoryInfo) error
+
+	// DeleteCategory removes a category. When entries still use it, the call
+	// fails with ErrCategoryInUse unless reassign names the category that
+	// should absorb them.
+	DeleteCategory(ctx context.Context, slug, reassign Category) error
+
 	// Close releases underlying resources.
 	Close() error
 }
