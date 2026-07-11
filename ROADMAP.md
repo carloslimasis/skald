@@ -214,4 +214,29 @@ F0.1 ───────────► Track E (release)  ─┘  (independen
 - **release-please vs. changelog do goreleaser** para versionamento automático.
 - **Lembretes/nudges** (ex.: "faz X dias sem registrar nada") — fase futura.
 - **Sync/multi-máquina** (git-backed export, ou export do DB) — fase futura.
-- **Shell completions** (bash/zsh/fish) — cobra gera de graça, incluir no goreleaser.
+- ~~**Shell completions**~~ ✅ feito (empacotadas no release, `make completions`).
+
+### Categorias gerenciáveis pelo usuário (avaliado em 2026-07-11 — viável)
+
+Hoje as 4 categorias são consts em `internal/model`. A arquitetura já está
+meio pronta para torná-las dinâmicas: o schema guarda `category` como TEXT
+livre (sem FK/CHECK), o export agrupa categorias desconhecidas graciosamente,
+`Label()` tem fallback para o valor cru e a cor da TUI tem tom default. Todo o
+acoplamento passa por um funil de 5 funções (`AllCategories`, `Valid`,
+`Label`, `ParseCategory`, `CategoryColor`).
+
+**Abordagem recomendada — tabela `categories` no SQLite (fonte única):**
+1. Migration `0002`: tabela `categories(slug PK, label, position, aliases)`,
+   *seed* com as 4 atuais → DBs existentes continuam válidos.
+2. `model`: trocar as funções-funil por um registro (`CategorySet`) carregado
+   do repositório na inicialização; `Repository` ganha
+   `Categories/CreateCategory/RenameCategory/DeleteCategory`.
+3. CLI: grupo `skald category list|add|rename|rm` (rename cascateia nas
+   entries; delete bloqueia se em uso ou exige `--reassign`).
+4. TUI: filtro `1..9` e cores derivadas da posição na rampa monocromática.
+5. Backup/import passam a incluir as categorias.
+
+Alternativas descartadas: config file (estado separado do DB, quebra o
+backup único) e categorias livres estilo tags (perde curadoria/estrutura).
+Decisões pendentes: limite prático (9, pelas hotkeys da TUI?); aliases
+customizados; semântica de delete.
