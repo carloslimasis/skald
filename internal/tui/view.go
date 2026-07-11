@@ -164,6 +164,8 @@ func (a *App) helpView() string {
 			return a.theme.Help.Render("a adicionar · ? ajuda · q sair")
 		}
 		return a.help.View(listHelp{a.keys})
+	case viewExport:
+		return a.help.View(exportHelpKeys{a.keys})
 	default:
 		return a.help.View(overlayHelp{a.keys})
 	}
@@ -191,6 +193,11 @@ type overlayHelp struct{ k keyMap }
 
 func (h overlayHelp) ShortHelp() []key.Binding  { return h.k.detailHelp() }
 func (h overlayHelp) FullHelp() [][]key.Binding { return [][]key.Binding{h.k.detailHelp()} }
+
+type exportHelpKeys struct{ k keyMap }
+
+func (h exportHelpKeys) ShortHelp() []key.Binding  { return h.k.exportHelp() }
+func (h exportHelpKeys) FullHelp() [][]key.Binding { return [][]key.Binding{h.k.exportHelp()} }
 
 func truncate(s string, w int) string {
 	if w < 1 {

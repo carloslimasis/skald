@@ -77,7 +77,9 @@ skald
 
 Atalhos da lista: `enter` abrir · `a` adicionar · `e` editar · `d` excluir ·
 `/` buscar · `1`–`4` filtrar categoria · `0` limpar filtro · `o` ordenar ·
-`s` painel · `x` exportar · `?` ajuda · `q` sair.
+`s` painel · `x` exportar · `?` ajuda · `q` sair. `esc` sempre volta para a
+lista. Na pré-visualização do export, `s` salva o arquivo em
+`~/skald-export-<data>.md`.
 
 ### CLI
 

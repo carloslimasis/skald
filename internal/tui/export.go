@@ -2,6 +2,10 @@ package tui
 
 import (
 	"errors"
+	"fmt"
+	"os"
+	"path/filepath"
+	"time"
 
 	"github.com/charmbracelet/bubbles/viewport"
 	tea "github.com/charmbracelet/bubbletea"
@@ -84,4 +88,32 @@ func (x exportModel) update(msg tea.Msg) (exportModel, tea.Cmd) {
 	var cmd tea.Cmd
 	x.viewport, cmd = x.viewport.Update(msg)
 	return x, cmd
+}
+
+// exportSavePath resolves the default save location for the export preview:
+// ~/skald-export-<date>.md, falling back to the working directory when the
+// home directory can't be resolved.
+func exportSavePath(now time.Time) string {
+	name := fmt.Sprintf("skald-export-%s.md", now.Format("2006-01-02"))
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return name
+	}
+	return filepath.Join(home, name)
+}
+
+// saveExport writes the previewed Markdown to the default path and reports the
+// outcome on the status line.
+func (a *App) saveExport() tea.Cmd {
+	if a.export.err != nil || a.export.markdown == "" {
+		return flashStatus("Nada para salvar ainda.", true)
+	}
+	md := a.export.markdown
+	return func() tea.Msg {
+		path := exportSavePath(time.Now())
+		if err := os.WriteFile(path, []byte(md), 0o644); err != nil {
+			return statusMsg{text: "Falha ao salvar: " + err.Error(), isErr: true}
+		}
+		return statusMsg{text: "Exportado para " + path, isErr: false}
+	}
 }

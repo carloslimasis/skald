@@ -367,6 +367,8 @@ func (a *App) handleOverlayKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	case key.Matches(msg, a.keys.Back):
 		a.view = viewList
 		return a, nil
+	case a.view == viewExport && key.Matches(msg, a.keys.Save):
+		return a, a.saveExport()
 	}
 	return a.forward(msg)
 }

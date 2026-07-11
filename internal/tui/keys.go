@@ -14,6 +14,7 @@ type keyMap struct {
 	FilterCat   key.Binding
 	FilterClear key.Binding
 	Sort        key.Binding
+	Save        key.Binding
 	Back        key.Binding
 	Refresh     key.Binding
 	Help        key.Binding
@@ -62,6 +63,10 @@ func defaultKeyMap() keyMap {
 			key.WithKeys("o"),
 			key.WithHelp("o", "ordenar"),
 		),
+		Save: key.NewBinding(
+			key.WithKeys("s"),
+			key.WithHelp("s", "salvar .md"),
+		),
 		Back: key.NewBinding(
 			key.WithKeys("esc"),
 			key.WithHelp("esc", "voltar"),
@@ -103,7 +108,12 @@ func (k keyMap) listFullHelp() [][]key.Binding {
 	}
 }
 
-// detailHelp is the help for read-only overlay views (detail, dashboard, export).
+// detailHelp is the help for read-only overlay views (detail, dashboard).
 func (k keyMap) detailHelp() []key.Binding {
 	return []key.Binding{k.Back, k.Quit}
+}
+
+// exportHelp is the help for the export-preview view, which can also save.
+func (k keyMap) exportHelp() []key.Binding {
+	return []key.Binding{k.Save, k.Back, k.Quit}
 }
