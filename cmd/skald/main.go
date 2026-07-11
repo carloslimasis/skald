@@ -25,8 +25,9 @@ import (
 )
 
 func main() {
+	// fang renders the error itself; main only sets the exit code, so failures
+	// aren't reported twice.
 	if err := run(); err != nil {
-		fmt.Fprintln(os.Stderr, "skald:", err)
 		os.Exit(1)
 	}
 }
@@ -34,7 +35,8 @@ func main() {
 func run() error {
 	cfg, err := config.Load()
 	if err != nil {
-		return fmt.Errorf("resolvendo caminhos: %w", err)
+		fmt.Fprintln(os.Stderr, "skald: falha ao resolver os caminhos de dados:", err)
+		return err
 	}
 
 	// Open the database lazily so commands that never touch storage (completion,
@@ -65,6 +67,9 @@ func run() error {
 	root.RunE = func(cmd *cobra.Command, args []string) error {
 		return tui.Run(repo, exporter)
 	}
+
+	cli.WrapErrors(root)
+	cli.Localize(root)
 
 	return fang.Execute(context.Background(), root)
 }

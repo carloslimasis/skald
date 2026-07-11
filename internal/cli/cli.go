@@ -50,7 +50,10 @@ func NewRootCmd(repo model.Repository) *cobra.Command {
 
 // Execute runs the root command through fang, applying its styling.
 func Execute(repo model.Repository) {
-	if err := fang.Execute(context.Background(), NewRootCmd(repo)); err != nil {
+	root := NewRootCmd(repo)
+	WrapErrors(root)
+	Localize(root)
+	if err := fang.Execute(context.Background(), root); err != nil {
 		// fang already renders the error; a non-zero exit is handled by fang.
 		_ = err
 	}

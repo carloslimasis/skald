@@ -243,6 +243,11 @@ func (a *App) onEntrySaved(msg entrySavedMsg) (tea.Model, tea.Cmd) {
 
 // handleKey routes key presses based on the active view and modal state.
 func (a *App) handleKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
+	// ctrl+c always quits, regardless of modal state.
+	if msg.String() == "ctrl+c" {
+		return a, tea.Quit
+	}
+
 	// Delete confirmation modal takes precedence.
 	if a.confirming {
 		switch {

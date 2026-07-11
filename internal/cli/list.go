@@ -4,11 +4,13 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"os"
 	"strings"
 
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/lipgloss/table"
 	"github.com/spf13/cobra"
+	"golang.org/x/term"
 
 	"github.com/carloslimasis/skald/internal/model"
 )
@@ -32,6 +34,11 @@ func newListCmd(repo model.Repository) *cobra.Command {
 			asJSON, _ := cmd.Flags().GetBool("json")
 			if asJSON {
 				return writeJSON(cmd.OutOrStdout(), entries)
+			}
+			if len(entries) == 0 && cmd.Flags().NFlag() == 0 {
+				fmt.Fprintln(cmd.OutOrStdout(), "Nenhuma conquista registrada ainda.")
+				fmt.Fprintln(cmd.OutOrStdout(), `Registre a primeira: skald add -t "Entreguei X" -c delivery — ou rode 'skald add' sem flags para o modo interativo.`)
+				return nil
 			}
 			renderTable(cmd.OutOrStdout(), entries)
 			return nil
@@ -131,21 +138,111 @@ func renderTable(w io.Writer, entries []model.Entry) {
 		return
 	}
 
-	t := table.New().
-		Border(lipgloss.NormalBorder()).
-		BorderStyle(lipgloss.NewStyle().Foreground(lipgloss.Color("240"))).
-		Headers("ID", "DATA", "CATEGORIA", "TÍTULO", "PROJETO", "TAGS")
-
+	rows := make([][]string, 0, len(entries))
 	for _, e := range entries {
-		t.Row(
+		rows = append(rows, []string{
 			fmt.Sprintf("%d", e.ID),
 			e.OccurredAt.Format(dateLayout),
 			e.Category.Label(),
 			e.Title,
 			e.Project,
 			strings.Join(e.TagNames(), ", "),
-		)
+		})
+	}
+	fitRowsToTerminal(rows)
+
+	t := table.New().
+		Border(lipgloss.NormalBorder()).
+		BorderStyle(lipgloss.NewStyle().Foreground(lipgloss.Color("240"))).
+		Headers("ID", "DATA", "CATEGORIA", "TÍTULO", "PROJETO", "TAGS")
+	for _, r := range rows {
+		t.Row(r...)
+	}
+	fmt.Fprintln(w, t.Render())
+}
+
+// Column indexes and shrink floors for fitRowsToTerminal. Title gives way
+// first (it has the most slack), then project, then tags.
+const (
+	colTitle   = 3
+	colProject = 4
+	colTags    = 5
+)
+
+// fitRowsToTerminal truncates the flexible columns so the rendered table fits
+// the terminal width. When stdout is not a terminal (piped/redirected), rows
+// are left untouched so scripts get the full data.
+func fitRowsToTerminal(rows [][]string) {
+	termW, _, err := term.GetSize(int(os.Stdout.Fd()))
+	if err != nil || termW <= 0 {
+		return
+	}
+	fitRows(rows, termW)
+}
+
+// fitRows shrinks the title/project/tags columns until the table fits width.
+func fitRows(rows [][]string, width int) {
+	colW := make([]int, 6)
+	headers := []string{"ID", "DATA", "CATEGORIA", "TÍTULO", "PROJETO", "TAGS"}
+	for i, h := range headers {
+		colW[i] = len([]rune(h))
+	}
+	for _, r := range rows {
+		for i, cell := range r {
+			if n := len([]rune(cell)); n > colW[i] {
+				colW[i] = n
+			}
+		}
 	}
 
-	fmt.Fprintln(w, t.Render())
+	const borders = 7 // 6 columns → 7 vertical separators
+	total := borders
+	for _, cw := range colW {
+		total += cw
+	}
+	overflow := total - width
+	if overflow <= 0 {
+		return
+	}
+
+	for _, target := range []struct {
+		col   int
+		floor int
+	}{
+		{colTitle, 24},
+		{colProject, 12},
+		{colTags, 8},
+		{colTitle, 12},
+	} {
+		if overflow <= 0 {
+			break
+		}
+		give := colW[target.col] - target.floor
+		if give <= 0 {
+			continue
+		}
+		if give > overflow {
+			give = overflow
+		}
+		colW[target.col] -= give
+		overflow -= give
+	}
+
+	for _, r := range rows {
+		for _, col := range []int{colTitle, colProject, colTags} {
+			r[col] = truncateCell(r[col], colW[col])
+		}
+	}
+}
+
+// truncateCell shortens s to w runes, ending with an ellipsis when trimmed.
+func truncateCell(s string, w int) string {
+	runes := []rune(s)
+	if len(runes) <= w {
+		return s
+	}
+	if w <= 1 {
+		return "…"
+	}
+	return string(runes[:w-1]) + "…"
 }

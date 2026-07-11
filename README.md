@@ -84,7 +84,8 @@ lista. Na pré-visualização do export, `s` salva o arquivo em
 ### CLI
 
 ```sh
-# registrar uma conquista
+# registrar uma conquista (sem flags, abre um formulário interativo)
+skald add
 skald add -t "Migrei o pipeline pra Go 1.25" -c delivery \
   --impact "build 40% mais rápido" -p Plataforma --tag go --tag ci \
   --link "PR=https://github.com/carloslimasis/skald/pull/1"

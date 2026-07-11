@@ -1,9 +1,11 @@
 package cli
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"sort"
+	"time"
 
 	"github.com/spf13/cobra"
 
@@ -11,7 +13,7 @@ import (
 )
 
 func newStatsCmd(repo model.Repository) *cobra.Command {
-	return &cobra.Command{
+	cmd := &cobra.Command{
 		Use:   "stats",
 		Short: "Mostra um resumo agregado das conquistas",
 		Args:  cobra.NoArgs,
@@ -20,10 +22,50 @@ func newStatsCmd(repo model.Repository) *cobra.Command {
 			if err != nil {
 				return err
 			}
+			if asJSON, _ := cmd.Flags().GetBool("json"); asJSON {
+				return writeStatsJSON(cmd.OutOrStdout(), stats)
+			}
 			renderStats(cmd.OutOrStdout(), stats)
 			return nil
 		},
 	}
+	cmd.Flags().Bool("json", false, "saída em JSON")
+	return cmd
+}
+
+// jsonStats mirrors model.Stats with stable JSON field names and dates
+// serialized as AAAA-MM-DD.
+type jsonStats struct {
+	Total         int                    `json:"total"`
+	ByCategory    map[model.Category]int `json:"byCategory"`
+	ByProject     map[string]int         `json:"byProject"`
+	ByMonth       map[string]int         `json:"byMonth"`
+	FirstEntry    string                 `json:"firstEntry,omitempty"`
+	LastEntry     string                 `json:"lastEntry,omitempty"`
+	CurrentStreak int                    `json:"currentStreakWeeks"`
+	LongestStreak int                    `json:"longestStreakWeeks"`
+}
+
+func writeStatsJSON(w io.Writer, s model.Stats) error {
+	fmtDate := func(t *time.Time) string {
+		if t == nil {
+			return ""
+		}
+		return t.Format(dateLayout)
+	}
+	out := jsonStats{
+		Total:         s.Total,
+		ByCategory:    s.ByCategory,
+		ByProject:     s.ByProject,
+		ByMonth:       s.ByMonth,
+		FirstEntry:    fmtDate(s.FirstEntry),
+		LastEntry:     fmtDate(s.LastEntry),
+		CurrentStreak: s.CurrentStreak,
+		LongestStreak: s.LongestStreak,
+	}
+	enc := json.NewEncoder(w)
+	enc.SetIndent("", "  ")
+	return enc.Encode(out)
 }
 
 func renderStats(w io.Writer, s model.Stats) {
