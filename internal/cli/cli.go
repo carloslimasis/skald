@@ -127,7 +127,7 @@ func registerEntryFlags(cmd *cobra.Command) {
 	f.StringP("title", "t", "", "título da conquista (obrigatório)")
 	f.StringP("desc", "d", "", "descrição em Markdown")
 	f.String("date", "", "data no formato AAAA-MM-DD (padrão: hoje)")
-	f.StringP("category", "c", "", "categoria: delivery, impact, learning, collaboration")
+	f.StringP("category", "c", "", "categoria: delivery, impact, learning, collaboration (ou: entrega, impacto, aprendizado, colaboração)")
 	f.String("impact", "", "resultado mensurável / impacto")
 	f.StringP("project", "p", "", "projeto associado")
 	f.StringArray("tag", nil, "tag (pode repetir)")

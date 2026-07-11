@@ -49,6 +49,27 @@ func TestParseCategory(t *testing.T) {
 	}
 }
 
+func TestParseCategoryPtBRAliases(t *testing.T) {
+	tests := map[string]Category{
+		"entrega":     CategoryDelivery,
+		"Entregas":    CategoryDelivery,
+		"IMPACTO":     CategoryImpact,
+		"aprendizado": CategoryLearning,
+		"colaboração": CategoryCollaboration,
+		"colaboracao": CategoryCollaboration,
+	}
+	for in, want := range tests {
+		got, err := ParseCategory(in)
+		if err != nil {
+			t.Errorf("ParseCategory(%q) error: %v", in, err)
+			continue
+		}
+		if got != want {
+			t.Errorf("ParseCategory(%q) = %q, want %q", in, got, want)
+		}
+	}
+}
+
 func TestAllCategoriesValid(t *testing.T) {
 	for _, c := range AllCategories() {
 		if !c.Valid() {

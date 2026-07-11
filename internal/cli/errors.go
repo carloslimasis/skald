@@ -29,7 +29,7 @@ func TranslateError(err error) error {
 	case errors.Is(err, model.ErrEmptyTitle):
 		return errors.New("o título é obrigatório: informe --title/-t")
 	case errors.Is(err, model.ErrInvalidCategory):
-		return fmt.Errorf("categoria inválida: use %s", categorySlugs())
+		return fmt.Errorf("categoria inválida: use %s (ou: entrega, impacto, aprendizado, colaboração)", categorySlugs())
 	case errors.Is(err, model.ErrNotFound):
 		return errors.New("conquista não encontrada: confira o id com 'skald list'")
 	default:

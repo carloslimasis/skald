@@ -57,9 +57,25 @@ func (c Category) Label() string {
 	}
 }
 
-// ParseCategory resolves a (case-insensitive) string into a Category.
+// categoryAliases maps pt-BR names (as typed by users) to canonical categories.
+var categoryAliases = map[string]Category{
+	"entrega":     CategoryDelivery,
+	"entregas":    CategoryDelivery,
+	"impacto":     CategoryImpact,
+	"aprendizado": CategoryLearning,
+	"colaboração": CategoryCollaboration,
+	"colaboracao": CategoryCollaboration,
+}
+
+// ParseCategory resolves a (case-insensitive) string into a Category. Both the
+// canonical slugs (delivery, impact, ...) and pt-BR aliases (entrega,
+// impacto, ...) are accepted.
 func ParseCategory(s string) (Category, error) {
-	c := Category(strings.ToLower(strings.TrimSpace(s)))
+	norm := strings.ToLower(strings.TrimSpace(s))
+	if c, ok := categoryAliases[norm]; ok {
+		return c, nil
+	}
+	c := Category(norm)
 	if !c.Valid() {
 		return "", ErrInvalidCategory
 	}
