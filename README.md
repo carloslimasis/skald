@@ -20,11 +20,11 @@ entregou, o impacto que gerou, o que aprendeu e como colaborou. O `skald` guarda
 tudo localmente e transforma isso em um belo Markdown na hora da sua avaliação de
 desempenho, atualização de portfólio ou de currículo.
 
-## Capturas de tela
+## Demonstração
 
 <p align="center">
-  <img src="docs/screenshots/list.svg" alt="Lista de conquistas com filtro por categoria e ordenação" width="760"><br>
-  <sub>Lista — filtro por categoria (1–4), ordenação (o), busca (/) e contagem ao vivo</sub>
+  <img src="docs/vhs/demo-tui.gif" alt="TUI do skald: lista, detalhe, filtro por categoria, ordenação, painel e export" width="800"><br>
+  <sub>TUI — lista, detalhe (glamour), filtro por categoria, ordenação, painel e preview do export</sub>
 </p>
 
 <p align="center">
@@ -35,10 +35,8 @@ desempenho, atualização de portfólio ou de currículo.
   <sub>Detalhe (Markdown via glamour) · Painel de estatísticas com sequências e barras por categoria</sub>
 </p>
 
-<p align="center">
-  <img src="docs/screenshots/export.svg" alt="Pré-visualização do export em Markdown" width="380"><br>
-  <sub>Pré-visualização do export em Markdown, agrupado por período e categoria</sub>
-</p>
+> Os GIFs são gerados com [VHS](https://github.com/charmbracelet/vhs) a partir
+> dos tapes em [`docs/vhs/`](./docs/vhs) — regenere com `make demos`.
 
 ## Funcionalidades
 
@@ -83,6 +81,10 @@ lista. Na pré-visualização do export, `s` salva o arquivo em
 `~/skald-export-<data>.md`.
 
 ### CLI
+
+<p align="center">
+  <img src="docs/vhs/demo-cli.gif" alt="CLI do skald: add, category add, list, search e export" width="800">
+</p>
 
 ```sh
 # registrar uma conquista (sem flags, abre um formulário interativo)
