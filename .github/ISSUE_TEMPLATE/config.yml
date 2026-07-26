@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🔒 Reportar uma vulnerabilidade
+    url: https://github.com/carloslimasis/skald/security/advisories/new
+    about: Use o canal privado do GitHub — nunca uma issue pública.
+  - name: 💬 Dúvidas e ideias soltas
+    url: https://github.com/carloslimasis/skald/discussions
+    about: Para conversar antes de virar uma issue.

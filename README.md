@@ -75,7 +75,7 @@ skald
 ```
 
 Atalhos da lista: `enter` abrir · `a` adicionar · `e` editar · `d` excluir ·
-`/` buscar · `1`–`4` filtrar categoria · `0` limpar filtro · `o` ordenar ·
+`/` buscar · `1`–`9` filtrar categoria · `0` limpar filtro · `o` ordenar ·
 `s` painel · `x` exportar · `?` ajuda · `q` sair. `esc` sempre volta para a
 lista. Na pré-visualização do export, `s` salva o arquivo em
 `~/skald-export-<data>.md`.
@@ -134,6 +134,15 @@ Go 1.25 · SQLite (`modernc.org/sqlite`, sem CGO) · charm (`bubbletea`,
 `lipgloss`, `bubbles`, `huh`, `glamour`) · `cobra` + `fang` · GoReleaser.
 
 Consulte o [ROADMAP.md](./ROADMAP.md) para a arquitetura e o planejamento.
+
+## Contribuindo
+
+Contribuições são bem-vindas! Comece pelo [CONTRIBUTING.md](./CONTRIBUTING.md) —
+ele cobre o setup, os alvos do `make`, as convenções do projeto (código em
+inglês, texto de usuário em pt-BR) e o que rodar antes de abrir o PR.
+
+Participar implica seguir o [Código de Conduta](./CODE_OF_CONDUCT.md). Para
+vulnerabilidades, siga o [SECURITY.md](./SECURITY.md) — nunca abra issue pública.
 
 ## Licença
 

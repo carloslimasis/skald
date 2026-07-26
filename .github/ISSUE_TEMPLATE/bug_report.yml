@@ -1,0 +1,54 @@
+name: 🐛 Reportar um bug
+description: Algo não funciona como deveria
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por reportar! Se for uma **vulnerabilidade de segurança**, não
+        use este formulário — siga o [SECURITY.md](../blob/main/SECURITY.md).
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: O que aconteceu?
+      description: Descreva o problema e o que você esperava que acontecesse.
+      placeholder: Ao rodar `skald export --group year`, o documento saiu vazio…
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Como reproduzir
+      description: Os comandos ou passos na TUI, na ordem.
+      placeholder: |
+        1. skald add -t "Exemplo" -c delivery
+        2. skald export --group year
+        3. …
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Versão
+      description: Saída de `skald version`.
+      placeholder: skald v0.3.0 (commit abc1234, built 2026-07-12T00:00:00Z)
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: Sistema e terminal
+      description: SO, arquitetura e o emulador de terminal (importa para bugs de TUI).
+      placeholder: macOS 15 (arm64), iTerm2
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Contexto adicional
+      description: Logs, capturas de tela ou um GIF, se ajudar.

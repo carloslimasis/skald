@@ -1,0 +1,41 @@
+name: ✨ Sugerir uma melhoria
+description: Uma ideia para o skald
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qual problema você quer resolver?
+      description: Descreva a situação real que te levou até aqui, não só a solução.
+      placeholder: Registro conquistas toda sexta e sempre esqueço quais já lancei…
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: O que você imagina
+      description: Como isso funcionaria na CLI ou na TUI?
+      placeholder: Um comando `skald recent --since 7d`, ou um destaque na lista…
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - TUI
+        - CLI
+        - Export / templates
+        - Armazenamento / dados
+        - Distribuição (release, Homebrew, Docker)
+        - Outra / não sei
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+      description: Algo que você já tentou ou descartou?

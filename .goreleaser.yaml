@@ -141,7 +141,7 @@ brews:
     license: "MIT"
     commit_author:
       name: goreleaserbot
-      email: goreleaser@carloslimasis.dev
+      email: 41898282+github-actions[bot]@users.noreply.github.com
     directory: Formula
     install: |
       bin.install "skald"
