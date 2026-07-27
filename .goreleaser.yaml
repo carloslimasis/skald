@@ -47,6 +47,7 @@ archives:
           - zip
     files:
       - README.md
+      - README.pt-BR.md
       - LICENSE
       - src: completions/*
         dst: completions
@@ -137,7 +138,7 @@ brews:
       name: homebrew-tap
       token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
     homepage: "https://github.com/carloslimasis/skald"
-    description: "Um brag document de linha de comando com TUI elegante."
+    description: "A brag document for your terminal, with an elegant TUI."
     license: "MIT"
     commit_author:
       name: goreleaserbot

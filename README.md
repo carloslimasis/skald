@@ -1,124 +1,132 @@
 <h1 align="center">skald</h1>
 
 <p align="center">
-  <em>Um brag document de linha de comando com TUI elegante.</em><br>
-  Registre, filtre e narre as suas conquistas profissionais — direto do terminal.
+  <em>A brag document for your terminal, with an elegant TUI.</em><br>
+  Capture, filter and narrate your professional wins — without leaving the shell.
 </p>
 
 <p align="center">
-  <a href="#status"><img alt="status" src="https://img.shields.io/badge/status-beta-blue"></a>
+  <b>English</b> · <a href="./README.pt-BR.md">Português (BR)</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/carloslimasis/skald/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/carloslimasis/skald/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="status" src="https://img.shields.io/badge/status-beta-blue">
   <img alt="go" src="https://img.shields.io/badge/go-1.25-00ADD8?logo=go&logoColor=white">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-green">
 </p>
 
 ---
 
-> **skald** *(nórdico antigo: o poeta que preservava e cantava os feitos)*
+> **skald** *(Old Norse: the poet who preserved and sang of deeds)*
 
-Um *brag document* é o registro contínuo das suas realizações — o que você
-entregou, o impacto que gerou, o que aprendeu e como colaborou. O `skald` guarda
-tudo localmente e transforma isso em um belo Markdown na hora da sua avaliação de
-desempenho, atualização de portfólio ou de currículo.
+A *brag document* is the running record of what you accomplished — what you
+shipped, the impact it had, what you learned and how you collaborated. `skald`
+keeps all of it locally and turns it into well-formatted Markdown when
+performance review, portfolio or résumé season arrives.
 
-## Demonstração
+> **Heads-up:** skald's interface is in **Brazilian Portuguese** — commands,
+> help text and TUI labels. Command names and flags are English, and category
+> slugs accept both (`-c delivery` or `-c entrega`).
+
+## Demo
 
 <p align="center">
-  <img src="docs/vhs/demo-tui.gif" alt="TUI do skald: lista, detalhe, filtro por categoria, ordenação, painel e export" width="800"><br>
-  <sub>TUI — lista, detalhe (glamour), filtro por categoria, ordenação, painel e preview do export</sub>
+  <img src="docs/vhs/demo-tui.gif" alt="skald TUI: list, detail, category filter, sorting, dashboard and export" width="800"><br>
+  <sub>TUI — list, detail (glamour), category filter, sorting, dashboard and export preview</sub>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/detail.svg" alt="Detalhe de uma conquista renderizado com glamour" width="380">
-  <img src="docs/screenshots/dashboard.svg" alt="Painel de estatísticas" width="380">
+  <img src="docs/screenshots/detail.svg" alt="An entry rendered with glamour" width="380">
+  <img src="docs/screenshots/dashboard.svg" alt="Statistics dashboard" width="380">
 </p>
 <p align="center">
-  <sub>Detalhe (Markdown via glamour) · Painel de estatísticas com sequências e barras por categoria</sub>
+  <sub>Detail (Markdown via glamour) · Dashboard with streaks and per-category bars</sub>
 </p>
 
-> Os GIFs são gerados com [VHS](https://github.com/charmbracelet/vhs) a partir
-> dos tapes em [`docs/vhs/`](./docs/vhs) — regenere com `make demos`.
+> The GIFs are generated with [VHS](https://github.com/charmbracelet/vhs) from
+> the tapes in [`docs/vhs/`](./docs/vhs) — regenerate them with `make demos`.
 
-## Funcionalidades
+## Features
 
-- 📝 **CRUD de conquistas** com modelo rico (categoria, tags, impacto, links, projeto)
-- 🏷️ **Categorias gerenciáveis** (`skald category`): crie, renomeie e remova, com aliases próprios
-- 🖥️ **TUI elegante** (charm/bubbletea) para navegar, filtrar, ordenar e editar
-- ⌨️ **CLI equilibrada** para adição rápida no fluxo de trabalho
-- 🔎 **Busca full-text** (SQLite FTS5) e filtros por data/categoria/tag/projeto
-- 🗂️ **Filtro por categoria** e **ordenação** (data ↕ / título) na lista
-- 📊 **Dashboard** de estatísticas (totais, sequências, distribuição)
-- 📤 **Export Markdown** com templates customizáveis, agrupado por período e categoria
-- 👀 **Preview** renderizado no terminal (glamour)
-- 💾 **Import & backup** do seu histórico
+- 📝 **Full CRUD** over a rich entry model (category, tags, impact, links, project)
+- 🏷️ **User-managed categories** (`skald category`): create, rename and remove, each with its own aliases
+- 🖥️ **Elegant TUI** (charm/bubbletea) to browse, filter, sort and edit
+- ⌨️ **A CLI of equal standing**, for quick capture mid-workflow
+- 🔎 **Full-text search** (SQLite FTS5) plus date/category/tag/project filters
+- 🗂️ **Category filtering** and **sorting** (date ↕ / title) in the list
+- 📊 **Dashboard** with totals, streaks and distribution
+- 📤 **Markdown export** with customizable templates, grouped by period and category
+- 👀 **Terminal preview** rendered with glamour
+- 💾 **Import & backup** of your history
 
-## Instalação
+## Installation
 
 ```sh
-# go install (requer Go 1.25+)
+# go install (requires Go 1.25+)
 go install github.com/carloslimasis/skald/cmd/skald@latest
 
-# Homebrew (em breve, após o primeiro release)
+# Homebrew (coming soon)
 # brew install carloslimasis/tap/skald
 ```
 
-Binários multiplataforma e imagem Docker (GHCR) são publicados a cada tag via
-GoReleaser.
+Cross-platform binaries and a Docker image (GHCR) are published on every tag
+via GoReleaser.
 
-## Uso
+## Usage
 
 ### TUI
 
-Rode `skald` sem argumentos para abrir a interface interativa:
+Run `skald` with no arguments to open the interactive interface:
 
 ```sh
 skald
 ```
 
-Atalhos da lista: `enter` abrir · `a` adicionar · `e` editar · `d` excluir ·
-`/` buscar · `1`–`9` filtrar categoria · `0` limpar filtro · `o` ordenar ·
-`s` painel · `x` exportar · `?` ajuda · `q` sair. `esc` sempre volta para a
-lista. Na pré-visualização do export, `s` salva o arquivo em
-`~/skald-export-<data>.md`.
+List keybindings: `enter` open · `a` add · `e` edit · `d` delete · `/` search ·
+`1`–`9` filter by category · `0` clear the filter · `o` sort · `s` dashboard ·
+`x` export · `?` help · `q` quit. `esc` always takes you back to the list. In
+the export preview, `s` writes the file to `~/skald-export-<date>.md`.
 
 ### CLI
 
 <p align="center">
-  <img src="docs/vhs/demo-cli.gif" alt="CLI do skald: add, category add, list, search e export" width="800">
+  <img src="docs/vhs/demo-cli.gif" alt="skald CLI: add, category add, list, search and export" width="800">
 </p>
 
 ```sh
-# registrar uma conquista (sem flags, abre um formulário interativo)
+# record an entry (with no flags it opens an interactive form)
 skald add
-skald add -t "Migrei o pipeline pra Go 1.25" -c delivery \
-  --impact "build 40% mais rápido" -p Plataforma --tag go --tag ci \
+skald add -t "Migrated the CI pipeline to Go 1.25" -c delivery \
+  --impact "40% faster builds" -p Platform --tag go --tag ci \
   --link "PR=https://github.com/carloslimasis/skald/pull/1"
 
-skald list                     # tabela das conquistas
-skald search pipeline          # busca full-text (FTS5)
+skald list                     # table of entries
+skald search pipeline          # full-text search (FTS5)
 
-# categorias são suas: crie, renomeie e remova (até 9)
+# categories are yours: create, rename and remove (up to 9)
 skald category list
 skald category add open-source --label "Open Source" --alias oss
-skald category rename delivery entregas --label "Entregas"
+skald category rename delivery shipping --label "Shipping"
 skald category rm learning --reassign open-source
-skald stats                    # totais e sequências
-skald export --from 2026-01-01 --to 2026-06-30 -o brag.md   # export Markdown
-skald export --preview         # pré-visualiza no terminal (glamour)
-skald backup -o backup.json    # dump em JSON
+skald stats                    # totals and streaks
+skald export --from 2026-01-01 --to 2026-06-30 -o brag.md   # Markdown export
+skald export --preview         # preview in the terminal (glamour)
+skald backup -o backup.json    # JSON dump
 skald import --file backup.json
 ```
 
-Os dados ficam em `$XDG_DATA_HOME/skald/skald.db` (SQLite); templates de export
-customizados em `$XDG_CONFIG_HOME/skald/templates/`.
+Data lives in `$XDG_DATA_HOME/skald/skald.db` (SQLite); custom export templates
+in `$XDG_CONFIG_HOME/skald/templates/`.
 
-### Autocompletar (shell)
+### Shell completion
 
-O `skald` gera scripts de autocompletar para bash, zsh, fish e powershell — e
-os pacotes de release já os incluem (o Homebrew instala automaticamente). Para
-carregar manualmente:
+`skald` generates completion scripts for bash, zsh, fish and powershell — the
+release archives already bundle them (Homebrew installs them automatically). To
+load one manually:
 
 ```sh
-# bash (sessão atual)
+# bash (current session)
 source <(skald completion bash)
 
 # zsh
@@ -130,20 +138,20 @@ skald completion fish > ~/.config/fish/completions/skald.fish
 
 ## Stack
 
-Go 1.25 · SQLite (`modernc.org/sqlite`, sem CGO) · charm (`bubbletea`,
+Go 1.25 · SQLite (`modernc.org/sqlite`, CGO-free) · charm (`bubbletea`,
 `lipgloss`, `bubbles`, `huh`, `glamour`) · `cobra` + `fang` · GoReleaser.
 
-Consulte o [ROADMAP.md](./ROADMAP.md) para a arquitetura e o planejamento.
+See [ROADMAP.md](./ROADMAP.md) for the architecture and the plan.
 
-## Contribuindo
+## Contributing
 
-Contribuições são bem-vindas! Comece pelo [CONTRIBUTING.md](./CONTRIBUTING.md) —
-ele cobre o setup, os alvos do `make`, as convenções do projeto (código em
-inglês, texto de usuário em pt-BR) e o que rodar antes de abrir o PR.
+Contributions are welcome! Start with [CONTRIBUTING.md](./CONTRIBUTING.md) — it
+covers the setup, the `make` targets, the project conventions (code in English,
+user-facing text in pt-BR) and what to run before opening a PR.
 
-Participar implica seguir o [Código de Conduta](./CODE_OF_CONDUCT.md). Para
-vulnerabilidades, siga o [SECURITY.md](./SECURITY.md) — nunca abra issue pública.
+Taking part means following the [Code of Conduct](./CODE_OF_CONDUCT.md). For
+vulnerabilities, follow [SECURITY.md](./SECURITY.md) — never open a public issue.
 
-## Licença
+## License
 
 [MIT](./LICENSE) © Carlos Lima

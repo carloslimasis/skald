@@ -116,4 +116,5 @@ como `completion` e `version` não abram o banco.
 
 - Um assunto por PR; descreva o *porquê*, não só o *o quê*.
 - Se mudar algo visual da TUI, inclua uma captura ou GIF.
-- Se mudar o comportamento da CLI, atualize o README.
+- Se mudar o comportamento da CLI, atualize os **dois** READMEs
+  (`README.md` em inglês e `README.pt-BR.md` em português).
