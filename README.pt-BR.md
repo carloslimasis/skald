@@ -45,6 +45,7 @@ desempenho, atualização de portfólio ou de currículo.
 
 ## Funcionalidades
 
+- 🌍 **Bilíngue** (português do Brasil e inglês), detectado do seu locale
 - 📝 **CRUD de conquistas** com modelo rico (categoria, tags, impacto, links, projeto)
 - 🏷️ **Categorias gerenciáveis** (`skald category`): crie, renomeie e remova, com aliases próprios
 - 🖥️ **TUI elegante** (charm/bubbletea) para navegar, filtrar, ordenar e editar
@@ -116,6 +117,24 @@ skald import --file backup.json
 Os dados ficam em `$XDG_DATA_HOME/skald/skald.db` (SQLite); templates de export
 customizados em `$XDG_CONFIG_HOME/skald/templates/`.
 
+### Idioma
+
+O skald fala **português do Brasil** e **inglês**. Ele segue o seu locale
+(`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`) e usa inglês como padrão:
+
+```sh
+skald --lang pt-BR list          # força o idioma da interface
+LANG=pt_BR.UTF-8 skald           # ou deixe o ambiente decidir
+
+# o documento exportado tem idioma próprio: você lê em inglês
+# e entrega o documento em português para o seu gestor
+skald export --lang pt-BR -o brag.md
+```
+
+Os slugs de categoria aceitam os dois idiomas (`-c delivery` ou `-c entrega`), e
+os rótulos das categorias de fábrica acompanham o idioma da interface até você
+renomeá-las — a partir daí o seu texto é preservado.
+
 ### Autocompletar (shell)
 
 O `skald` gera scripts de autocompletar para bash, zsh, fish e powershell — e
@@ -144,7 +163,7 @@ Consulte o [ROADMAP.md](./ROADMAP.md) para a arquitetura e o planejamento.
 
 Contribuições são bem-vindas! Comece pelo [CONTRIBUTING.md](./CONTRIBUTING.md) —
 ele cobre o setup, os alvos do `make`, as convenções do projeto (código em
-inglês, texto de usuário em pt-BR) e o que rodar antes de abrir o PR.
+inglês, texto de usuário no catálogo de mensagens) e o que rodar antes de abrir o PR.
 
 Participar implica seguir o [Código de Conduta](./CODE_OF_CONDUCT.md). Para
 vulnerabilidades, siga o [SECURITY.md](./SECURITY.md) — nunca abra issue pública.

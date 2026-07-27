@@ -5,13 +5,14 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/carloslimasis/skald/internal/i18n"
 	"github.com/carloslimasis/skald/internal/model"
 )
 
 func newSearchCmd(repo model.Repository) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "search <query>",
-		Short: "Busca conquistas por texto completo (FTS)",
+		Short: i18n.T("cmd.search.short"),
 		Args:  cobra.MinimumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			query := strings.Join(args, " ")
@@ -35,7 +36,7 @@ func newSearchCmd(repo model.Repository) *cobra.Command {
 		},
 	}
 
-	cmd.Flags().Int("limit", 0, "número máximo de resultados (0 = todos)")
-	cmd.Flags().Bool("json", false, "saída em JSON")
+	cmd.Flags().Int("limit", 0, i18n.T("flag.limit"))
+	cmd.Flags().Bool("json", false, i18n.T("flag.json"))
 	return cmd
 }

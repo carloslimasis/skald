@@ -4,6 +4,8 @@ import (
 	"sort"
 	"strings"
 	"sync"
+
+	"github.com/carloslimasis/skald/internal/i18n"
 )
 
 // CategoryInfo describes one category of the brag document: its canonical
@@ -15,14 +17,66 @@ type CategoryInfo struct {
 	Aliases  []string
 }
 
+// builtin describes a category skald ships with: the catalog id for its
+// label, and every label the seed has ever written for it. The seeded labels
+// let DisplayLabel tell an untouched category (translate it) from one the user
+// renamed (show their text verbatim).
+type builtin struct {
+	key   string
+	seeds []string
+}
+
+var builtins = map[Category]builtin{
+	CategoryDelivery:      {"category.delivery", []string{"Entregas & Projetos", "Delivery & Projects"}},
+	CategoryImpact:        {"category.impact", []string{"Impacto & Métricas", "Impact & Metrics"}},
+	CategoryLearning:      {"category.learning", []string{"Aprendizado & Skills", "Learning & Skills"}},
+	CategoryCollaboration: {"category.collaboration", []string{"Colaboração & Liderança", "Collaboration & Leadership"}},
+}
+
+// DisplayLabel is the label to show the user: the localized one for a built-in
+// category the user has not renamed, otherwise whatever they set.
+func (ci CategoryInfo) DisplayLabel() string { return ci.DisplayLabelWith(nil) }
+
+// DisplayLabelWith is DisplayLabel rendered by an explicit Printer, so an
+// exported document can name categories in its own language. A nil Printer
+// uses the interface language.
+func (ci CategoryInfo) DisplayLabelWith(p *i18n.Printer) string {
+	if p == nil {
+		p = i18n.Default()
+	}
+	b, ok := builtins[ci.Slug]
+	if !ok {
+		return ci.Label
+	}
+	if ci.Label == "" {
+		return p.T(b.key)
+	}
+	for _, seeded := range b.seeds {
+		if ci.Label == seeded {
+			return p.T(b.key)
+		}
+	}
+	return ci.Label
+}
+
+// LabelWith is Label rendered by an explicit Printer.
+func (c Category) LabelWith(p *i18n.Printer) string {
+	if ci, ok := lookup(c); ok {
+		return ci.DisplayLabelWith(p)
+	}
+	return string(c)
+}
+
 // DefaultCategories returns the built-in category set skald ships with. It is
 // used when no repository-backed set has been loaded (fresh installs, tests).
+// Aliases carry every language's spellings so "-c entrega" keeps working on an
+// English interface and vice versa.
 func DefaultCategories() []CategoryInfo {
 	return []CategoryInfo{
-		{Slug: CategoryDelivery, Label: "Entregas & Projetos", Position: 0, Aliases: []string{"entrega", "entregas"}},
-		{Slug: CategoryImpact, Label: "Impacto & Métricas", Position: 1, Aliases: []string{"impacto"}},
-		{Slug: CategoryLearning, Label: "Aprendizado & Skills", Position: 2, Aliases: []string{"aprendizado"}},
-		{Slug: CategoryCollaboration, Label: "Colaboração & Liderança", Position: 3, Aliases: []string{"colaboração", "colaboracao"}},
+		{Slug: CategoryDelivery, Label: i18n.T("category.delivery"), Position: 0, Aliases: []string{"entrega", "entregas", "delivery"}},
+		{Slug: CategoryImpact, Label: i18n.T("category.impact"), Position: 1, Aliases: []string{"impacto", "impact"}},
+		{Slug: CategoryLearning, Label: i18n.T("category.learning"), Position: 2, Aliases: []string{"aprendizado", "learning"}},
+		{Slug: CategoryCollaboration, Label: i18n.T("category.collaboration"), Position: 3, Aliases: []string{"colaboração", "colaboracao", "collaboration"}},
 	}
 }
 

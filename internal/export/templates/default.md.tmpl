@@ -1,7 +1,7 @@
 # {{ .Title }}
 
 {{ if eq .Total 0 -}}
-_Nenhuma conquista registrada ainda._
+{{ t "export.noEntries" }}
 
 {{ else -}}
 {{ range .Groups -}}
@@ -17,16 +17,16 @@ _Nenhuma conquista registrada ainda._
   - _{{ .Description }}_
 {{- end }}
 {{- if .Impact }}
-  - **Impacto:** {{ .Impact }}
+  - **{{ t "export.impact" }}:** {{ .Impact }}
 {{- end }}
 {{- if .Project }}
-  - **Projeto:** {{ .Project }}
+  - **{{ t "export.project" }}:** {{ .Project }}
 {{- end }}
 {{- if .Tags }}
-  - Tags: {{ range $i, $t := .Tags }}{{ if $i }} {{ end }}`{{ $t.Name }}`{{ end }}
+  - {{ t "export.tags" }}: {{ range $i, $t := .Tags }}{{ if $i }} {{ end }}`{{ $t.Name }}`{{ end }}
 {{- end }}
 {{- if .Links }}
-  - Links: {{ range $i, $l := .Links }}{{ if $i }}, {{ end }}[{{ $l.Label }}]({{ $l.URL }}){{ end }}
+  - {{ t "export.links" }}: {{ range $i, $l := .Links }}{{ if $i }}, {{ end }}[{{ $l.Label }}]({{ $l.URL }}){{ end }}
 {{- end }}
 {{ end }}
 {{ end -}}
@@ -34,4 +34,4 @@ _Nenhuma conquista registrada ainda._
 {{ end -}}
 ---
 
-_Gerado por skald em {{ formatDate .GeneratedAt }} · {{ .Total }} {{ if eq .Total 1 }}conquista{{ else }}conquistas{{ end }} registrada{{ if ne .Total 1 }}s{{ end }}._
+{{ footer (formatDate .GeneratedAt) .Total }}

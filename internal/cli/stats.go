@@ -9,13 +9,14 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/carloslimasis/skald/internal/i18n"
 	"github.com/carloslimasis/skald/internal/model"
 )
 
 func newStatsCmd(repo model.Repository) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "stats",
-		Short: "Mostra um resumo agregado das conquistas",
+		Short: i18n.T("cmd.stats.short"),
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			stats, err := repo.Stats(cmd.Context())
@@ -29,7 +30,7 @@ func newStatsCmd(repo model.Repository) *cobra.Command {
 			return nil
 		},
 	}
-	cmd.Flags().Bool("json", false, "saída em JSON")
+	cmd.Flags().Bool("json", false, i18n.T("flag.json"))
 	return cmd
 }
 
@@ -69,20 +70,20 @@ func writeStatsJSON(w io.Writer, s model.Stats) error {
 }
 
 func renderStats(w io.Writer, s model.Stats) {
-	fmt.Fprintf(w, "Total de conquistas: %d\n", s.Total)
+	fmt.Fprintln(w, i18n.T("stats.total", map[string]any{"Count": s.Total}))
 
 	if s.FirstEntry != nil {
-		fmt.Fprintf(w, "Primeira: %s\n", s.FirstEntry.Format(dateLayout))
+		fmt.Fprintln(w, i18n.T("stats.first", map[string]any{"Date": s.FirstEntry.Format(dateLayout)}))
 	}
 	if s.LastEntry != nil {
-		fmt.Fprintf(w, "Última:   %s\n", s.LastEntry.Format(dateLayout))
+		fmt.Fprintln(w, i18n.T("stats.last", map[string]any{"Date": s.LastEntry.Format(dateLayout)}))
 	}
 
-	fmt.Fprintf(w, "Sequência atual:  %d semana(s)\n", s.CurrentStreak)
-	fmt.Fprintf(w, "Maior sequência:  %d semana(s)\n", s.LongestStreak)
+	fmt.Fprintln(w, i18n.N("stats.currentStreak", s.CurrentStreak))
+	fmt.Fprintln(w, i18n.N("stats.longestStreak", s.LongestStreak))
 
 	if len(s.ByCategory) > 0 {
-		fmt.Fprintln(w, "\nPor categoria:")
+		fmt.Fprintln(w, "\n"+i18n.T("stats.byCategory"))
 		for _, cat := range model.AllCategories() {
 			if n, ok := s.ByCategory[cat]; ok {
 				fmt.Fprintf(w, "  %-24s %d\n", cat.Label(), n)
@@ -91,7 +92,7 @@ func renderStats(w io.Writer, s model.Stats) {
 	}
 
 	if len(s.ByProject) > 0 {
-		fmt.Fprintln(w, "\nPor projeto:")
+		fmt.Fprintln(w, "\n"+i18n.T("stats.byProject"))
 		projects := make([]string, 0, len(s.ByProject))
 		for p := range s.ByProject {
 			projects = append(projects, p)
@@ -105,7 +106,7 @@ func renderStats(w io.Writer, s model.Stats) {
 		for _, p := range projects {
 			name := p
 			if name == "" {
-				name = "(sem projeto)"
+				name = i18n.T("stats.noProject")
 			}
 			fmt.Fprintf(w, "  %-24s %d\n", name, s.ByProject[p])
 		}

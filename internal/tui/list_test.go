@@ -7,10 +7,12 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/x/exp/teatest"
+
+	"github.com/carloslimasis/skald/internal/i18n"
 )
 
 func TestLocalizeListView(t *testing.T) {
-	if got := localizeListView("No conquistas."); got != "Nenhuma conquista encontrada." {
+	if got := localizeListView("No " + i18n.T("tui.list.itemPlural") + "."); got != i18n.T("tui.bubbles.noItems") {
 		t.Fatalf("body = %q", got)
 	}
 	if got := localizeListView("2 conquistas"); got != "2 conquistas" {

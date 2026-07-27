@@ -38,7 +38,8 @@ func TestPlurals(t *testing.T) {
 	if got := en.N("tui.count", 0); got != "0 entries" {
 		t.Errorf("en zero = %q", got)
 	}
-	if got := pt.N("tui.countFiltered", 1, map[string]any{"Total": 4}); got != "1 de 4 conquista" {
+	// The noun agrees with the total, not the count: "1 de 4 conquistas".
+	if got := pt.N("tui.countFiltered", 1, map[string]any{"Total": 4}); got != "1 de 4 conquistas" {
 		t.Errorf("pt countFiltered = %q", got)
 	}
 }

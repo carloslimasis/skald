@@ -11,6 +11,7 @@ import (
 	glamourstyles "github.com/charmbracelet/glamour/styles"
 	"github.com/charmbracelet/lipgloss"
 
+	"github.com/carloslimasis/skald/internal/i18n"
 	"github.com/carloslimasis/skald/internal/model"
 	"github.com/carloslimasis/skald/internal/tui/styles"
 )
@@ -71,13 +72,13 @@ func (d detailModel) header() string {
 		return t.Key.Render(label+": ") + t.Value.Render(val)
 	}
 
-	if line := meta("Data", fmtDate(d.entry.OccurredAt)); line != "" {
+	if line := meta(i18n.T("tui.detail.date"), fmtDate(d.entry.OccurredAt)); line != "" {
 		rows = append(rows, line)
 	}
-	if line := meta("Projeto", d.entry.Project); line != "" {
+	if line := meta(i18n.T("tui.detail.project"), d.entry.Project); line != "" {
 		rows = append(rows, line)
 	}
-	if line := meta("Impacto", d.entry.Impact); line != "" {
+	if line := meta(i18n.T("tui.detail.impact"), d.entry.Impact); line != "" {
 		rows = append(rows, line)
 	}
 	if names := d.entry.TagNames(); len(names) > 0 {
@@ -85,10 +86,10 @@ func (d detailModel) header() string {
 		for i, n := range names {
 			chips[i] = t.TagChip(n)
 		}
-		rows = append(rows, t.Key.Render("Tags: ")+strings.Join(chips, " "))
+		rows = append(rows, t.Key.Render(i18n.T("tui.detail.tags")+": ")+strings.Join(chips, " "))
 	}
 	if len(d.entry.Links) > 0 {
-		rows = append(rows, t.Key.Render("Links:"))
+		rows = append(rows, t.Key.Render(i18n.T("tui.detail.links")+":"))
 		for _, l := range d.entry.Links {
 			label := l.Label
 			if label == "" {
@@ -104,7 +105,7 @@ func (d detailModel) header() string {
 func (d detailModel) body() string {
 	desc := strings.TrimSpace(d.entry.Description)
 	if desc == "" {
-		desc = "*Sem descrição.*"
+		desc = i18n.T("tui.detail.noDescription")
 	}
 	rendered := renderMarkdown(desc, d.width)
 	rule := d.theme.Faint.Render(strings.Repeat("─", max(1, d.width)))

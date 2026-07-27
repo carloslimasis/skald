@@ -12,13 +12,14 @@ import (
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
 
+	"github.com/carloslimasis/skald/internal/i18n"
 	"github.com/carloslimasis/skald/internal/model"
 )
 
 func newListCmd(repo model.Repository) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "list",
-		Short: "Lista conquistas com filtros",
+		Short: i18n.T("cmd.list.short"),
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			filter, err := buildFilter(cmd)
@@ -36,8 +37,8 @@ func newListCmd(repo model.Repository) *cobra.Command {
 				return writeJSON(cmd.OutOrStdout(), entries)
 			}
 			if len(entries) == 0 && cmd.Flags().NFlag() == 0 {
-				fmt.Fprintln(cmd.OutOrStdout(), "Nenhuma conquista registrada ainda.")
-				fmt.Fprintln(cmd.OutOrStdout(), `Registre a primeira: skald add -t "Entreguei X" -c delivery — ou rode 'skald add' sem flags para o modo interativo.`)
+				fmt.Fprintln(cmd.OutOrStdout(), i18n.T("msg.emptyTitle"))
+				fmt.Fprintln(cmd.OutOrStdout(), i18n.T("msg.emptyHint"))
 				return nil
 			}
 			renderTable(cmd.OutOrStdout(), entries)
@@ -46,14 +47,14 @@ func newListCmd(repo model.Repository) *cobra.Command {
 	}
 
 	f := cmd.Flags()
-	f.StringArray("category", nil, "filtra por categoria (pode repetir)")
-	f.StringArray("tag", nil, "filtra por tag (pode repetir)")
-	f.String("project", "", "filtra por projeto")
-	f.String("from", "", "data inicial (AAAA-MM-DD)")
-	f.String("to", "", "data final (AAAA-MM-DD)")
-	f.Int("limit", 0, "número máximo de resultados (0 = todos)")
-	f.StringP("search", "s", "", "busca em texto completo")
-	f.Bool("json", false, "saída em JSON")
+	f.StringArray("category", nil, i18n.T("flag.filterCategory"))
+	f.StringArray("tag", nil, i18n.T("flag.filterTag"))
+	f.String("project", "", i18n.T("flag.filterProject"))
+	f.String("from", "", i18n.T("flag.from"))
+	f.String("to", "", i18n.T("flag.to"))
+	f.Int("limit", 0, i18n.T("flag.limit"))
+	f.StringP("search", "s", "", i18n.T("flag.search"))
+	f.Bool("json", false, i18n.T("flag.json"))
 	return cmd
 }
 
@@ -134,7 +135,7 @@ func writeJSON(w io.Writer, entries []model.Entry) error {
 
 func renderTable(w io.Writer, entries []model.Entry) {
 	if len(entries) == 0 {
-		fmt.Fprintln(w, "Nenhuma conquista encontrada.")
+		fmt.Fprintln(w, i18n.T("msg.noEntries"))
 		return
 	}
 
@@ -154,7 +155,7 @@ func renderTable(w io.Writer, entries []model.Entry) {
 	t := table.New().
 		Border(lipgloss.NormalBorder()).
 		BorderStyle(lipgloss.NewStyle().Foreground(lipgloss.Color("240"))).
-		Headers("ID", "DATA", "CATEGORIA", "TÍTULO", "PROJETO", "TAGS")
+		Headers(tableHeaders()...)
 	for _, r := range rows {
 		t.Row(r...)
 	}
@@ -183,7 +184,7 @@ func fitRowsToTerminal(rows [][]string) {
 // fitRows shrinks the title/project/tags columns until the table fits width.
 func fitRows(rows [][]string, width int) {
 	colW := make([]int, 6)
-	headers := []string{"ID", "DATA", "CATEGORIA", "TÍTULO", "PROJETO", "TAGS"}
+	headers := tableHeaders()
 	for i, h := range headers {
 		colW[i] = len([]rune(h))
 	}
@@ -245,4 +246,16 @@ func truncateCell(s string, w int) string {
 		return "…"
 	}
 	return string(runes[:w-1]) + "…"
+}
+
+// tableHeaders returns the localized column headers for the entries table.
+func tableHeaders() []string {
+	return []string{
+		i18n.T("table.id"),
+		i18n.T("table.date"),
+		i18n.T("table.category"),
+		i18n.T("table.title"),
+		i18n.T("table.project"),
+		i18n.T("table.tags"),
+	}
 }

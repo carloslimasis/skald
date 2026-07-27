@@ -7,6 +7,7 @@ import (
 
 	"github.com/charmbracelet/lipgloss"
 
+	"github.com/carloslimasis/skald/internal/i18n"
 	"github.com/carloslimasis/skald/internal/model"
 	"github.com/carloslimasis/skald/internal/tui/styles"
 )
@@ -37,25 +38,25 @@ func (d *dashboardModel) setSize(w, h int) {
 func (d dashboardModel) view() string {
 	t := d.theme
 	if !d.loaded {
-		return t.Faint.Render("Carregando painel…")
+		return t.Faint.Render(i18n.T("tui.loadingDashboard"))
 	}
 	if d.stats.Total == 0 {
-		return t.Faint.Render("Ainda não há conquistas para resumir. Pressione 'a' para adicionar a primeira.")
+		return t.Faint.Render(i18n.T("tui.dashboard.empty"))
 	}
 
 	var b strings.Builder
-	b.WriteString(t.Title.Render("Painel") + "\n\n")
+	b.WriteString(t.Title.Render(i18n.T("tui.dashboard.title")) + "\n\n")
 
 	// Metric cards.
 	b.WriteString(d.metricsRow() + "\n\n")
 
 	// Category bars.
-	b.WriteString(t.Key.Render("Por categoria") + "\n")
+	b.WriteString(t.Key.Render(i18n.T("tui.dashboard.byCategory")) + "\n")
 	b.WriteString(d.categoryBars() + "\n")
 
 	// Top projects.
 	if len(d.stats.ByProject) > 0 {
-		b.WriteString("\n" + t.Key.Render("Principais projetos") + "\n")
+		b.WriteString("\n" + t.Key.Render(i18n.T("tui.dashboard.topProjects")) + "\n")
 		b.WriteString(d.topProjects() + "\n")
 	}
 
@@ -83,10 +84,10 @@ func (d dashboardModel) metricsRow() string {
 	}
 
 	cards := []string{
-		card("conquistas", fmt.Sprintf("%d", d.stats.Total), t.Palette.Primary),
-		card("sequência atual (sem.)", fmt.Sprintf("%d", d.stats.CurrentStreak), t.Palette.Success),
-		card("maior sequência", fmt.Sprintf("%d", d.stats.LongestStreak), t.Palette.Warning),
-		card("período", span, t.Palette.Secondary),
+		card(i18n.T("tui.dashboard.entries"), fmt.Sprintf("%d", d.stats.Total), t.Palette.Primary),
+		card(i18n.T("tui.dashboard.currentStreak"), fmt.Sprintf("%d", d.stats.CurrentStreak), t.Palette.Success),
+		card(i18n.T("tui.dashboard.longestStreak"), fmt.Sprintf("%d", d.stats.LongestStreak), t.Palette.Warning),
+		card(i18n.T("tui.dashboard.period"), span, t.Palette.Secondary),
 	}
 	return lipgloss.JoinHorizontal(lipgloss.Top, joinWithGap(cards, "  ")...)
 }
@@ -151,7 +152,7 @@ func (d dashboardModel) topProjects() string {
 	for _, it := range items {
 		name := it.name
 		if name == "" {
-			name = "(sem projeto)"
+			name = i18n.T("tui.dashboard.noProject")
 		}
 		rows = append(rows, "  "+t.Accent.Render("•")+" "+t.Value.Render(name)+
 			t.Faint.Render(fmt.Sprintf("  (%d)", it.n)))

@@ -1,15 +1,19 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
+	"strconv"
+	"strings"
 	"time"
 
 	"github.com/spf13/cobra"
 
 	"github.com/carloslimasis/skald/internal/config"
 	"github.com/carloslimasis/skald/internal/export"
+	"github.com/carloslimasis/skald/internal/i18n"
 	"github.com/carloslimasis/skald/internal/model"
 	"github.com/carloslimasis/skald/internal/tui"
 	"github.com/carloslimasis/skald/internal/version"
@@ -21,7 +25,7 @@ const dateLayout = "2006-01-02"
 func newVersionCmd() *cobra.Command {
 	return &cobra.Command{
 		Use:   "version",
-		Short: "Mostra a versão do skald",
+		Short: i18n.T("cmd.version.short"),
 		Args:  cobra.NoArgs,
 		Run: func(cmd *cobra.Command, args []string) {
 			fmt.Fprintln(cmd.OutOrStdout(), version.String())
@@ -34,7 +38,7 @@ func newVersionCmd() *cobra.Command {
 func newTUICmd(repo model.Repository, exporter tui.MarkdownExporter) *cobra.Command {
 	return &cobra.Command{
 		Use:   "tui",
-		Short: "Abre a interface interativa (TUI)",
+		Short: i18n.T("cmd.tui.short"),
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			return tui.Run(repo, exporter)
@@ -56,14 +60,14 @@ func newExportCmd(repo model.Repository, cfg *config.Config) *cobra.Command {
 		templatePath   string
 		output         string
 		preview        bool
+		langStr        string
 	)
 
 	cmd := &cobra.Command{
 		Use:   "export",
-		Short: "Exporta o brag document em Markdown",
-		Long: "Exporta as conquistas em Markdown, agrupadas por período e categoria.\n" +
-			"Aceita os mesmos filtros de listagem e um template customizado.",
-		Args: cobra.NoArgs,
+		Short: i18n.T("cmd.export.short"),
+		Long:  i18n.T("cmd.export.long"),
+		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			filter := model.Filter{Project: project, Query: search, Tags: tags}
 
@@ -77,14 +81,14 @@ func newExportCmd(repo model.Repository, cfg *config.Config) *cobra.Command {
 			if fromStr != "" {
 				t, err := time.Parse(dateLayout, fromStr)
 				if err != nil {
-					return fmt.Errorf("--from inválido %q: use AAAA-MM-DD", fromStr)
+					return errors.New(i18n.T("err.invalidFrom", map[string]any{"Value": strconv.Quote(fromStr)}))
 				}
 				filter.From = &t
 			}
 			if toStr != "" {
 				t, err := time.Parse(dateLayout, toStr)
 				if err != nil {
-					return fmt.Errorf("--to inválido %q: use AAAA-MM-DD", toStr)
+					return errors.New(i18n.T("err.invalidTo", map[string]any{"Value": strconv.Quote(toStr)}))
 				}
 				filter.To = &t
 			}
@@ -98,10 +102,22 @@ func newExportCmd(repo model.Repository, cfg *config.Config) *cobra.Command {
 			if title != "" {
 				opts.Title = title
 			}
+			// The document can be written in a different language than the
+			// interface — you may read English but hand your manager pt-BR.
+			if langStr != "" {
+				tag, ok := i18n.Parse(langStr)
+				if !ok {
+					return errors.New(i18n.T("err.invalidLang", map[string]any{
+						"Value":     strconv.Quote(langStr),
+						"Languages": strings.Join(i18n.Names(), ", "),
+					}))
+				}
+				opts.Printer = i18n.New(tag)
+			}
 			if group != "" {
 				gm := export.GroupMode(group)
 				if !gm.Valid() {
-					return fmt.Errorf("--group inválido %q: use month, quarter, year ou none", group)
+					return errors.New(i18n.T("err.invalidGroup", map[string]any{"Value": strconv.Quote(group)}))
 				}
 				opts.GroupBy = gm
 			}
@@ -136,23 +152,26 @@ func newExportCmd(repo model.Repository, cfg *config.Config) *cobra.Command {
 			if err := os.WriteFile(output, []byte(md), 0o644); err != nil {
 				return err
 			}
-			fmt.Fprintf(cmd.ErrOrStderr(), "Exportadas %d conquista(s) para %s\n", len(entries), output)
+			fmt.Fprintln(cmd.ErrOrStderr(), i18n.N("msg.exported", len(entries), map[string]any{"Path": output}))
 			return nil
 		},
 	}
 
 	f := cmd.Flags()
-	f.StringVar(&fromStr, "from", "", "data inicial (AAAA-MM-DD)")
-	f.StringVar(&toStr, "to", "", "data final (AAAA-MM-DD)")
-	f.StringArrayVarP(&categories, "category", "c", nil, "filtra por categoria (pode repetir)")
-	f.StringArrayVar(&tags, "tag", nil, "filtra por tag (pode repetir)")
-	f.StringVarP(&project, "project", "p", "", "filtra por projeto")
-	f.StringVarP(&search, "search", "s", "", "busca full-text (FTS)")
-	f.StringVarP(&group, "group", "g", "", "agrupamento: month, quarter, year, none (padrão: quarter)")
-	f.StringVar(&title, "title", "", "título do documento")
-	f.StringVar(&templatePath, "template", "", "caminho para um template .tmpl customizado")
-	f.StringVarP(&output, "output", "o", "", "arquivo de saída (padrão: stdout)")
-	f.BoolVar(&preview, "preview", false, "renderiza no terminal (glamour) em vez de gravar o arquivo")
+	f.StringVar(&fromStr, "from", "", i18n.T("flag.from"))
+	f.StringVar(&toStr, "to", "", i18n.T("flag.to"))
+	f.StringArrayVarP(&categories, "category", "c", nil, i18n.T("flag.filterCategory"))
+	f.StringArrayVar(&tags, "tag", nil, i18n.T("flag.filterTag"))
+	f.StringVarP(&project, "project", "p", "", i18n.T("flag.filterProject"))
+	f.StringVarP(&search, "search", "s", "", i18n.T("flag.search"))
+	f.StringVarP(&group, "group", "g", "", i18n.T("flag.group"))
+	f.StringVar(&title, "title", "", i18n.T("flag.exportTitle"))
+	f.StringVar(&templatePath, "template", "", i18n.T("flag.template"))
+	f.StringVarP(&output, "output", "o", "", i18n.T("flag.output"))
+	f.BoolVar(&preview, "preview", false, i18n.T("flag.preview"))
+	f.StringVar(&langStr, "lang", "", i18n.T("flag.exportLang", map[string]any{
+		"Languages": strings.Join(i18n.Names(), ", "),
+	}))
 
 	return cmd
 }

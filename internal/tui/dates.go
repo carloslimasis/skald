@@ -3,21 +3,17 @@ package tui
 import (
 	"fmt"
 	"time"
+
+	"github.com/carloslimasis/skald/internal/i18n"
 )
 
-// ptMonthsShort holds the pt-BR three-letter month abbreviations, since Go's
-// time package only formats month names in English.
-var ptMonthsShort = [...]string{
-	"jan", "fev", "mar", "abr", "mai", "jun",
-	"jul", "ago", "set", "out", "nov", "dez",
-}
-
-// fmtDate renders a date as "02 mar 2006" using pt-BR month names.
+// fmtDate renders a date as "02 mar 2006" using localized month abbreviations,
+// since Go's time package only formats month names in English.
 func fmtDate(t time.Time) string {
-	return fmt.Sprintf("%02d %s %d", t.Day(), ptMonthsShort[t.Month()-1], t.Year())
+	return fmt.Sprintf("%02d %s %d", t.Day(), i18n.MonthName(nil, t.Month()), t.Year())
 }
 
-// fmtMonthYear renders a date as "mar/06" using pt-BR month names.
+// fmtMonthYear renders a date as "mar/06" using localized month abbreviations.
 func fmtMonthYear(t time.Time) string {
-	return fmt.Sprintf("%s/%02d", ptMonthsShort[t.Month()-1], t.Year()%100)
+	return fmt.Sprintf("%s/%02d", i18n.MonthName(nil, t.Month()), t.Year()%100)
 }

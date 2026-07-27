@@ -11,20 +11,21 @@ import (
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
 
+	"github.com/carloslimasis/skald/internal/i18n"
 	"github.com/carloslimasis/skald/internal/model"
 )
 
 func newAddCmd(repo model.Repository) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "add",
-		Short: "Registra uma nova conquista",
+		Short: i18n.T("cmd.add.short"),
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			// With no flags, guide the user through an interactive form
 			// instead of failing on the missing required fields.
 			if cmd.Flags().NFlag() == 0 {
 				if !term.IsTerminal(int(os.Stdin.Fd())) {
-					return errors.New(`nenhum dado informado: use --title/-t e --category/-c (ex.: skald add -t "Entreguei X" -c delivery)`)
+					return errors.New(i18n.T("err.noInput"))
 				}
 				return runInteractiveAdd(cmd, repo)
 			}
@@ -77,7 +78,7 @@ func newAddCmd(repo model.Repository) *cobra.Command {
 				return err
 			}
 
-			fmt.Fprintf(cmd.OutOrStdout(), "Conquista #%d registrada: %s\n", e.ID, e.Title)
+			fmt.Fprintln(cmd.OutOrStdout(), i18n.T("msg.entryCreated", map[string]any{"ID": e.ID, "Title": e.Title}))
 			return nil
 		},
 	}
@@ -104,22 +105,22 @@ func runInteractiveAdd(cmd *cobra.Command, repo model.Repository) error {
 	form := huh.NewForm(
 		huh.NewGroup(
 			huh.NewInput().
-				Title("Título").
-				Description("O que você conquistou?").
+				Title(i18n.T("form.title")).
+				Description(i18n.T("form.titleDesc")).
 				Validate(func(s string) error {
 					if strings.TrimSpace(s) == "" {
-						return errors.New("o título é obrigatório")
+						return errors.New(i18n.T("form.titleRequired"))
 					}
 					return nil
 				}).
 				Value(&title),
 			huh.NewSelect[model.Category]().
-				Title("Categoria").
+				Title(i18n.T("form.category")).
 				Options(catOptions...).
 				Value(&category),
 			huh.NewInput().
-				Title("Data").
-				Description("Formato AAAA-MM-DD").
+				Title(i18n.T("form.date")).
+				Description(i18n.T("form.dateDesc")).
 				Validate(func(s string) error {
 					_, err := parseDate(s)
 					return err
@@ -128,33 +129,33 @@ func runInteractiveAdd(cmd *cobra.Command, repo model.Repository) error {
 		),
 		huh.NewGroup(
 			huh.NewText().
-				Title("Descrição").
-				Description("Detalhes em Markdown (opcional)").
+				Title(i18n.T("form.description")).
+				Description(i18n.T("form.descriptionDesc")).
 				Value(&desc),
 			huh.NewInput().
-				Title("Impacto").
-				Description("Resultado mensurável (opcional)").
+				Title(i18n.T("form.impact")).
+				Description(i18n.T("form.impactDesc")).
 				Value(&impact),
 			huh.NewInput().
-				Title("Projeto").
-				Description("Projeto associado (opcional)").
+				Title(i18n.T("form.project")).
+				Description(i18n.T("form.projectDesc")).
 				Value(&project),
 		),
 		huh.NewGroup(
 			huh.NewInput().
-				Title("Tags").
-				Description("Separadas por vírgula (opcional)").
+				Title(i18n.T("form.tags")).
+				Description(i18n.T("form.tagsDesc")).
 				Value(&tagsStr),
 			huh.NewText().
-				Title("Links").
-				Description(`Um por linha, no formato "Rótulo=https://url" (opcional)`).
+				Title(i18n.T("form.links")).
+				Description(i18n.T("form.linksDesc")).
 				Value(&linksStr),
 		),
 	)
 
 	if err := form.Run(); err != nil {
 		if errors.Is(err, huh.ErrUserAborted) {
-			fmt.Fprintln(cmd.OutOrStdout(), "Cancelado.")
+			fmt.Fprintln(cmd.OutOrStdout(), i18n.T("msg.cancelled"))
 			return nil
 		}
 		return err
@@ -192,6 +193,6 @@ func runInteractiveAdd(cmd *cobra.Command, repo model.Repository) error {
 	if err := repo.Create(cmd.Context(), e); err != nil {
 		return err
 	}
-	fmt.Fprintf(cmd.OutOrStdout(), "Conquista #%d registrada: %s\n", e.ID, e.Title)
+	fmt.Fprintln(cmd.OutOrStdout(), i18n.T("msg.entryCreated", map[string]any{"ID": e.ID, "Title": e.Title}))
 	return nil
 }

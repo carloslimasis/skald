@@ -44,18 +44,46 @@ localmente, passa lá.
 
 ## Convenções
 
-### Idioma: código em inglês, texto de usuário em pt-BR
+### Idioma: código em inglês, texto de usuário no catálogo
 
 Esta é a regra mais importante do projeto:
 
-- **Em inglês**: nomes de identificadores, comentários, mensagens de commit,
-  descrições de PR e os erros internos do domínio (`internal/model`).
-- **Em pt-BR**: tudo que o usuário final lê — textos da TUI, `Short`/`Long` dos
-  comandos, descrições de flags, mensagens de erro exibidas no terminal.
+- **Em inglês**: nomes de identificadores, comentários, mensagens de commit e
+  descrições de PR.
+- **No catálogo**: *tudo* que o usuário final lê. Nada de literal traduzido no
+  código — textos da TUI, `Short`/`Long` dos comandos, descrições de flags e
+  mensagens de erro passam por `internal/i18n`.
 
-A tradução dos erros de domínio para pt-BR acontece em um único ponto,
-`cli.TranslateError` — os erros continuam desembrulhando para os *sentinels*
-originais, então `errors.Is` segue funcionando.
+```go
+// não faça isso
+Short: "Registra uma nova conquista",
+
+// faça isso
+Short: i18n.T("cmd.add.short"),
+```
+
+Adicionar uma mensagem significa adicionar o id nos **dois** catálogos
+(`internal/i18n/locales/en.toml` e `pt-BR.toml`). Um teste percorre o catálogo
+em inglês e falha se algum id estiver faltando no outro, então o CI pega o
+esquecimento.
+
+Detalhes que valem saber:
+
+- **Plurais** usam `i18n.N("id", n)`, com as formas `one`/`other` no TOML — não
+  monte plural com `if` no código. A concordância segue o idioma: em
+  "1 de 4 conquistas" o substantivo concorda com o total, não com a contagem.
+- **Chaves com ponto ficam entre aspas** no TOML (`"cmd.add.short" = "…"`) e
+  plurais são tabelas *inline*; um cabeçalho `[tabela]` engoliria todas as
+  chaves seguintes.
+- Os **erros de domínio** (`internal/model`) permanecem em inglês e são
+  traduzidos num único ponto, `cli.TranslateError` — eles continuam
+  desembrulhando para os *sentinels* originais, então `errors.Is` segue
+  funcionando.
+- O **documento exportado** tem idioma próprio (`skald export --lang`): o
+  engine recebe um `*i18n.Printer` explícito em vez de usar o global. Se você
+  mexer no export, propague esse Printer.
+- Nos testes, fixe o idioma (veja `TestMain` em `internal/cli` e `internal/tui`)
+  para as asserções não dependerem do locale de quem roda.
 
 ### Commits
 

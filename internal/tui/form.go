@@ -1,13 +1,14 @@
 package tui
 
 import (
-	"fmt"
+	"errors"
 	"strings"
 	"time"
 
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/huh"
 
+	"github.com/carloslimasis/skald/internal/i18n"
 	"github.com/carloslimasis/skald/internal/model"
 	"github.com/carloslimasis/skald/internal/tui/styles"
 )
@@ -70,27 +71,27 @@ func newForm(theme *styles.Theme, e *model.Entry) *formModel {
 		huh.NewGroup(
 			huh.NewInput().
 				Key("title").
-				Title("Título").
-				Placeholder("Liderei a migração para o novo pipeline").
+				Title(i18n.T("form.title")).
+				Placeholder(i18n.T("form.titlePlaceholder")).
 				Value(&f.title).
 				Validate(func(s string) error {
 					if strings.TrimSpace(s) == "" {
-						return fmt.Errorf("o título é obrigatório")
+						return errors.New(i18n.T("form.titleRequired"))
 					}
 					return nil
 				}),
 			huh.NewSelect[model.Category]().
 				Key("category").
-				Title("Categoria").
+				Title(i18n.T("form.category")).
 				Options(catOpts...).
 				Value(&f.category),
 			huh.NewInput().
 				Key("date").
-				Title("Data (AAAA-MM-DD)").
+				Title(i18n.T("form.dateField")).
 				Value(&f.date).
 				Validate(func(s string) error {
 					if _, err := time.Parse(dateLayout, strings.TrimSpace(s)); err != nil {
-						return fmt.Errorf("use o formato AAAA-MM-DD")
+						return errors.New(i18n.T("form.dateInvalid"))
 					}
 					return nil
 				}),
@@ -98,30 +99,30 @@ func newForm(theme *styles.Theme, e *model.Entry) *formModel {
 		huh.NewGroup(
 			huh.NewText().
 				Key("description").
-				Title("Descrição (Markdown)").
-				Placeholder("O que foi feito, contexto e resultado…").
+				Title(i18n.T("form.descriptionField")).
+				Placeholder(i18n.T("form.descriptionPlaceholder")).
 				Lines(6).
 				Value(&f.description),
 			huh.NewInput().
 				Key("impact").
-				Title("Impacto").
-				Placeholder("Reduziu o tempo de build em 40%").
+				Title(i18n.T("form.impact")).
+				Placeholder(i18n.T("form.impactPlaceholder")).
 				Value(&f.impact),
 			huh.NewInput().
 				Key("project").
-				Title("Projeto").
+				Title(i18n.T("form.project")).
 				Value(&f.project),
 		),
 		huh.NewGroup(
 			huh.NewInput().
 				Key("tags").
-				Title("Tags (separadas por vírgula)").
-				Placeholder("go, infra, mentoria").
+				Title(i18n.T("form.tagsField")).
+				Placeholder(i18n.T("form.tagsPlaceholder")).
 				Value(&f.tags),
 			huh.NewText().
 				Key("links").
-				Title("Links (um por linha: Rótulo | https://url)").
-				Placeholder("PR #1234 | https://github.com/org/repo/pull/1234").
+				Title(i18n.T("form.linksField")).
+				Placeholder(i18n.T("form.linksPlaceholder")).
 				Lines(3).
 				Value(&f.links),
 		),
@@ -149,9 +150,9 @@ func (f *formModel) update(msg tea.Msg) tea.Cmd {
 }
 
 func (f *formModel) view() string {
-	title := "Nova conquista"
+	title := i18n.T("tui.form.new")
 	if f.editing {
-		title = "Editar conquista"
+		title = i18n.T("tui.form.edit")
 	}
 	return f.theme.Title.Render(title) + "\n\n" + f.form.View()
 }

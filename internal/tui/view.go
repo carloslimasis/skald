@@ -5,13 +5,15 @@ import (
 
 	"github.com/charmbracelet/bubbles/key"
 	"github.com/charmbracelet/lipgloss"
+
+	"github.com/carloslimasis/skald/internal/i18n"
 )
 
 // View renders the full frame: top bar, body, status line, help bar. It also
 // overlays the delete-confirmation modal when active.
 func (a *App) View() string {
 	if a.width == 0 || a.height == 0 {
-		return "Carregando…"
+		return i18n.T("tui.loading")
 	}
 
 	// Keep every sub-view sized for the current view and help height (the full
@@ -64,18 +66,18 @@ func (a *App) topBar() string {
 func (a *App) viewName() string {
 	switch a.view {
 	case viewDetail:
-		return "Detalhe"
+		return i18n.T("tui.view.detail")
 	case viewForm:
 		if a.form != nil && a.form.editing {
-			return "Editar"
+			return i18n.T("tui.view.edit")
 		}
-		return "Adicionar"
+		return i18n.T("tui.view.add")
 	case viewDashboard:
-		return "Painel"
+		return i18n.T("tui.view.dashboard")
 	case viewExport:
-		return "Exportar"
+		return i18n.T("tui.view.export")
 	default:
-		return "Conquistas"
+		return i18n.T("tui.view.entries")
 	}
 }
 
@@ -85,7 +87,7 @@ func (a *App) bodyView() string {
 	w := a.contentWidth()
 
 	if a.loading && a.view == viewList {
-		return a.centered(a.spinner.View()+" Carregando conquistas…", w, h)
+		return a.centered(a.spinner.View()+i18n.T("tui.loadingEntries"), w, h)
 	}
 
 	var content string
@@ -127,13 +129,13 @@ func (a *App) emptyState(w, h int) string {
 		lipgloss.Center,
 		t.Accent.Render("✦"),
 		"",
-		t.Header.Render("Nenhuma conquista ainda"),
+		t.Header.Render(i18n.T("tui.empty.title")),
 		"",
-		t.Faint.Render("Comece a registrar o que você entregou, aprendeu ou o impacto que gerou."),
+		t.Faint.Render(i18n.T("tui.empty.hint")),
 		"",
-		t.Key.Render("a")+t.Faint.Render(" adicionar a primeira")+
+		t.Key.Render("a")+t.Faint.Render(i18n.T("tui.empty.add"))+
 			t.Faint.Render("   ·   ")+
-			t.Key.Render("q")+t.Faint.Render(" sair"),
+			t.Key.Render("q")+t.Faint.Render(i18n.T("tui.empty.quit")),
 	)
 	return lipgloss.Place(w, h, lipgloss.Center, lipgloss.Center, block)
 }
@@ -155,13 +157,13 @@ func (a *App) helpView() string {
 	switch a.view {
 	case viewForm:
 		// huh renders its own field help; show only how to leave.
-		return a.theme.Help.Render("esc voltar · tab próximo · enter avançar")
+		return a.theme.Help.Render(i18n.T("tui.help.formBar"))
 	case viewList:
 		if a.list.SettingFilter() {
-			return a.theme.Help.Render("enter aplicar filtro · esc cancelar")
+			return a.theme.Help.Render(i18n.T("tui.help.filterBar"))
 		}
 		if len(a.entries) == 0 {
-			return a.theme.Help.Render("a adicionar · ? ajuda · q sair")
+			return a.theme.Help.Render(i18n.T("tui.help.emptyBar"))
 		}
 		return a.help.View(listHelp{a.keys})
 	case viewExport:
@@ -174,9 +176,9 @@ func (a *App) helpView() string {
 // overlayConfirm draws a centered delete-confirmation modal over the body.
 func (a *App) overlayConfirm(body string) string {
 	t := a.theme
-	title := t.StatusErr.Render("Excluir conquista?")
+	title := t.StatusErr.Render(i18n.T("tui.confirm.delete"))
 	name := t.Value.Render(truncate(a.confirmEntry.Title, a.width-12))
-	hint := t.Faint.Render("y confirmar · n cancelar")
+	hint := t.Faint.Render(i18n.T("tui.confirm.hint"))
 	box := t.Confirm.Render(title + "\n\n" + name + "\n\n" + hint)
 	return lipgloss.Place(a.contentWidth(), a.contentHeight(),
 		lipgloss.Center, lipgloss.Center, box,

@@ -7,13 +7,14 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/carloslimasis/skald/internal/i18n"
 	"github.com/carloslimasis/skald/internal/model"
 )
 
 func newBackupCmd(repo model.Repository) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "backup",
-		Short: "Exporta todas as conquistas como JSON (restaure com: import --format json)",
+		Short: i18n.T("cmd.backup.short"),
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			entries, err := repo.List(cmd.Context(), model.Filter{})
@@ -48,11 +49,11 @@ func newBackupCmd(repo model.Repository) *cobra.Command {
 			if err := os.WriteFile(output, data, 0o644); err != nil {
 				return err
 			}
-			fmt.Fprintf(cmd.OutOrStdout(), "%d conquista(s) exportada(s) para %s\n", len(entries), output)
+			fmt.Fprintln(cmd.OutOrStdout(), i18n.N("msg.exported", len(entries), map[string]any{"Path": output}))
 			return nil
 		},
 	}
 
-	cmd.Flags().StringP("output", "o", "", "arquivo de destino (padrão: stdout)")
+	cmd.Flags().StringP("output", "o", "", i18n.T("flag.output"))
 	return cmd
 }

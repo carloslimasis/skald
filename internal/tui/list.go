@@ -1,13 +1,14 @@
 package tui
 
 import (
-	"fmt"
 	"regexp"
+	"strconv"
 	"strings"
 
 	"github.com/charmbracelet/bubbles/list"
 	"github.com/charmbracelet/lipgloss"
 
+	"github.com/carloslimasis/skald/internal/i18n"
 	"github.com/carloslimasis/skald/internal/model"
 	"github.com/carloslimasis/skald/internal/tui/styles"
 )
@@ -65,21 +66,21 @@ func newList(theme *styles.Theme) list.Model {
 	delegate.Styles = ds
 
 	l := list.New(nil, delegate, 0, 0)
-	l.Title = "Minhas conquistas"
+	l.Title = i18n.T("tui.list.title")
 	l.SetShowHelp(false) // app renders its own help bar
 	l.SetShowStatusBar(true)
 	l.SetFilteringEnabled(true)
-	l.SetStatusBarItemName("conquista", "conquistas")
+	l.SetStatusBarItemName(i18n.T("tui.list.itemSingular"), i18n.T("tui.list.itemPlural"))
 	l.SetShowPagination(true)
 	l.Styles.Title = theme.Header
 	l.Styles.StatusBar = theme.Faint
 	l.Styles.NoItems = theme.Faint.Padding(1, 2)
-	l.FilterInput.Prompt = "Filtrar: "
+	l.FilterInput.Prompt = i18n.T("tui.list.filterPrompt")
 	l.FilterInput.PromptStyle = theme.Key
 	l.FilterInput.Cursor.Style = theme.Accent
 
 	// Localize the built-in filter/help strings surfaced by bubbles.
-	l.FilterInput.Placeholder = "título, projeto ou tag"
+	l.FilterInput.Placeholder = i18n.T("tui.list.filterPlaceholder")
 	return l
 }
 
@@ -90,15 +91,16 @@ var filteredCountRe = regexp.MustCompile(`(\d+) filtered`)
 // grammatical pt-BR. bubbles v1 hardcodes these with no setter, so we patch the
 // already-rendered output.
 func localizeListView(s string) string {
-	s = strings.ReplaceAll(s, "Nothing matched", "Nada encontrado")
-	s = strings.ReplaceAll(s, "No conquistas.", "Nenhuma conquista encontrada.")
-	s = strings.ReplaceAll(s, "No conquistas", "Nenhuma conquista")
+	plural := i18n.T("tui.list.itemPlural")
+	s = strings.ReplaceAll(s, "Nothing matched", i18n.T("tui.bubbles.nothingMatched"))
+	s = strings.ReplaceAll(s, "No "+plural+".", i18n.T("tui.bubbles.noItems"))
+	s = strings.ReplaceAll(s, "No "+plural, strings.TrimSuffix(i18n.T("tui.bubbles.noItems"), "."))
 	s = filteredCountRe.ReplaceAllStringFunc(s, func(m string) string {
-		n := strings.TrimSuffix(m, " filtered")
-		if n == "1" {
-			return "1 oculta"
+		n, err := strconv.Atoi(strings.TrimSuffix(m, " filtered"))
+		if err != nil {
+			return m
 		}
-		return n + " ocultas"
+		return i18n.N("tui.bubbles.filtered", n)
 	})
 	return s
 }
@@ -123,8 +125,5 @@ func selectedEntry(l list.Model) (model.Entry, bool) {
 
 // listCountLabel is a small helper for the status line.
 func listCountLabel(n int) string {
-	if n == 1 {
-		return fmt.Sprintf("%d conquista", n)
-	}
-	return fmt.Sprintf("%d conquistas", n)
+	return i18n.N("tui.count", n)
 }

@@ -23,6 +23,7 @@ import (
 
 	"github.com/charmbracelet/glamour"
 
+	"github.com/carloslimasis/skald/internal/i18n"
 	"github.com/carloslimasis/skald/internal/model"
 )
 
@@ -66,13 +67,24 @@ type Options struct {
 	// TemplatePath optionally points at a user template file that overrides
 	// the embedded default. When empty, the embedded default is used.
 	TemplatePath string
+	// Printer localizes the document. A nil Printer uses the interface
+	// language, so an exported document can be written in a different
+	// language than the UI (skald export --lang).
+	Printer *i18n.Printer
+}
+
+// printer returns the Printer to render with, defaulting to the interface one.
+func (o Options) printer() *i18n.Printer {
+	if o.Printer != nil {
+		return o.Printer
+	}
+	return i18n.Default()
 }
 
 // DefaultOptions returns the baseline options: a sensible title, quarterly
 // grouping, and the embedded default template.
 func DefaultOptions() Options {
 	return Options{
-		Title:   "Documento de Conquistas",
 		GroupBy: GroupByQuarter,
 	}
 }
@@ -99,10 +111,10 @@ func Render(w io.Writer, entries []model.Entry, opts Options) error {
 		return fmt.Errorf("export: invalid group mode %q", opts.GroupBy)
 	}
 	if strings.TrimSpace(opts.Title) == "" {
-		opts.Title = DefaultOptions().Title
+		opts.Title = opts.printer().T("export.defaultTitle")
 	}
 
-	tmpl, err := loadTemplate(opts.TemplatePath)
+	tmpl, err := loadTemplate(opts.TemplatePath, opts.printer())
 	if err != nil {
 		return err
 	}
@@ -159,6 +171,7 @@ type categoryGroup struct {
 
 // buildDocument transforms and groups entries into the template's data model.
 func buildDocument(entries []model.Entry, opts Options) document {
+	p := opts.printer()
 	doc := document{
 		Title:       opts.Title,
 		GroupBy:     opts.GroupBy,
@@ -176,7 +189,7 @@ func buildDocument(entries []model.Entry, opts Options) document {
 	buckets := make(map[int]*bucket)
 	var order []int
 	for _, e := range entries {
-		key, label := periodKey(e.OccurredAt, opts.GroupBy)
+		key, label := periodKey(p, e.OccurredAt, opts.GroupBy)
 		b, ok := buckets[key]
 		if !ok {
 			b = &bucket{sortKey: key, label: label}
@@ -192,7 +205,7 @@ func buildDocument(entries []model.Entry, opts Options) document {
 	for _, key := range order {
 		b := buckets[key]
 		g := group{Label: b.label, Count: len(b.entries)}
-		g.Categories = groupByCategory(b.entries)
+		g.Categories = groupByCategory(p, b.entries)
 		doc.Groups = append(doc.Groups, g)
 	}
 	return doc
@@ -200,7 +213,7 @@ func buildDocument(entries []model.Entry, opts Options) document {
 
 // groupByCategory splits entries into per-category buckets following
 // model.AllCategories() order; within each, entries are sorted by date desc.
-func groupByCategory(entries []model.Entry) []categoryGroup {
+func groupByCategory(p *i18n.Printer, entries []model.Entry) []categoryGroup {
 	byCat := make(map[model.Category][]model.Entry)
 	for _, e := range entries {
 		byCat[e.Category] = append(byCat[e.Category], e)
@@ -217,7 +230,7 @@ func groupByCategory(entries []model.Entry) []categoryGroup {
 		sort.SliceStable(es, func(i, j int) bool {
 			return es[i].OccurredAt.After(es[j].OccurredAt)
 		})
-		out = append(out, categoryGroup{Category: c, Label: c.Label(), Entries: es})
+		out = append(out, categoryGroup{Category: c, Label: c.LabelWith(p), Entries: es})
 	}
 
 	for _, c := range model.AllCategories() {
@@ -240,18 +253,18 @@ func groupByCategory(entries []model.Entry) []categoryGroup {
 
 // periodKey returns a descending-sortable integer key and a human label for
 // the period that t falls into under mode.
-func periodKey(t time.Time, mode GroupMode) (int, string) {
+func periodKey(p *i18n.Printer, t time.Time, mode GroupMode) (int, string) {
 	y := t.Year()
 	switch mode {
 	case GroupByMonth:
-		return y*100 + int(t.Month()), monthLabel(t)
+		return y*100 + int(t.Month()), monthLabel(p, t)
 	case GroupByYear:
 		return y, yearLabel(t)
 	case GroupByNone:
 		return 0, ""
 	default: // GroupByQuarter
 		q := quarterOf(t)
-		return y*10 + q, quarterLabel(t)
+		return y*10 + q, quarterLabel(p, t)
 	}
 }
 
@@ -259,18 +272,12 @@ func quarterOf(t time.Time) int {
 	return (int(t.Month())-1)/3 + 1
 }
 
-// ptMonths holds pt-BR month names indexed 1..12.
-var ptMonths = [...]string{
-	"", "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
-	"Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro",
+func monthLabel(p *i18n.Printer, t time.Time) string {
+	return p.T("export.month", map[string]any{"Month": i18n.MonthNameLong(p, t.Month()), "Year": t.Year()})
 }
 
-func monthLabel(t time.Time) string {
-	return fmt.Sprintf("%s de %d", ptMonths[int(t.Month())], t.Year())
-}
-
-func quarterLabel(t time.Time) string {
-	return fmt.Sprintf("%dº Trimestre de %d", quarterOf(t), t.Year())
+func quarterLabel(p *i18n.Printer, t time.Time) string {
+	return p.T("export.quarter", map[string]any{"Quarter": quarterOf(t), "Year": t.Year()})
 }
 
 func yearLabel(t time.Time) string {
@@ -282,27 +289,40 @@ func formatDate(t time.Time) string {
 	return t.Format("2006-01-02")
 }
 
-// funcMap exposes helpers to templates.
-func funcMap() template.FuncMap {
+// funcMap exposes helpers to templates, bound to the document's language.
+func funcMap(p *i18n.Printer) template.FuncMap {
 	return template.FuncMap{
 		"formatDate":    formatDate,
-		"monthLabel":    monthLabel,
-		"quarterLabel":  quarterLabel,
+		"monthLabel":    func(t time.Time) string { return monthLabel(p, t) },
+		"quarterLabel":  func(t time.Time) string { return quarterLabel(p, t) },
 		"yearLabel":     yearLabel,
-		"categoryLabel": func(c model.Category) string { return c.Label() },
+		"categoryLabel": func(c model.Category) string { return c.LabelWith(p) },
 		"join":          strings.Join,
+		// t and n let templates — including user-supplied ones — reach the
+		// catalog for labels such as "Impact" or the footer.
+		"t": func(id string) string { return p.T(id) },
+		"n": func(id string, count int, path ...string) string {
+			data := map[string]any{}
+			if len(path) > 0 {
+				data["Path"] = path[0]
+			}
+			return p.N(id, count, data)
+		},
+		"footer": func(date string, count int) string {
+			return p.N("export.footer", count, map[string]any{"Date": date})
+		},
 	}
 }
 
 // loadTemplate returns the parsed template: the user's file at path, or the
 // embedded default when path is empty.
-func loadTemplate(path string) (*template.Template, error) {
+func loadTemplate(path string, p *i18n.Printer) (*template.Template, error) {
 	if strings.TrimSpace(path) != "" {
 		raw, err := os.ReadFile(path)
 		if err != nil {
 			return nil, fmt.Errorf("export: read template %q: %w", path, err)
 		}
-		tmpl, err := template.New("brag").Funcs(funcMap()).Parse(string(raw))
+		tmpl, err := template.New("brag").Funcs(funcMap(p)).Parse(string(raw))
 		if err != nil {
 			return nil, fmt.Errorf("export: parse template %q: %w", path, err)
 		}
@@ -313,7 +333,7 @@ func loadTemplate(path string) (*template.Template, error) {
 	if err != nil {
 		return nil, fmt.Errorf("export: read embedded template: %w", err)
 	}
-	tmpl, err := template.New("brag").Funcs(funcMap()).Parse(string(raw))
+	tmpl, err := template.New("brag").Funcs(funcMap(p)).Parse(string(raw))
 	if err != nil {
 		return nil, fmt.Errorf("export: parse embedded template: %w", err)
 	}

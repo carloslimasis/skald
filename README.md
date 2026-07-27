@@ -25,10 +25,6 @@ shipped, the impact it had, what you learned and how you collaborated. `skald`
 keeps all of it locally and turns it into well-formatted Markdown when
 performance review, portfolio or résumé season arrives.
 
-> **Heads-up:** skald's interface is in **Brazilian Portuguese** — commands,
-> help text and TUI labels. Command names and flags are English, and category
-> slugs accept both (`-c delivery` or `-c entrega`).
-
 ## Demo
 
 <p align="center">
@@ -49,6 +45,7 @@ performance review, portfolio or résumé season arrives.
 
 ## Features
 
+- 🌍 **Bilingual** (English and Brazilian Portuguese), picked up from your locale
 - 📝 **Full CRUD** over a rich entry model (category, tags, impact, links, project)
 - 🏷️ **User-managed categories** (`skald category`): create, rename and remove, each with its own aliases
 - 🖥️ **Elegant TUI** (charm/bubbletea) to browse, filter, sort and edit
@@ -119,6 +116,24 @@ skald import --file backup.json
 Data lives in `$XDG_DATA_HOME/skald/skald.db` (SQLite); custom export templates
 in `$XDG_CONFIG_HOME/skald/templates/`.
 
+### Language
+
+skald speaks **English** and **Brazilian Portuguese**. It follows your locale
+(`LANGUAGE`, `LC_ALL`, `LC_MESSAGES`, `LANG`) and falls back to English:
+
+```sh
+skald --lang pt-BR list          # override the interface language
+LANG=pt_BR.UTF-8 skald           # or let the environment decide
+
+# the exported document has its own language: read English,
+# hand your manager a document in Portuguese
+skald export --lang pt-BR -o brag.md
+```
+
+Category slugs accept either language (`-c delivery` or `-c entrega`), and the
+built-in category labels follow the interface language until you rename them —
+after that your wording is kept verbatim.
+
 ### Shell completion
 
 `skald` generates completion scripts for bash, zsh, fish and powershell — the
@@ -147,7 +162,7 @@ See [ROADMAP.md](./ROADMAP.md) for the architecture and the plan.
 
 Contributions are welcome! Start with [CONTRIBUTING.md](./CONTRIBUTING.md) — it
 covers the setup, the `make` targets, the project conventions (code in English,
-user-facing text in pt-BR) and what to run before opening a PR.
+user-facing text in the message catalog) and what to run before opening a PR.
 
 Taking part means following the [Code of Conduct](./CODE_OF_CONDUCT.md). For
 vulnerabilities, follow [SECURITY.md](./SECURITY.md) — never open a public issue.

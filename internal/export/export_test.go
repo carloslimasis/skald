@@ -8,6 +8,9 @@ import (
 	"testing"
 	"time"
 
+	"golang.org/x/text/language"
+
+	"github.com/carloslimasis/skald/internal/i18n"
 	"github.com/carloslimasis/skald/internal/model"
 )
 
@@ -124,10 +127,10 @@ func TestRenderMarkdownGolden(t *testing.T) {
 		name string
 		opts Options
 	}{
-		{"quarter", Options{Title: "Minhas Conquistas", GroupBy: GroupByQuarter}},
-		{"month", Options{Title: "Minhas Conquistas", GroupBy: GroupByMonth}},
-		{"year", Options{Title: "Minhas Conquistas", GroupBy: GroupByYear}},
-		{"none", Options{Title: "Minhas Conquistas", GroupBy: GroupByNone}},
+		{"quarter", Options{Title: "Minhas Conquistas", GroupBy: GroupByQuarter, Printer: ptPrinter()}},
+		{"month", Options{Title: "Minhas Conquistas", GroupBy: GroupByMonth, Printer: ptPrinter()}},
+		{"year", Options{Title: "Minhas Conquistas", GroupBy: GroupByYear, Printer: ptPrinter()}},
+		{"none", Options{Title: "Minhas Conquistas", GroupBy: GroupByNone, Printer: ptPrinter()}},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -147,7 +150,9 @@ func TestRenderMarkdownGolden(t *testing.T) {
 func TestRenderMarkdownEmpty(t *testing.T) {
 	var got string
 	withFixedClock(t, func() {
-		out, err := RenderMarkdown(nil, DefaultOptions())
+		opts := DefaultOptions()
+		opts.Printer = ptPrinter()
+		out, err := RenderMarkdown(nil, opts)
 		if err != nil {
 			t.Fatalf("RenderMarkdown: %v", err)
 		}
@@ -159,25 +164,64 @@ func TestRenderMarkdownEmpty(t *testing.T) {
 	}
 }
 
+// ptPrinter pins rendering to pt-BR so golden files stay stable regardless of
+// the environment's locale.
+func ptPrinter() *i18n.Printer { return i18n.New(language.BrazilianPortuguese) }
+
 func TestDefaultOptions(t *testing.T) {
 	opts := DefaultOptions()
 	if opts.GroupBy != GroupByQuarter {
 		t.Errorf("default GroupBy = %q, want %q", opts.GroupBy, GroupByQuarter)
 	}
-	if opts.Title == "" {
-		t.Error("default Title should be non-empty")
+	// The title is deliberately empty: RenderMarkdown fills it from the
+	// document's catalog, so --lang also translates the heading.
+	if opts.Title != "" {
+		t.Errorf("default Title should be empty, got %q", opts.Title)
+	}
+	if got := mustRender(t, nil, opts); !strings.Contains(got, "Achievements Document") {
+		t.Errorf("rendered default title missing, got:\n%s", got)
 	}
 }
 
 func TestRenderDefaultsGroupBy(t *testing.T) {
 	// An empty GroupBy should fall back to quarter and still render.
 	withFixedClock(t, func() {
-		out, err := RenderMarkdown(sampleEntries(), Options{Title: "X"})
+		out, err := RenderMarkdown(sampleEntries(), Options{Title: "X", Printer: ptPrinter()})
 		if err != nil {
 			t.Fatalf("RenderMarkdown: %v", err)
 		}
 		if !strings.Contains(out, "Trimestre") {
 			t.Errorf("expected quarterly grouping in output, got:\n%s", out)
+		}
+	})
+}
+
+// mustRender renders or fails the test.
+func mustRender(t *testing.T, entries []model.Entry, opts Options) string {
+	t.Helper()
+	out, err := RenderMarkdown(entries, opts)
+	if err != nil {
+		t.Fatalf("RenderMarkdown: %v", err)
+	}
+	return out
+}
+
+// TestRenderLanguage proves a document can be written in a language other than
+// the interface's: same entries, two languages, different headings.
+func TestRenderLanguage(t *testing.T) {
+	withFixedClock(t, func() {
+		en := mustRender(t, sampleEntries(), Options{GroupBy: GroupByQuarter, Printer: i18n.New(language.English)})
+		pt := mustRender(t, sampleEntries(), Options{GroupBy: GroupByQuarter, Printer: ptPrinter()})
+
+		for _, want := range []string{"Achievements Document", "Q2 2024", "Delivery & Projects", "**Impact:**"} {
+			if !strings.Contains(en, want) {
+				t.Errorf("English document missing %q:\n%s", want, en)
+			}
+		}
+		for _, want := range []string{"Documento de Conquistas", "2º Trimestre de 2024", "Entregas & Projetos", "**Impacto:**"} {
+			if !strings.Contains(pt, want) {
+				t.Errorf("pt-BR document missing %q:\n%s", want, pt)
+			}
 		}
 	})
 }
@@ -191,7 +235,7 @@ func TestRenderInvalidGroupBy(t *testing.T) {
 
 func TestRenderTitleFallback(t *testing.T) {
 	withFixedClock(t, func() {
-		out, err := RenderMarkdown(nil, Options{Title: "   ", GroupBy: GroupByNone})
+		out, err := RenderMarkdown(nil, Options{Title: "   ", GroupBy: GroupByNone, Printer: ptPrinter()})
 		if err != nil {
 			t.Fatalf("RenderMarkdown: %v", err)
 		}

@@ -1,23 +1,25 @@
 package cli
 
 import (
+	"errors"
 	"fmt"
 	"strconv"
 
 	"github.com/spf13/cobra"
 
+	"github.com/carloslimasis/skald/internal/i18n"
 	"github.com/carloslimasis/skald/internal/model"
 )
 
 func newEditCmd(repo model.Repository) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "edit <id>",
-		Short: "Edita uma conquista existente",
+		Short: i18n.T("cmd.edit.short"),
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			id, err := strconv.ParseInt(args[0], 10, 64)
 			if err != nil {
-				return fmt.Errorf("id inválido %q", args[0])
+				return errors.New(i18n.T("err.invalidID", map[string]any{"Value": strconv.Quote(args[0])}))
 			}
 
 			e, err := repo.Get(cmd.Context(), id)
@@ -74,7 +76,7 @@ func newEditCmd(repo model.Repository) *cobra.Command {
 				return err
 			}
 
-			fmt.Fprintf(cmd.OutOrStdout(), "Conquista #%d atualizada.\n", e.ID)
+			fmt.Fprintln(cmd.OutOrStdout(), i18n.T("msg.entryUpdated", map[string]any{"ID": e.ID, "Title": e.Title}))
 			return nil
 		},
 	}

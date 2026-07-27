@@ -13,6 +13,7 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/BurntSushi/toml"
 	goi18n "github.com/nicksnyder/go-i18n/v2/i18n"
@@ -191,4 +192,33 @@ func Names() []string {
 		out[i] = t.String()
 	}
 	return out
+}
+
+// MonthName returns the localized abbreviated month name (1 = January). The
+// catalog holds all twelve as one comma-separated message so translators edit
+// a single entry.
+func MonthName(p *Printer, m time.Month) string {
+	if p == nil {
+		p = Default()
+	}
+	parts := strings.Split(p.T("date.monthsShort"), ",")
+	i := int(m) - 1
+	if i < 0 || i >= len(parts) {
+		return m.String()
+	}
+	return strings.TrimSpace(parts[i])
+}
+
+// MonthNameLong returns the localized full month name (1 = January), for
+// prose-like contexts such as the exported document's period headings.
+func MonthNameLong(p *Printer, m time.Month) string {
+	if p == nil {
+		p = Default()
+	}
+	parts := strings.Split(p.T("date.monthsLong"), ",")
+	i := int(m) - 1
+	if i < 0 || i >= len(parts) {
+		return m.String()
+	}
+	return strings.TrimSpace(parts[i])
 }

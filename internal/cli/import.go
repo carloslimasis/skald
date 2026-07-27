@@ -7,24 +7,26 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strconv"
 	"strings"
 
 	"github.com/spf13/cobra"
 
+	"github.com/carloslimasis/skald/internal/i18n"
 	"github.com/carloslimasis/skald/internal/model"
 )
 
 func newImportCmd(repo model.Repository) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "import",
-		Short: "Importa conquistas de um arquivo JSON ou CSV (restaura backups)",
+		Short: i18n.T("cmd.import.short"),
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			file, _ := cmd.Flags().GetString("file")
 			format, _ := cmd.Flags().GetString("format")
 
 			if file == "" {
-				return fmt.Errorf("--file é obrigatório")
+				return errors.New(i18n.T("err.fileRequired"))
 			}
 
 			r, err := os.Open(file)
@@ -41,7 +43,7 @@ func newImportCmd(repo model.Repository) *cobra.Command {
 			case "csv":
 				raw, err = parseCSV(r)
 			default:
-				return fmt.Errorf("formato inválido %q: use json ou csv", format)
+				return errors.New(i18n.T("err.invalidFormat", map[string]any{"Value": strconv.Quote(format)}))
 			}
 			if err != nil {
 				return err
@@ -63,18 +65,18 @@ func newImportCmd(repo model.Repository) *cobra.Command {
 			}
 			if createdCats > 0 {
 				model.ReloadCategories()
-				fmt.Fprintf(cmd.OutOrStdout(), "%d categoria(s) restaurada(s).\n", createdCats)
+				fmt.Fprintln(cmd.OutOrStdout(), i18n.N("msg.categoriesRestored", createdCats))
 			}
 
 			imported := 0
 			for i, je := range raw {
 				e, err := je.toEntry()
 				if err != nil {
-					return fmt.Errorf("entrada %d: %w", i+1, err)
+					return fmt.Errorf("%s", i18n.T("err.entryIndex", map[string]any{"Index": i + 1, "Err": err}))
 				}
 				e.ID = 0 // let the store assign a fresh ID
 				if err := e.Validate(); err != nil {
-					return fmt.Errorf("entrada %d inválida: %w", i+1, err)
+					return fmt.Errorf("%s", i18n.T("err.entryInvalid", map[string]any{"Index": i + 1, "Err": err}))
 				}
 				if err := repo.Create(cmd.Context(), &e); err != nil {
 					return err
@@ -82,13 +84,13 @@ func newImportCmd(repo model.Repository) *cobra.Command {
 				imported++
 			}
 
-			fmt.Fprintf(cmd.OutOrStdout(), "%d conquista(s) importada(s).\n", imported)
+			fmt.Fprintln(cmd.OutOrStdout(), i18n.N("msg.imported", imported))
 			return nil
 		},
 	}
 
-	cmd.Flags().String("file", "", "arquivo de origem (obrigatório)")
-	cmd.Flags().String("format", "json", "formato do arquivo: json ou csv")
+	cmd.Flags().String("file", "", i18n.T("flag.file"))
+	cmd.Flags().String("format", "json", i18n.T("flag.format"))
 	return cmd
 }
 
@@ -170,7 +172,7 @@ func parseCSV(r io.Reader) ([]jsonEntry, error) {
 			for _, l := range splitList(links) {
 				lk, err := parseLink(l)
 				if err != nil {
-					return nil, fmt.Errorf("linha %d: %w", i+2, err)
+					return nil, fmt.Errorf("%s", i18n.T("err.lineIndex", map[string]any{"Line": i + 2, "Err": err}))
 				}
 				je.Links = append(je.Links, jsonLink{Label: lk.Label, URL: lk.URL})
 			}

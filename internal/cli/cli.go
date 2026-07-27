@@ -9,13 +9,16 @@ package cli
 
 import (
 	"context"
-	"fmt"
+	"errors"
+	"os"
+	"strconv"
 	"strings"
 	"time"
 
 	"github.com/charmbracelet/fang"
 	"github.com/spf13/cobra"
 
+	"github.com/carloslimasis/skald/internal/i18n"
 	"github.com/carloslimasis/skald/internal/model"
 )
 
@@ -28,8 +31,8 @@ const dateLayout = "2006-01-02"
 func NewRootCmd(repo model.Repository) *cobra.Command {
 	root := &cobra.Command{
 		Use:           "skald",
-		Short:         "skald — seu brag document na linha de comando",
-		Long:          "skald registra e organiza suas conquistas profissionais (brag document) direto do terminal.",
+		Short:         i18n.T("cmd.root.short"),
+		Long:          i18n.T("cmd.root.long"),
 		SilenceUsage:  true,
 		SilenceErrors: true,
 	}
@@ -55,7 +58,9 @@ func NewRootCmd(repo model.Repository) *cobra.Command {
 
 // Execute runs the root command through fang, applying its styling.
 func Execute(repo model.Repository) {
+	i18n.SetDefault(i18n.New(ResolveLanguage(os.Args)))
 	root := NewRootCmd(repo)
+	RegisterLangFlag(root)
 	WrapErrors(root)
 	Localize(root)
 	if err := fang.Execute(context.Background(), root); err != nil {
@@ -74,7 +79,7 @@ func parseDate(s string) (time.Time, error) {
 	if t, err := time.Parse(time.RFC3339, s); err == nil {
 		return t, nil
 	}
-	return time.Time{}, fmt.Errorf("data inválida %q: use o formato AAAA-MM-DD", s)
+	return time.Time{}, errors.New(i18n.T("err.invalidDate", map[string]any{"Value": strconv.Quote(s)}))
 }
 
 // parseLink parses a "Label=https://url" flag value into a model.Link. The
@@ -85,14 +90,14 @@ func parseLink(s string) (model.Link, error) {
 		// No label: treat the whole value as the URL.
 		url = strings.TrimSpace(s)
 		if url == "" {
-			return model.Link{}, fmt.Errorf("link vazio")
+			return model.Link{}, errors.New(i18n.T("err.emptyLink"))
 		}
 		return model.Link{URL: url}, nil
 	}
 	label = strings.TrimSpace(label)
 	url = strings.TrimSpace(url)
 	if url == "" {
-		return model.Link{}, fmt.Errorf("link %q sem URL: use \"Rótulo=https://url\"", s)
+		return model.Link{}, errors.New(i18n.T("err.invalidLink", map[string]any{"Value": strconv.Quote(s)}))
 	}
 	return model.Link{Label: label, URL: url}, nil
 }
@@ -129,12 +134,12 @@ func linksFromFlags(raw []string) ([]model.Link, error) {
 // registerEntryFlags registers the shared flag set used by add and edit.
 func registerEntryFlags(cmd *cobra.Command) {
 	f := cmd.Flags()
-	f.StringP("title", "t", "", "título da conquista (obrigatório)")
-	f.StringP("desc", "d", "", "descrição em Markdown")
-	f.String("date", "", "data no formato AAAA-MM-DD (padrão: hoje)")
-	f.StringP("category", "c", "", "categoria (slug ou alias — veja 'skald category list')")
-	f.String("impact", "", "resultado mensurável / impacto")
-	f.StringP("project", "p", "", "projeto associado")
-	f.StringArray("tag", nil, "tag (pode repetir)")
-	f.StringArray("link", nil, "link no formato \"Rótulo=https://url\" (pode repetir)")
+	f.StringP("title", "t", "", i18n.T("flag.title"))
+	f.StringP("desc", "d", "", i18n.T("flag.desc"))
+	f.String("date", "", i18n.T("flag.date"))
+	f.StringP("category", "c", "", i18n.T("flag.category"))
+	f.String("impact", "", i18n.T("flag.impact"))
+	f.StringP("project", "p", "", i18n.T("flag.project"))
+	f.StringArray("tag", nil, i18n.T("flag.tag"))
+	f.StringArray("link", nil, i18n.T("flag.link"))
 }

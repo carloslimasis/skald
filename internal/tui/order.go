@@ -6,6 +6,7 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 
+	"github.com/carloslimasis/skald/internal/i18n"
 	"github.com/carloslimasis/skald/internal/model"
 )
 
@@ -50,12 +51,12 @@ func lessTitle(a, b model.Entry) bool {
 func (a *App) sortLabel() string {
 	switch a.sortMode {
 	case sortDateAsc:
-		return "Data ↑"
+		return i18n.T("tui.sort.dateAsc")
 	case sortTitleAsc:
-		return "Título A–Z"
+		return i18n.T("tui.sort.titleAsc")
 	case sortTitleDesc:
-		return "Título Z–A"
+		return i18n.T("tui.sort.titleDesc")
 	default:
-		return "Data ↓"
+		return i18n.T("tui.sort.dateDesc")
 	}
 }

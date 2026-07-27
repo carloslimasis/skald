@@ -5,6 +5,7 @@ import (
 
 	"github.com/charmbracelet/bubbles/key"
 
+	"github.com/carloslimasis/skald/internal/i18n"
 	"github.com/carloslimasis/skald/internal/model"
 )
 
@@ -28,7 +29,7 @@ func categoryFilterBinding() key.Binding {
 	}
 	return key.NewBinding(
 		key.WithKeys(keys...),
-		key.WithHelp(help, "filtrar categoria"),
+		key.WithHelp(help, i18n.T("tui.help.filterCategory")),
 	)
 }
 
@@ -59,64 +60,64 @@ func defaultKeyMap() keyMap {
 	return keyMap{
 		Open: key.NewBinding(
 			key.WithKeys("enter"),
-			key.WithHelp("enter", "abrir"),
+			key.WithHelp("enter", i18n.T("tui.help.open")),
 		),
 		Add: key.NewBinding(
 			key.WithKeys("a"),
-			key.WithHelp("a", "adicionar"),
+			key.WithHelp("a", i18n.T("tui.help.add")),
 		),
 		Edit: key.NewBinding(
 			key.WithKeys("e"),
-			key.WithHelp("e", "editar"),
+			key.WithHelp("e", i18n.T("tui.help.edit")),
 		),
 		Delete: key.NewBinding(
 			key.WithKeys("d"),
-			key.WithHelp("d", "excluir"),
+			key.WithHelp("d", i18n.T("tui.help.delete")),
 		),
 		Dashboard: key.NewBinding(
 			key.WithKeys("s"),
-			key.WithHelp("s", "painel"),
+			key.WithHelp("s", i18n.T("tui.help.dashboard")),
 		),
 		Export: key.NewBinding(
 			key.WithKeys("x"),
-			key.WithHelp("x", "exportar"),
+			key.WithHelp("x", i18n.T("tui.help.export")),
 		),
 		FilterCat: categoryFilterBinding(),
 		FilterClear: key.NewBinding(
 			key.WithKeys("0"),
-			key.WithHelp("0", "limpar filtro"),
+			key.WithHelp("0", i18n.T("tui.help.clearFilter")),
 		),
 		Sort: key.NewBinding(
 			key.WithKeys("o"),
-			key.WithHelp("o", "ordenar"),
+			key.WithHelp("o", i18n.T("tui.help.sort")),
 		),
 		Save: key.NewBinding(
 			key.WithKeys("s"),
-			key.WithHelp("s", "salvar .md"),
+			key.WithHelp("s", i18n.T("tui.help.save")),
 		),
 		Back: key.NewBinding(
 			key.WithKeys("esc"),
-			key.WithHelp("esc", "voltar"),
+			key.WithHelp("esc", i18n.T("tui.help.back")),
 		),
 		Refresh: key.NewBinding(
 			key.WithKeys("r"),
-			key.WithHelp("r", "recarregar"),
+			key.WithHelp("r", i18n.T("tui.help.refresh")),
 		),
 		Help: key.NewBinding(
 			key.WithKeys("?"),
-			key.WithHelp("?", "ajuda"),
+			key.WithHelp("?", i18n.T("tui.help.help")),
 		),
 		Quit: key.NewBinding(
 			key.WithKeys("q", "ctrl+c"),
-			key.WithHelp("q", "sair"),
+			key.WithHelp("q", i18n.T("tui.help.quit")),
 		),
 		Confirm: key.NewBinding(
 			key.WithKeys("y", "enter"),
-			key.WithHelp("y", "confirmar"),
+			key.WithHelp("y", i18n.T("tui.help.confirm")),
 		),
 		Cancel: key.NewBinding(
 			key.WithKeys("n", "esc"),
-			key.WithHelp("n", "cancelar"),
+			key.WithHelp("n", i18n.T("tui.help.cancel")),
 		),
 	}
 }

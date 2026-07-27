@@ -10,11 +10,12 @@ import (
 	"github.com/charmbracelet/bubbles/viewport"
 	tea "github.com/charmbracelet/bubbletea"
 
+	"github.com/carloslimasis/skald/internal/i18n"
 	"github.com/carloslimasis/skald/internal/tui/styles"
 )
 
 // errExportUnavailable is surfaced when no exporter was injected.
-var errExportUnavailable = errors.New("exportador indisponível")
+var errExportUnavailable = errors.New("exporter unavailable")
 
 // exportModel previews the generated Markdown export inside a viewport,
 // rendered through glamour.
@@ -64,14 +65,11 @@ func (x exportModel) content() string {
 	t := x.theme
 	switch {
 	case errors.Is(x.err, errExportUnavailable):
-		return t.Faint.Render(
-			"Pré-visualização indisponível.\n\n" +
-				"Nenhum exportador foi conectado a esta sessão. " +
-				"A exportação em Markdown fica disponível quando o app é iniciado pela CLI.")
+		return t.Faint.Render(i18n.T("tui.export.unavailable") + "\n\n" + i18n.T("tui.export.unavailableHint"))
 	case x.err != nil:
-		return t.StatusErr.Render("Falha ao gerar exportação: ") + t.Value.Render(x.err.Error())
+		return t.StatusErr.Render(i18n.T("tui.export.failed")) + t.Value.Render(x.err.Error())
 	case x.markdown == "":
-		return t.Faint.Render("Gerando pré-visualização…")
+		return t.Faint.Render(i18n.T("tui.export.generating"))
 	default:
 		return renderMarkdown(x.markdown, x.width)
 	}
@@ -106,14 +104,14 @@ func exportSavePath(now time.Time) string {
 // outcome on the status line.
 func (a *App) saveExport() tea.Cmd {
 	if a.export.err != nil || a.export.markdown == "" {
-		return flashStatus("Nada para salvar ainda.", true)
+		return flashStatus(i18n.T("tui.export.nothingToSave"), true)
 	}
 	md := a.export.markdown
 	return func() tea.Msg {
 		path := exportSavePath(time.Now())
 		if err := os.WriteFile(path, []byte(md), 0o644); err != nil {
-			return statusMsg{text: "Falha ao salvar: " + err.Error(), isErr: true}
+			return statusMsg{text: i18n.T("tui.export.saveFailed") + err.Error(), isErr: true}
 		}
-		return statusMsg{text: "Exportado para " + path, isErr: false}
+		return statusMsg{text: i18n.T("tui.export.saved", map[string]any{"Path": path}), isErr: false}
 	}
 }

@@ -29,11 +29,12 @@ func TestCategoriesSeeded(t *testing.T) {
 	if len(cats) != 4 {
 		t.Fatalf("want 4 seeded categories, got %d", len(cats))
 	}
-	if cats[0].Slug != model.CategoryDelivery || cats[0].Label != "Entregas & Projetos" {
+	if cats[0].Slug != model.CategoryDelivery || cats[0].Label == "" {
 		t.Fatalf("unexpected first category: %+v", cats[0])
 	}
-	if len(cats[3].Aliases) != 2 {
-		t.Fatalf("collaboration should keep 2 aliases, got %v", cats[3].Aliases)
+	// pt-BR spellings plus the English one (migration 0003).
+	if len(cats[3].Aliases) != 3 {
+		t.Fatalf("collaboration should carry 3 aliases, got %v", cats[3].Aliases)
 	}
 }
 

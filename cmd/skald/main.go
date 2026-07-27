@@ -18,6 +18,7 @@ import (
 	"github.com/carloslimasis/skald/internal/cli"
 	"github.com/carloslimasis/skald/internal/config"
 	"github.com/carloslimasis/skald/internal/export"
+	"github.com/carloslimasis/skald/internal/i18n"
 	"github.com/carloslimasis/skald/internal/model"
 	"github.com/carloslimasis/skald/internal/store"
 	"github.com/carloslimasis/skald/internal/tui"
@@ -33,9 +34,13 @@ func main() {
 }
 
 func run() error {
+	// Resolve the language before anything builds user-facing strings: command
+	// help and flag usage are localized at construction time.
+	i18n.SetDefault(i18n.New(cli.ResolveLanguage(os.Args)))
+
 	cfg, err := config.Load()
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "skald: falha ao resolver os caminhos de dados:", err)
+		fmt.Fprintln(os.Stderr, i18n.T("err.pathResolve"), err)
 		return err
 	}
 
@@ -44,7 +49,7 @@ func run() error {
 	repo := newLazyRepo(func() (model.Repository, error) {
 		r, err := store.Open(cfg.DatabasePath)
 		if err != nil {
-			return nil, fmt.Errorf("abrindo o banco de dados: %w", err)
+			return nil, fmt.Errorf("%s: %w", i18n.T("err.dbOpen"), err)
 		}
 		return r, nil
 	})
@@ -63,6 +68,7 @@ func run() error {
 	}
 
 	root := cli.NewRootCmd(repo)
+	cli.RegisterLangFlag(root)
 	root.Version = version.Version
 	root.AddCommand(
 		newTUICmd(repo, exporter),

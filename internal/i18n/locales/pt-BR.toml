@@ -152,6 +152,12 @@ em uso exige --reassign para indicar quem absorve as conquistas."""
 "form.tagsDesc" = "Separadas por vírgula (opcional)"
 "form.links" = "Links"
 "form.linksDesc" = "Um por linha, no formato \"Rótulo=https://url\" (opcional)"
+"form.titlePlaceholder" = "Liderei a migração para o novo pipeline"
+"form.descriptionPlaceholder" = "O que foi feito, contexto e resultado…"
+"form.impactPlaceholder" = "Reduziu o tempo de build em 40%"
+"form.tagsPlaceholder" = "go, infra, mentoria"
+"form.linksPlaceholder" = "PR #1234 | https://github.com/org/repo/pull/1234"
+"form.dateInvalid" = "use o formato AAAA-MM-DD"
 "form.dateField" = "Data (AAAA-MM-DD)"
 "form.descriptionField" = "Descrição (Markdown)"
 "form.tagsField" = "Tags (separadas por vírgula)"
@@ -241,7 +247,7 @@ em uso exige --reassign para indicar quem absorve as conquistas."""
 
 "tui.count" = { one = "{{.Count}} conquista", other = "{{.Count}} conquistas" }
 
-"tui.countFiltered" = { one = "{{.Count}} de {{.Total}} conquista", other = "{{.Count}} de {{.Total}} conquistas" }
+"tui.countFiltered" = { one = "{{.Count}} de {{.Total}} conquistas", other = "{{.Count}} de {{.Total}} conquistas" }
 
 "tui.bubbles.filtered" = { one = "{{.Count}} oculta", other = "{{.Count}} ocultas" }
 
@@ -252,6 +258,7 @@ em uso exige --reassign para indicar quem absorve as conquistas."""
 "export.project" = "Projeto"
 "export.tags" = "Tags"
 "export.links" = "Links"
+"export.month" = "{{.Month}} de {{.Year}}"
 "export.quarter" = "{{.Quarter}}º Trimestre de {{.Year}}"
 
 "export.footer" = { one = "_Gerado por skald em {{.Date}} · {{.Count}} conquista registrada._", other = "_Gerado por skald em {{.Date}} · {{.Count}} conquistas registradas._" }
@@ -264,4 +271,5 @@ em uso exige --reassign para indicar quem absorve as conquistas."""
 
 # --- datas ------------------------------------------------------------------
 # Doze abreviações de mês separadas por vírgula, começando em janeiro.
+"date.monthsLong" = "Janeiro,Fevereiro,Março,Abril,Maio,Junho,Julho,Agosto,Setembro,Outubro,Novembro,Dezembro"
 "date.monthsShort" = "jan,fev,mar,abr,mai,jun,jul,ago,set,out,nov,dez"

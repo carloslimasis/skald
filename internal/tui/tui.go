@@ -14,6 +14,7 @@ import (
 	"github.com/charmbracelet/huh"
 	"github.com/charmbracelet/lipgloss"
 
+	"github.com/carloslimasis/skald/internal/i18n"
 	"github.com/carloslimasis/skald/internal/model"
 	"github.com/carloslimasis/skald/internal/tui/styles"
 )
@@ -161,7 +162,7 @@ func (a *App) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 	case statsLoadedMsg:
 		if msg.err != nil {
-			return a, flashStatus("Falha ao carregar estatísticas: "+msg.err.Error(), true)
+			return a, flashStatus(i18n.T("tui.status.statsFailed")+msg.err.Error(), true)
 		}
 		a.dashboard.setStats(msg.stats)
 		return a, nil
@@ -171,10 +172,10 @@ func (a *App) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 	case entryDeletedMsg:
 		if msg.err != nil {
-			return a, flashStatus("Falha ao excluir: "+msg.err.Error(), true)
+			return a, flashStatus(i18n.T("tui.status.deleteFailed")+msg.err.Error(), true)
 		}
 		a.loading = true
-		return a, tea.Batch(a.spinner.Tick, a.loadEntries(), flashStatus("Conquista excluída.", false))
+		return a, tea.Batch(a.spinner.Tick, a.loadEntries(), flashStatus(i18n.T("tui.status.deleted"), false))
 
 	case exportReadyMsg:
 		a.export.setResult(msg.markdown, msg.err)
@@ -220,7 +221,7 @@ func (a *App) applySizes() {
 func (a *App) onEntriesLoaded(msg entriesLoadedMsg) (tea.Model, tea.Cmd) {
 	a.loading = false
 	if msg.err != nil {
-		return a, flashStatus("Falha ao carregar conquistas: "+msg.err.Error(), true)
+		return a, flashStatus(i18n.T("tui.status.loadFailed")+msg.err.Error(), true)
 	}
 	a.entries = msg.entries
 	return a, a.refreshList()
@@ -229,16 +230,16 @@ func (a *App) onEntriesLoaded(msg entriesLoadedMsg) (tea.Model, tea.Cmd) {
 func (a *App) onEntrySaved(msg entrySavedMsg) (tea.Model, tea.Cmd) {
 	if msg.err != nil {
 		// Stay on the form so the user can correct and retry.
-		return a, flashStatus("Falha ao salvar: "+msg.err.Error(), true)
+		return a, flashStatus(i18n.T("tui.status.saveFailed")+msg.err.Error(), true)
 	}
 	a.form = nil
 	a.view = viewList
 	a.loading = true
-	word := "atualizada"
+	status := i18n.T("tui.status.updated")
 	if msg.created {
-		word = "criada"
+		status = i18n.T("tui.status.created")
 	}
-	return a, tea.Batch(a.spinner.Tick, a.loadEntries(), flashStatus("Conquista "+word+".", false))
+	return a, tea.Batch(a.spinner.Tick, a.loadEntries(), flashStatus(status, false))
 }
 
 // handleKey routes key presses based on the active view and modal state.

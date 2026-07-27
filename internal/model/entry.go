@@ -42,7 +42,7 @@ func (c Category) Valid() bool {
 // raw slug for categories no longer in the active set.
 func (c Category) Label() string {
 	if ci, ok := lookup(c); ok {
-		return ci.Label
+		return ci.DisplayLabel()
 	}
 	return string(c)
 }

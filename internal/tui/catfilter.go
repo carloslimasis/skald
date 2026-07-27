@@ -7,6 +7,7 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
+	"github.com/carloslimasis/skald/internal/i18n"
 	"github.com/carloslimasis/skald/internal/model"
 )
 
@@ -94,7 +95,7 @@ func (a *App) filterBar() string {
 
 	// Compact fallback for narrow terminals: number + on/off dot only.
 	var b strings.Builder
-	b.WriteString(t.Faint.Render("Cat "))
+	b.WriteString(t.Faint.Render(i18n.T("tui.categoriesShort") + " "))
 	for i, c := range cats {
 		b.WriteString(t.Key.Render(fmt.Sprintf("%d", i+1)))
 		if a.catFilter[c] {
@@ -122,9 +123,9 @@ func (a *App) noMatchState(w, h int) string {
 	t := a.theme
 	block := lipgloss.JoinVertical(
 		lipgloss.Center,
-		t.Faint.Render("Nenhuma conquista nas categorias selecionadas."),
+		t.Faint.Render(i18n.T("tui.noMatch")),
 		"",
-		t.Key.Render("0")+t.Faint.Render(" limpar filtro"),
+		t.Key.Render("0")+t.Faint.Render(i18n.T("tui.noMatch.clear")),
 	)
 	return lipgloss.Place(w, h, lipgloss.Center, lipgloss.Center, block)
 }
@@ -132,7 +133,7 @@ func (a *App) noMatchState(w, h int) string {
 // countLabel renders the top-bar count, reflecting the active category filter.
 func (a *App) countLabel() string {
 	if a.categoryFiltered() {
-		return fmt.Sprintf("%d de %d conquistas", len(a.visibleEntries()), len(a.entries))
+		return i18n.N("tui.countFiltered", len(a.visibleEntries()), map[string]any{"Total": len(a.entries)})
 	}
 	return listCountLabel(len(a.entries))
 }

@@ -4,4 +4,4 @@ _Nenhuma conquista registrada ainda._
 
 ---
 
-_Gerado por skald em 2024-12-31 · 0 conquistas registradas._
+_Gerado por skald em 2024-12-31 · 0 conquista registrada._
