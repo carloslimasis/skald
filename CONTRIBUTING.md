@@ -146,3 +146,19 @@ como `completion` e `version` não abram o banco.
 - Se mudar algo visual da TUI, inclua uma captura ou GIF.
 - Se mudar o comportamento da CLI, atualize os **dois** READMEs
   (`README.md` em inglês e `README.pt-BR.md` em português).
+
+## Release
+
+O corpo da release é montado pelo goreleaser: os destaques escritos à mão vêm
+de [`.github/release-notes.md`](./.github/release-notes.md) e o changelog
+gerado a partir dos commits entra logo abaixo. O fluxo é:
+
+1. Reescreva `.github/release-notes.md` para a versão que vai sair (o arquivo
+   sempre descreve a **próxima** release, em inglês).
+2. Faça o merge dessa mudança na `main`.
+3. Crie e empurre a tag: `git tag v0.3.0 && git push origin v0.3.0`.
+
+O workflow de release carrega o arquivo na variável `RELEASE_HEADER`, que o
+`release.header` do `.goreleaser.yaml` interpola. Nada precisa ser colado na
+interface do GitHub. Como o changelog filtra `docs:`, `test:` e `chore:`, é nas
+notas escritas à mão que essas mudanças aparecem, se merecerem menção.

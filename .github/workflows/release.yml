@@ -41,6 +41,18 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # The hand-written highlights become the top of the release body; goreleaser
+      # appends its generated changelog underneath. Missing file => empty header.
+      - name: Load release notes
+        run: |
+          notes=.github/release-notes.md
+          delim="RELEASE_HEADER_$(openssl rand -hex 12)"
+          {
+            echo "RELEASE_HEADER<<${delim}"
+            [ -f "$notes" ] && cat "$notes"
+            echo "${delim}"
+          } >> "$GITHUB_ENV"
+
       - name: Run goreleaser
         uses: goreleaser/goreleaser-action@v6
         with:

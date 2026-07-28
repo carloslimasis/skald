@@ -154,3 +154,10 @@ brews:
 
 release:
   prerelease: auto
+  # Human-written highlights for this release, taken from .github/release-notes.md
+  # and injected by the workflow (the file cannot be referenced directly — the
+  # header only accepts a template string). GoReleaser appends its generated
+  # changelog underneath. Empty when the variable is unset, so local snapshots
+  # still work.
+  header: |
+    {{ envOrDefault "RELEASE_HEADER" "" }}
