@@ -28,20 +28,21 @@ desempenho, atualização de portfólio ou de currículo.
 ## Demonstração
 
 <p align="center">
-  <img src="docs/vhs/demo-tui.gif" alt="TUI do skald: lista, detalhe, filtro por categoria, ordenação, painel e export" width="800"><br>
+  <img src="docs/vhs/demo-tui.pt-BR.gif" alt="TUI do skald: lista, detalhe, filtro por categoria, ordenação, painel e export" width="800"><br>
   <sub>TUI — lista, detalhe (glamour), filtro por categoria, ordenação, painel e preview do export</sub>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/detail.svg" alt="Detalhe de uma conquista renderizado com glamour" width="380">
-  <img src="docs/screenshots/dashboard.svg" alt="Painel de estatísticas" width="380">
+  <img src="docs/screenshots/detail.pt-BR.svg" alt="Detalhe de uma conquista renderizado com glamour" width="380">
+  <img src="docs/screenshots/dashboard.pt-BR.svg" alt="Painel de estatísticas" width="380">
 </p>
 <p align="center">
   <sub>Detalhe (Markdown via glamour) · Painel de estatísticas com sequências e barras por categoria</sub>
 </p>
 
 > Os GIFs são gerados com [VHS](https://github.com/charmbracelet/vhs) a partir
-> dos tapes em [`docs/vhs/`](./docs/vhs) — regenere com `make demos`.
+> dos tapes em [`docs/vhs/`](./docs/vhs) — há um par por idioma, regenerados
+> com `make demos`.
 
 ## Funcionalidades
 
@@ -89,7 +90,7 @@ lista. Na pré-visualização do export, `s` salva o arquivo em
 ### CLI
 
 <p align="center">
-  <img src="docs/vhs/demo-cli.gif" alt="CLI do skald: add, category add, list, search e export" width="800">
+  <img src="docs/vhs/demo-cli.pt-BR.gif" alt="CLI do skald: add, category add, list, stats e export com --lang" width="800">
 </p>
 
 ```sh

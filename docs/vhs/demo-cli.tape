@@ -1,9 +1,10 @@
-# Demo da CLI do skald — regenerar com: make demos (requer vhs, ttyd, ffmpeg)
-# O binário `skald` precisa estar no PATH e SKALD_DEMO_HOME apontar para um
-# diretório descartável (o Makefile cuida disso).
+# skald CLI demo (English) — regenerate with: make demos
+# Requires vhs, ttyd and ffmpeg. `skald` must be on PATH and SKALD_DEMO_HOME
+# must point at a throwaway directory (the Makefile handles both).
 #
-# IMPORTANTE: o VHS não digita caracteres acentuados via ttyd — todo texto em
-# `Type` deve ser ASCII. Conteúdo acentuado entra pelo docs/vhs/seed.sh.
+# NOTE: VHS cannot type non-ASCII characters through ttyd, so everything in a
+# `Type` must stay ASCII. Accented content is seeded via docs/vhs/seed.sh.
+# LANG is pinned so the recording never depends on the host's locale.
 
 Output docs/vhs/demo-cli.gif
 
@@ -15,11 +16,11 @@ Set Theme "Catppuccin Mocha"
 Set TypingSpeed 35ms
 
 Hide
-Type `export XDG_DATA_HOME="$SKALD_DEMO_HOME/data" XDG_CONFIG_HOME="$SKALD_DEMO_HOME/cfg" && sh docs/vhs/seed.sh >/dev/null && clear`
+Type `export LANG=en_US.UTF-8 XDG_DATA_HOME="$SKALD_DEMO_HOME/data" XDG_CONFIG_HOME="$SKALD_DEMO_HOME/cfg" && sh docs/vhs/seed.sh en >/dev/null && clear`
 Enter
 Show
 
-Type "skald add -t 'Escrevi a proposta do novo design system' -c colaboracao --tag design"
+Type "skald add -t 'Wrote the design system proposal' -c collaboration --tag design"
 Sleep 500ms
 Enter
 Sleep 1.5s
@@ -29,22 +30,18 @@ Sleep 500ms
 Enter
 Sleep 1.2s
 
-Type "skald add -t 'Colaborei com o bubbletea' -c oss --date 2026-06-20"
-Sleep 500ms
-Enter
-Sleep 1.5s
-
 Type "skald list"
 Sleep 500ms
 Enter
 Sleep 3s
 
-Type "skald search pipeline"
+Type "skald stats"
 Sleep 500ms
 Enter
 Sleep 2.5s
 
-Type "skald export --group quarter"
+# skald speaks two languages: the document can differ from the interface
+Type "skald export --lang pt-BR | head -12"
 Sleep 500ms
 Enter
 Sleep 4.5s

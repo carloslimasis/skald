@@ -1,9 +1,10 @@
-# Demo da TUI do skald — regenerar com: make demos (requer vhs, ttyd, ffmpeg)
-# O binário `skald` precisa estar no PATH e SKALD_DEMO_HOME apontar para um
-# diretório descartável (o Makefile cuida disso).
+# skald TUI demo (English) — regenerate with: make demos
+# Requires vhs, ttyd and ffmpeg. `skald` must be on PATH and SKALD_DEMO_HOME
+# must point at a throwaway directory (the Makefile handles both).
 #
-# IMPORTANTE: o VHS não digita caracteres acentuados via ttyd — todo texto em
-# `Type` deve ser ASCII. Conteúdo acentuado entra pelo docs/vhs/seed.sh.
+# NOTE: VHS cannot type non-ASCII characters through ttyd, so everything in a
+# `Type` must stay ASCII. Accented content is seeded via docs/vhs/seed.sh.
+# LANG is pinned so the recording never depends on the host's locale.
 
 Output docs/vhs/demo-tui.gif
 
@@ -15,7 +16,7 @@ Set Theme "Catppuccin Mocha"
 Set TypingSpeed 35ms
 
 Hide
-Type `export XDG_DATA_HOME="$SKALD_DEMO_HOME/data" XDG_CONFIG_HOME="$SKALD_DEMO_HOME/cfg" && sh docs/vhs/seed.sh >/dev/null && clear`
+Type `export LANG=en_US.UTF-8 XDG_DATA_HOME="$SKALD_DEMO_HOME/data" XDG_CONFIG_HOME="$SKALD_DEMO_HOME/cfg" && sh docs/vhs/seed.sh en >/dev/null && clear`
 Enter
 Show
 
@@ -24,7 +25,7 @@ Sleep 500ms
 Enter
 Sleep 2.5s
 
-# navega e abre o detalhe (glamour)
+# browse and open the detail view (glamour)
 Down
 Sleep 600ms
 Down
@@ -36,25 +37,25 @@ Sleep 3s
 Escape
 Sleep 1s
 
-# filtro por categoria
+# filter by category
 Type "1"
 Sleep 2s
 Type "0"
 Sleep 1s
 
-# ordenação
+# sorting
 Type "o"
 Sleep 1.5s
 Type "o"
 Sleep 1.5s
 
-# painel de estatísticas
+# statistics dashboard
 Type "s"
 Sleep 3s
 Escape
 Sleep 800ms
 
-# preview do export
+# export preview
 Type "x"
 Sleep 3.5s
 Escape

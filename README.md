@@ -41,7 +41,8 @@ performance review, portfolio or résumé season arrives.
 </p>
 
 > The GIFs are generated with [VHS](https://github.com/charmbracelet/vhs) from
-> the tapes in [`docs/vhs/`](./docs/vhs) — regenerate them with `make demos`.
+> the tapes in [`docs/vhs/`](./docs/vhs) — one pair per language, regenerated
+> with `make demos`.
 
 ## Features
 
@@ -88,7 +89,7 @@ the export preview, `s` writes the file to `~/skald-export-<date>.md`.
 ### CLI
 
 <p align="center">
-  <img src="docs/vhs/demo-cli.gif" alt="skald CLI: add, category add, list, search and export" width="800">
+  <img src="docs/vhs/demo-cli.gif" alt="skald CLI: add, category add, list, stats, and an export in another language" width="800">
 </p>
 
 ```sh

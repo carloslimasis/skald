@@ -27,11 +27,11 @@
         .fc4 { fill: #a78bfa; }
         .fc5 { fill: #c3b5fd; }
         .fc6 { fill: #8e79e8; }
-        .fc7 { fill: #d3c3fc; }
+        .fc7 { fill: #e3dbfe; }
         .fc8 { fill: #e7e3f3; }
-        .fc9 { fill: #b69bf6; }
+        .fc9 { fill: #c3aef9; }
         .fc10 { fill: #9a78f0; }
-        .fc11 { fill: #7e56e8; }
+        .fc11 { fill: #6d46d6; }
         .fc12 { fill: #3c3c3c; }
     </style>
     <rect width="100%" height="100%" x="0" y="0" style="fill: #000000"/>
@@ -39,19 +39,19 @@
 <rect x="12px" y="12px" width="72px" height="18px" class="bc0"/>
 <rect x="84px" y="12px" width="664px" height="18px" class="bc1"/>
 </g>
-<text x="12px" y="21px"><tspan> </tspan><tspan class="bold fc0">✦ skald   </tspan><tspan class="fc1">›  </tspan><tspan class="bold fc2">Painel                                                            </tspan><tspan class="fc3">4 conquistas</tspan></text>
-<text x="12px" y="57px"><tspan class="bold fc4">Painel                                                                                      </tspan></text>
-<text x="12px" y="93px"><tspan class="fc4">╭──────────────╮  </tspan><tspan class="fc5">╭──────────────────────────╮  </tspan><tspan class="fc6">╭───────────────────╮  </tspan><tspan class="fc2">╭───────────╮        </tspan></text>
-<text x="12px" y="111px"><tspan class="fc4">│  </tspan><tspan class="bold fc4">4           </tspan><tspan class="fc4">│  </tspan><tspan class="fc5">│  </tspan><tspan class="bold fc5">0                       </tspan><tspan class="fc5">│  </tspan><tspan class="fc6">│  </tspan><tspan class="bold fc6">0                </tspan><tspan class="fc6">│  </tspan><tspan class="fc2">│  </tspan><tspan class="bold fc2">—        </tspan><tspan class="fc2">│        </tspan></text>
-<text x="12px" y="129px"><tspan class="fc4">│  </tspan><tspan class="fc1">conquistas  </tspan><tspan class="fc4">│  </tspan><tspan class="fc5">│  </tspan><tspan class="fc1">sequência atual (sem.)  </tspan><tspan class="fc5">│  </tspan><tspan class="fc6">│  </tspan><tspan class="fc1">maior sequência  </tspan><tspan class="fc6">│  </tspan><tspan class="fc2">│  </tspan><tspan class="fc1">período  </tspan><tspan class="fc2">│        </tspan></text>
-<text x="12px" y="147px"><tspan class="fc4">╰──────────────╯  </tspan><tspan class="fc5">╰──────────────────────────╯  </tspan><tspan class="fc6">╰───────────────────╯  </tspan><tspan class="fc2">╰───────────╯        </tspan></text>
-<text x="12px" y="183px"><tspan class="bold fc2">Por categoria                                                                               </tspan></text>
-<text x="12px" y="201px"><tspan class="fc7">Entregas &amp; Projetos      ████████████████████████████████████████  </tspan><tspan class="fc8">1                        </tspan></text>
-<text x="12px" y="219px"><tspan class="fc9">Impacto &amp; Métricas       ████████████████████████████████████████  </tspan><tspan class="fc8">1                        </tspan></text>
-<text x="12px" y="237px"><tspan class="fc10">Aprendizado &amp; Skills     ████████████████████████████████████████  </tspan><tspan class="fc8">1                        </tspan></text>
-<text x="12px" y="255px"><tspan class="fc11">Colaboração &amp; Liderança  ████████████████████████████████████████  </tspan><tspan class="fc8">1                        </tspan></text>
-<text x="12px" y="291px"><tspan class="bold fc2">Principais projetos                                                                         </tspan></text>
-<text x="12px" y="309px"><tspan>  </tspan><tspan class="bold fc4">• </tspan><tspan class="fc8">(sem projeto)  </tspan><tspan class="fc1">(2)                                                                      </tspan></text>
-<text x="12px" y="327px"><tspan>  </tspan><tspan class="bold fc4">• </tspan><tspan class="fc8">Plataforma  </tspan><tspan class="fc1">(2)                                                                         </tspan></text>
-<text x="12px" y="399px"><tspan class="bold fc2">esc </tspan><tspan class="fc1">voltar </tspan><tspan class="fc12">• </tspan><tspan class="bold fc2">q </tspan><tspan class="fc1">sair                                                                         </tspan></text>
+<text x="12px" y="21px"><tspan> </tspan><tspan class="bold fc0">✦ skald   </tspan><tspan class="fc1">›  </tspan><tspan class="bold fc2">Dashboard                                                            </tspan><tspan class="fc3">4 entries</tspan></text>
+<text x="12px" y="57px"><tspan class="bold fc4">Dashboard                                                                                   </tspan></text>
+<text x="12px" y="93px"><tspan class="fc4">╭───────────╮  </tspan><tspan class="fc5">╭────────────────────────╮  </tspan><tspan class="fc6">╭──────────────────╮  </tspan><tspan class="fc2">╭──────────╮               </tspan></text>
+<text x="12px" y="111px"><tspan class="fc4">│  </tspan><tspan class="bold fc4">4        </tspan><tspan class="fc4">│  </tspan><tspan class="fc5">│  </tspan><tspan class="bold fc5">0                     </tspan><tspan class="fc5">│  </tspan><tspan class="fc6">│  </tspan><tspan class="bold fc6">0               </tspan><tspan class="fc6">│  </tspan><tspan class="fc2">│  </tspan><tspan class="bold fc2">—       </tspan><tspan class="fc2">│               </tspan></text>
+<text x="12px" y="129px"><tspan class="fc4">│  </tspan><tspan class="fc1">entries  </tspan><tspan class="fc4">│  </tspan><tspan class="fc5">│  </tspan><tspan class="fc1">current streak (wks)  </tspan><tspan class="fc5">│  </tspan><tspan class="fc6">│  </tspan><tspan class="fc1">longest streak  </tspan><tspan class="fc6">│  </tspan><tspan class="fc2">│  </tspan><tspan class="fc1">period  </tspan><tspan class="fc2">│               </tspan></text>
+<text x="12px" y="147px"><tspan class="fc4">╰───────────╯  </tspan><tspan class="fc5">╰────────────────────────╯  </tspan><tspan class="fc6">╰──────────────────╯  </tspan><tspan class="fc2">╰──────────╯               </tspan></text>
+<text x="12px" y="183px"><tspan class="bold fc2">By category                                                                                 </tspan></text>
+<text x="12px" y="201px"><tspan class="fc7">Delivery &amp; Projects         ████████████████████████████████████████  </tspan><tspan class="fc8">1                     </tspan></text>
+<text x="12px" y="219px"><tspan class="fc9">Impact &amp; Metrics            ████████████████████████████████████████  </tspan><tspan class="fc8">1                     </tspan></text>
+<text x="12px" y="237px"><tspan class="fc10">Learning &amp; Skills           ████████████████████████████████████████  </tspan><tspan class="fc8">1                     </tspan></text>
+<text x="12px" y="255px"><tspan class="fc11">Collaboration &amp; Leadership  ████████████████████████████████████████  </tspan><tspan class="fc8">1                     </tspan></text>
+<text x="12px" y="291px"><tspan class="bold fc2">Top projects                                                                                </tspan></text>
+<text x="12px" y="309px"><tspan>  </tspan><tspan class="bold fc4">• </tspan><tspan class="fc8">(no project)  </tspan><tspan class="fc1">(2)                                                                       </tspan></text>
+<text x="12px" y="327px"><tspan>  </tspan><tspan class="bold fc4">• </tspan><tspan class="fc8">Platform  </tspan><tspan class="fc1">(2)                                                                           </tspan></text>
+<text x="12px" y="399px"><tspan class="bold fc2">esc </tspan><tspan class="fc1">back </tspan><tspan class="fc12">• </tspan><tspan class="bold fc2">q </tspan><tspan class="fc1">quit                                                                           </tspan></text>
 </svg>

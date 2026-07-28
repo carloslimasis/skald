@@ -83,8 +83,10 @@ install:
 .PHONY: demos
 demos: build
 	@demo_home=$$(mktemp -d); \
-	PATH="$(CURDIR)/bin:$$PATH" SKALD_DEMO_HOME=$$demo_home vhs docs/vhs/demo-cli.tape; \
-	PATH="$(CURDIR)/bin:$$PATH" SKALD_DEMO_HOME=$$demo_home vhs docs/vhs/demo-tui.tape; \
+	for tape in docs/vhs/*.tape; do \
+		echo "  recording $$tape"; \
+		PATH="$(CURDIR)/bin:$$PATH" SKALD_DEMO_HOME=$$demo_home vhs $$tape; \
+	done; \
 	rm -rf $$demo_home
 
 ## completions: Generate shell completion scripts into ./completions.

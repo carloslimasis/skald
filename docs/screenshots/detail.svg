@@ -19,7 +19,7 @@
         <!-- Background custom colors -->
         .bc0 { stroke: #a78bfa; fill: #a78bfa; }
         .bc1 { stroke: #1e1b2e; fill: #1e1b2e; }
-        .bc2 { stroke: #d3c3fc; fill: #d3c3fc; }
+        .bc2 { stroke: #e3dbfe; fill: #e3dbfe; }
         .bc3 { stroke: #6d28d9; fill: #6d28d9; }
         <!-- Foreground custom colors -->
         .fc0 { fill: #12131a; }
@@ -37,19 +37,19 @@
 <g class="bg">
 <rect x="12px" y="12px" width="72px" height="18px" class="bc0"/>
 <rect x="84px" y="12px" width="664px" height="18px" class="bc1"/>
-<rect x="316px" y="48px" width="168px" height="18px" class="bc2"/>
+<rect x="308px" y="48px" width="168px" height="18px" class="bc2"/>
 <rect x="60px" y="138px" width="64px" height="18px" class="bc1"/>
 <rect x="132px" y="138px" width="40px" height="18px" class="bc1"/>
-<rect x="28px" y="192px" width="80px" height="18px" class="bc3"/>
+<rect x="28px" y="192px" width="72px" height="18px" class="bc3"/>
 </g>
-<text x="12px" y="21px"><tspan> </tspan><tspan class="bold fc0">✦ skald   </tspan><tspan class="fc1">›  </tspan><tspan class="bold fc2">Detalhe                                                           </tspan><tspan class="fc3">4 conquistas</tspan></text>
-<text x="12px" y="57px"><tspan class="bold fc4">Migrei o pipeline de CI para Go 1.25   </tspan><tspan class="bold fc0">Entregas &amp; Projetos                                  </tspan></text>
-<text x="12px" y="93px"><tspan class="bold fc2">Data: </tspan><tspan class="fc5">01 mar 2026                                                                           </tspan></text>
-<text x="12px" y="111px"><tspan class="bold fc2">Projeto: </tspan><tspan class="fc5">Plataforma                                                                         </tspan></text>
-<text x="12px" y="129px"><tspan class="bold fc2">Impacto: </tspan><tspan class="fc5">40% mais rápido                                                                    </tspan></text>
+<text x="12px" y="21px"><tspan> </tspan><tspan class="bold fc0">✦ skald   </tspan><tspan class="fc1">›  </tspan><tspan class="bold fc2">Detail                                                               </tspan><tspan class="fc3">4 entries</tspan></text>
+<text x="12px" y="57px"><tspan class="bold fc4">Migrated the CI pipeline to Go 1.25   </tspan><tspan class="bold fc0">Delivery &amp; Projects                                   </tspan></text>
+<text x="12px" y="93px"><tspan class="bold fc2">Date: </tspan><tspan class="fc5">01 mar 2026                                                                           </tspan></text>
+<text x="12px" y="111px"><tspan class="bold fc2">Project: </tspan><tspan class="fc5">Platform                                                                           </tspan></text>
+<text x="12px" y="129px"><tspan class="bold fc2">Impact: </tspan><tspan class="fc5">40% faster                                                                          </tspan></text>
 <text x="12px" y="147px"><tspan class="bold fc2">Tags:  </tspan><tspan class="fc2">#infra   #go                                                                         </tspan></text>
 <text x="12px" y="165px"><tspan class="fc1">────────────────────────────────────────────────────────────────────────────────────────────</tspan></text>
-<text x="12px" y="201px"><tspan>   </tspan><tspan class="bold fc6">Contexto                                                                                 </tspan></text>
-<text x="12px" y="237px"><tspan>  </tspan><tspan class="fc7">Build mais enxuto e reprodutível, </tspan><tspan class="bold fc8">sem CGO</tspan><tspan class="fc7">.                                                </tspan></text>
-<text x="12px" y="399px"><tspan class="bold fc2">esc </tspan><tspan class="fc1">voltar </tspan><tspan class="fc9">• </tspan><tspan class="bold fc2">q </tspan><tspan class="fc1">sair                                                                         </tspan></text>
+<text x="12px" y="201px"><tspan>   </tspan><tspan class="bold fc6">Context                                                                                  </tspan></text>
+<text x="12px" y="237px"><tspan>  </tspan><tspan class="fc7">A leaner, reproducible build, </tspan><tspan class="bold fc8">with no CGO</tspan><tspan class="fc7">.                                                </tspan></text>
+<text x="12px" y="399px"><tspan class="bold fc2">esc </tspan><tspan class="fc1">back </tspan><tspan class="fc9">• </tspan><tspan class="bold fc2">q </tspan><tspan class="fc1">quit                                                                           </tspan></text>
 </svg>
