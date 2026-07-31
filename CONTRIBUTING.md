@@ -13,7 +13,7 @@ manter o padrão da base de código e abrir uma boa contribuição.
 
 ## Ambiente
 
-Você precisa de **Go 1.25+**. Para o desenvolvimento completo:
+Você precisa de **Go 1.26+**. Para o desenvolvimento completo:
 
 ```sh
 git clone https://github.com/carloslimasis/skald.git
@@ -26,7 +26,7 @@ Ferramentas opcionais, conforme o que você for mexer:
 
 | Ferramenta | Para quê | Alvo |
 |-----------|----------|------|
-| [golangci-lint](https://golangci-lint.run) v2.5+ | lint (o CI usa a mesma versão) | `make lint` |
+| [golangci-lint](https://golangci-lint.run) v2.12+ | lint (o CI usa a mesma versão) | `make lint` |
 | [goreleaser](https://goreleaser.com) v2 | validar empacotamento | `make snapshot` |
 | [vhs](https://github.com/charmbracelet/vhs) + `ttyd` + `ffmpeg` | regerar os GIFs do README | `make demos` |
 

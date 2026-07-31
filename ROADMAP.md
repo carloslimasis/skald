@@ -14,7 +14,7 @@ implementarmos depois.
 
 | Tema | Decisão |
 |------|---------|
-| Linguagem | **Go 1.25** (o directive subiu de 1.24 → 1.25 na integração: `modernc.org/sqlite` exige `go >= 1.25`) |
+| Linguagem | **Go 1.26.5** (o directive subiu de 1.24 → 1.25 na integração, porque `modernc.org/sqlite` exige `go >= 1.25`, e depois para 1.26.5) |
 | Módulo | `github.com/carloslimasis/skald` |
 | Armazenamento | **SQLite embutido** via `modernc.org/sqlite` (pure Go, **sem CGO** → cross-compile trivial no goreleaser) |
 | Busca | **FTS5** (full-text search nativo do SQLite) |

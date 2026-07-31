@@ -61,6 +61,8 @@ is kept verbatim. Slugs accept either language (`-c delivery` or `-c entrega`).
 
 ## Under the hood
 
+- Built with **Go 1.26.5**; the module now requires it. Building from source
+  needs Go 1.26.5 or newer (or a toolchain download, which is the default).
 - Dependencies: `modernc.org/sqlite` 1.54.0 (SQLite 3.53.3),
   `golang.org/x/term` 0.45.0, plus the GitHub Actions used by CI and release.
 - Backups are now a document (`version: 2`) that bundles your categories

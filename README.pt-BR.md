@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/carloslimasis/skald/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/carloslimasis/skald/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="status" src="https://img.shields.io/badge/status-beta-blue">
-  <img alt="go" src="https://img.shields.io/badge/go-1.25-00ADD8?logo=go&logoColor=white">
+  <img alt="go" src="https://img.shields.io/badge/go-1.26-00ADD8?logo=go&logoColor=white">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-green">
 </p>
 
@@ -61,7 +61,7 @@ desempenho, atualização de portfólio ou de currículo.
 ## Instalação
 
 ```sh
-# go install (requer Go 1.25+)
+# go install (requer Go 1.26+)
 go install github.com/carloslimasis/skald/cmd/skald@latest
 
 # Homebrew (em breve, após o primeiro release)
@@ -155,7 +155,7 @@ skald completion fish > ~/.config/fish/completions/skald.fish
 
 ## Stack
 
-Go 1.25 · SQLite (`modernc.org/sqlite`, sem CGO) · charm (`bubbletea`,
+Go 1.26 · SQLite (`modernc.org/sqlite`, sem CGO) · charm (`bubbletea`,
 `lipgloss`, `bubbles`, `huh`, `glamour`) · `cobra` + `fang` · GoReleaser.
 
 Consulte o [ROADMAP.md](./ROADMAP.md) para a arquitetura e o planejamento.
