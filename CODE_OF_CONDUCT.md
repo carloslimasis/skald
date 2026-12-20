@@ -56,8 +56,11 @@ representante em um evento.
 ## Aplicação
 
 Casos de comportamento abusivo, de assédio ou de qualquer outra forma
-inaceitável podem ser reportados de forma privada ao mantenedor em
-**carloslimasis@gmail.com**.
+inaceitável podem ser reportados de forma privada ao mantenedor pelo canal
+privado do GitHub, em
+[Security → Report a vulnerability](https://github.com/carloslimasis/skald/security/advisories/new)
+(indique no título que se trata do Código de Conduta). Só os mantenedores
+enxergam esse relato.
 
 Todas as denúncias serão analisadas e investigadas com rapidez e imparcialidade.
 Os mantenedores têm o dever de respeitar a privacidade e a segurança de quem
